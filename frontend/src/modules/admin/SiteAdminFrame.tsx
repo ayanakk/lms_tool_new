@@ -1,0 +1,34 @@
+import Link from "next/link";
+import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
+
+// Heading and tab bar for every Site Administration page. More tabs can be added to `tabs` later.
+const tabs = [{ key: "users", label: "Users", href: "/admin/site-administration/users" }];
+
+export default function SiteAdminFrame({
+  crumbs,
+  children,
+}: {
+  crumbs: { label: string; href?: string }[]; // the part of the breadcrumbs after "Site Administration"
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <Breadcrumbs
+        items={[
+          { label: "Dashboard", href: "/admin" },
+          { label: "Site Administration", href: "/admin/site-administration" },
+          ...crumbs,
+        ]}
+      />
+      <h1 className="text-2xl font-bold text-navy">Site Administration</h1>
+      <nav aria-label="Site administration tabs" className="mt-3 flex gap-1 border-b border-gray-300">
+        {tabs.map((tab) => (
+          <Link key={tab.key} href={tab.href} className="-mb-px border-b-2 border-accent px-4 py-2 text-sm font-semibold text-navy">
+            {tab.label}
+          </Link>
+        ))}
+      </nav>
+      <div className="mt-5">{children}</div>
+    </>
+  );
+}

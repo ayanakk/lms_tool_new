@@ -1,0 +1,60 @@
+"use server";
+// Server actions: this code only ever runs on the server.
+import { redirect } from "next/navigation";
+import { findUserByEmail, findUserById, setUserPassword } from "@/data/users";
+import type { ActionState } from "@/modules/shared/lib/actionState";
+import { checkPassword, hashPassword, passwordMatches } from "@/modules/shared/lib/passwords";
+import { createSession, dashboardPath, destroySession, getCurrentUser } from "@/modules/shared/lib/session";
+
+export type LoginState = { error?: string; email?: string };
+
+// Used when the email is unknown, so the response takes the same time either way.
+const DUMMY_HASH = "$2b$10$oV/8MMn5Ow0vxufyrc/gzu79k1u2w6WgGXu043oGwV59BN2z9CXDm";
+
+export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+
+  if (!email || !password) {
+    return { error: "Please enter your email and password.", email };
+  }
+
+  const user = findUserByEmail(email);
+  const ok = await passwordMatches(password, user?.passwordHash ?? DUMMY_HASH);
+  if (!user || !ok) {
+    return { error: "Incorrect email or password.", email };
+  }
+  // Said only after the password is right, so nobody can use it to find out which emails exist.
+  if (user.status === "suspended") {
+    return { error: "This account is suspended. Please contact your administrator.", email };
+  }
+
+  await createSession(user.id);
+  redirect(user.forcePasswordChange ? "/change-password" : dashboardPath(user.role));
+}
+
+// For a user whom the admin forced to choose a new password.
+export async function changePassword(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const session = await getCurrentUser(); // not requireUser(): this is the one place a forced user is allowed
+  if (!session) return { error: "Please log in again." };
+  const user = findUserById(session.id);
+  if (!user) return { error: "Please log in again." };
+
+  const current = String(formData.get("currentPassword") ?? "");
+  const next = String(formData.get("newPassword") ?? "");
+  const confirm = String(formData.get("confirmPassword") ?? "");
+
+  if (!(await passwordMatches(current, user.passwordHash))) return { error: "Your current password is not correct." };
+  const problem = checkPassword(next);
+  if (problem) return { error: problem };
+  if (next !== confirm) return { error: "The new password and the confirmation do not match." };
+  if (next === current) return { error: "Please choose a password that is different from the current one." };
+
+  setUserPassword(user.id, await hashPassword(next), false);
+  redirect(dashboardPath(user.role));
+}
+
+export async function logout() {
+  await destroySession();
+  redirect("/");
+}

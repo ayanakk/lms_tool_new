@@ -1,0 +1,34 @@
+import type { UserListItem } from "@/data/users";
+import { formatDateIST } from "@/modules/shared/lib/dates";
+import ResetPasswordForm from "./ResetPasswordForm";
+import SiteAdminFrame from "./SiteAdminFrame";
+import StatusForm from "./StatusForm";
+import { UserStatusBadge } from "./UserBadges";
+import UserForm from "./UserForm";
+
+export default function EditUserPage({ target, adminId }: { target: UserListItem; adminId: string }) {
+  return (
+    <SiteAdminFrame crumbs={[{ label: "Users", href: "/admin/site-administration/users" }, { label: target.name }]}>
+      <div className="space-y-4">
+        <section className="rounded-2xl bg-white p-5 shadow">
+          <h2 className="text-lg font-bold text-navy">{target.name}</h2>
+          <p className="mb-4 text-sm text-gray-500">Created {formatDateIST(target.createdAt)}</p>
+          <UserForm user={target} />
+        </section>
+
+        <section className="rounded-2xl bg-white p-5 shadow">
+          <h2 className="mb-4 text-lg font-bold text-navy">Reset password</h2>
+          <ResetPasswordForm userId={target.id} />
+        </section>
+
+        <section className="rounded-2xl bg-white p-5 shadow">
+          <div className="mb-4 flex items-center gap-3">
+            <h2 className="text-lg font-bold text-navy">Account status</h2>
+            <UserStatusBadge status={target.status} />
+          </div>
+          <StatusForm userId={target.id} userName={target.name} status={target.status} isSelf={target.id === adminId} />
+        </section>
+      </div>
+    </SiteAdminFrame>
+  );
+}

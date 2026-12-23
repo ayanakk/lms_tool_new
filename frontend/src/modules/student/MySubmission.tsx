@@ -1,0 +1,47 @@
+import { getSubmission, statusOf, type Assignment } from "@/data/assignments";
+import type { User } from "@/data/users";
+import FileLinks from "@/modules/shared/assignments/FileLinks";
+import StatusBadge from "@/modules/shared/components/StatusBadge";
+import { formatIST } from "@/modules/shared/lib/dates";
+import SubmitForm from "./SubmitForm";
+
+// The student's own work on one assignment: status, file, marks, feedback, and the upload form.
+export default function MySubmission({ user, assignment }: { user: User; assignment: Assignment }) {
+  const mine = getSubmission(assignment.id, user.id); // only this student's own submission is ever loaded
+
+  return (
+    <div className="mt-4 rounded-2xl bg-white p-5 shadow">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-lg font-bold text-navy">Your submission</h2>
+        <StatusBadge status={statusOf(mine)} />
+      </div>
+      {mine ? (
+        <>
+          <p className="mt-2 text-sm text-gray-500">
+            Submitted {formatIST(mine.submittedAt)}
+            {mine.isLate && " (after the due time)"}
+          </p>
+          <div className="mt-2">
+            <FileLinks submission={mine} />
+          </div>
+          {mine.marks !== null && (
+            <div className="mt-4 rounded-lg bg-gray-50 p-4">
+              <p className="text-lg font-bold text-navy">
+                Marks: {mine.marks} / {assignment.maxMarks}
+              </p>
+              <p className="mt-2 text-sm font-semibold text-gray-600">Feedback</p>
+              <p className="whitespace-pre-wrap text-navy">{mine.feedback || "No written feedback."}</p>
+            </div>
+          )}
+        </>
+      ) : (
+        <p className="mt-2 text-sm text-gray-500">You have not submitted anything yet.</p>
+      )}
+      {mine?.marks == null ? (
+        <SubmitForm assignmentId={assignment.id} hasSubmitted={!!mine} />
+      ) : (
+        <p className="mt-4 text-sm text-gray-500">This work is graded, so it can no longer be replaced.</p>
+      )}
+    </div>
+  );
+}

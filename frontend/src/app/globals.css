@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Colours taken from the Éclat logo (docs/eclat-logo.png) */
+@theme inline {
+  --color-navy: #0d1624;
+  --color-accent: #de2c26;
+  --color-accent-dark: #a81e22;
+  --color-orange: #f47621;
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: #ffffff;
+  color: #0d1624;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
