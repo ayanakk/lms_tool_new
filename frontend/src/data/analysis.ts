@@ -1,6 +1,7 @@
 // Raw recorded figures for the student analysis. Only reads. The maths (percentages, status) is in modules/shared/analysis.
 import "server-only";
 import { db } from "./db";
+import { listExamMarks, type ExamMark } from "./marks";
 
 export type SectionFacts = { id: number; courseId: number; courseTitle: string; title: string; lessonsTotal: number; lessonsDone: number };
 export type AssignmentFacts = {
@@ -15,7 +16,7 @@ export type AssignmentFacts = {
   marks: number | null;
   gradedAt: string | null;
 };
-export type StudentFacts = { lastLoginAt: string | null; sections: SectionFacts[]; assignments: AssignmentFacts[] };
+export type StudentFacts = { lastLoginAt: string | null; sections: SectionFacts[]; assignments: AssignmentFacts[]; exams: ExamMark[] };
 
 export function isStudent(userId: string): boolean {
   return !!db.prepare("SELECT 1 FROM users WHERE id = ? AND role = 'student'").get(userId);
@@ -27,9 +28,15 @@ export function getStudentLabel(studentId: string): { name: string; email: strin
 }
 
 // range: only assignments whose due date is inside it are counted (UTC ISO text, either end may be empty).
-export function getStudentFacts(studentId: string, courseIds: number[], range: { from?: string; to?: string }): StudentFacts {
+// examRange: the same dates as plain YYYY-MM-DD (both ends included), used for the exam marks.
+export function getStudentFacts(
+  studentId: string,
+  courseIds: number[],
+  range: { from?: string; to?: string },
+  examRange: { from?: string; to?: string } = {},
+): StudentFacts {
   const last = db.prepare("SELECT last_login_at AS at FROM users WHERE id = ?").get(studentId) as { at: string | null } | undefined;
-  if (courseIds.length === 0) return { lastLoginAt: last?.at ?? null, sections: [], assignments: [] };
+  if (courseIds.length === 0) return { lastLoginAt: last?.at ?? null, sections: [], assignments: [], exams: [] };
 
   const marks = courseIds.map(() => "?").join(",");
   const sections = db
@@ -63,6 +70,7 @@ export function getStudentFacts(studentId: string, courseIds: number[], range: {
     lastLoginAt: last?.at ?? null,
     sections: sections.map((s) => ({ ...s })),
     assignments: rows.map((r) => ({ ...r, isLate: r.isLate === 1 })),
+    exams: listExamMarks(studentId, courseIds, examRange),
   };
 }
 

@@ -30,6 +30,16 @@ export const ANALYSIS_CONFIG = {
   // Lessons marked complete, in percent of all lessons.
   completion: { needsAttentionBelow: 50 },
 
+  // Scores (Step 8): the "average score" and the "score trend" use ONE pool of scored work:
+  //   - every graded assignment, once (one submission per student and assignment), and
+  //   - every exam / test mark a teacher entered, once (the same course + subject + exam name cannot be entered twice).
+  // Each piece counts as its own percentage (marks / maximum) with the same weight, and the trend orders them by date
+  // (assignment: the date it was graded, exam: the exam date). Nothing is counted twice because:
+  //   - exam marks are never copied into assignments (teachers enter an assignment's marks only on the assignment),
+  //   - only courses the student is enrolled in (and the viewer may see) are used, and the date filter applies to both,
+  //   - in the section table, exams get their own row and are not added to any section.
+  // "Graded pieces of work" for the Not Enough Data rule means graded assignments plus exam entries.
+  //
   // Score trend: the average of the latest `window` graded scores is compared with the `window` scores before them.
   // A fall of `dropPoints` percentage points or more -> Needs Attention. Needs at least 4 graded scores.
   trend: { window: 3, dropPoints: 15 },

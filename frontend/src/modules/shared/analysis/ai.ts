@@ -27,7 +27,7 @@ export function buildFigures(a: Analysis) {
     submissionRatePercent: m.submissionRatePct,
     lateSubmissions: m.lateCount,
     missingAssignments: m.missingCount,
-    gradedAssignments: m.gradedCount,
+    gradedAssignmentsAndExams: m.gradedCount, // figures only: no exam names, no personal details
     averageScorePercent: m.averageScorePct,
     scoreTrendPercentOldestFirst: m.trend.map((t) => t.percent),
     daysSinceLastLogin: m.daysSinceLogin,

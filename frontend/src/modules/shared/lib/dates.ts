@@ -26,3 +26,20 @@ export function formatIST(utcIso: string): string {
   });
   return `${text} IST`;
 }
+
+// ---------- plain dates (YYYY-MM-DD, no time): date of birth, exam date ----------
+
+// Today's date in India time, e.g. "2026-12-24".
+export function todayIST(): string {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+}
+
+// True for a real calendar date like "2026-02-28" (not "2026-02-30" and not "28/02/2026").
+export function isRealDate(value: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+}
+
+// "2026-12-30" -> "30 Dec 2026"
+export function formatPlainDate(value: string): string {
+  return formatDateIST(new Date(`${value}T12:00:00+05:30`).toISOString());
+}

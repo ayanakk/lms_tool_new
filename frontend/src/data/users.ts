@@ -186,3 +186,8 @@ export function createStudents(students: { firstName: string; lastName: string; 
   }
   return ids;
 }
+
+// Step 8: a student changing their own phone number (or the admin, from the profile page).
+export function setUserPhone(id: string, phone: string | null) {
+  db.prepare("UPDATE users SET phone = ? WHERE id = ?").run(phone, id);
+}

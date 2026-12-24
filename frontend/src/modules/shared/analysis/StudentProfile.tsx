@@ -7,6 +7,7 @@ import type { Analysis, Filters } from "./access";
 import AiSummary from "./AiSummary";
 import AnalysisStatusBadge from "./AnalysisStatusBadge";
 import FilterBar from "./FilterBar";
+import ProfileTabs from "@/modules/shared/students/ProfileTabs";
 import ScoreTrendChart from "./ScoreTrendChart";
 import SectionChart from "./SectionChart";
 
@@ -56,6 +57,8 @@ export default function StudentProfile({
         <AnalysisStatusBadge status={result.status} />
       </div>
 
+      <ProfileTabs viewer={viewer} studentId={studentId} active="analysis" />
+
       {isStaff && <FilterBar filters={filters} courses={getCoursesForUser(viewer)} clearHref={base} />}
 
       <section className="mt-4 rounded-2xl bg-white p-5 shadow">
@@ -69,7 +72,7 @@ export default function StudentProfile({
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Tile label="Lesson completion" value={pct(m.completionPct)} note={`${m.lessonsDone} of ${m.lessonsTotal} lessons`} />
         <Tile label="Submission rate" value={pct(m.submissionRatePct)} note={`${m.submitted} of ${m.dueAssignments} assignments due`} />
-        <Tile label="Average score" value={pct(m.averageScorePct)} note={`${m.gradedCount} graded · pass mark ${passMark}%`} />
+        <Tile label="Average score" value={pct(m.averageScorePct)} note={`${m.gradedCount} graded assignments and exams · pass mark ${passMark}%`} />
         <Tile label="Late submissions" value={String(m.lateCount)} />
         <Tile label="Missing work" value={String(m.missingCount)} note="Due date passed, nothing submitted" />
         <Tile label="Last login" value={m.lastLoginAt ? formatIST(m.lastLoginAt) : "Not recorded"} />

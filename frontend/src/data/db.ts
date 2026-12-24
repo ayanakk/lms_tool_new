@@ -140,6 +140,34 @@ const schema = `
     created_at TEXT NOT NULL,
     PRIMARY KEY (student_id, scope_key)
   );
+  -- Step 8. Optional student details (the phone number stays in users.phone) and exam marks. Only new tables: no existing row is touched.
+  -- The photo is stored on disk (private); only its random file name is kept here. Dates are plain YYYY-MM-DD text.
+  CREATE TABLE IF NOT EXISTS student_profiles (
+    user_id TEXT PRIMARY KEY REFERENCES users(id),
+    date_of_birth TEXT,
+    address TEXT,
+    photo_stored_name TEXT,
+    father_name TEXT,
+    mother_name TEXT,
+    parent_phone TEXT,
+    prev_qualification TEXT,
+    prev_institution TEXT,
+    prev_year INTEGER,
+    prev_percentage REAL
+  );
+  CREATE TABLE IF NOT EXISTS exam_marks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    course_id INTEGER NOT NULL REFERENCES courses(id),
+    student_id TEXT NOT NULL REFERENCES users(id),
+    subject TEXT NOT NULL COLLATE NOCASE,
+    exam_name TEXT NOT NULL COLLATE NOCASE,
+    marks REAL NOT NULL,
+    max_marks REAL NOT NULL,
+    exam_date TEXT NOT NULL,
+    created_by TEXT NOT NULL REFERENCES users(id),
+    created_at TEXT NOT NULL,
+    UNIQUE (student_id, course_id, subject, exam_name) -- the same exam cannot be entered twice
+  );
 `;
 
 // Older databases get the Step 4C columns: courses.status (Active / Hidden) and enrollments.enrolled_at.

@@ -104,3 +104,13 @@ See "Code structure" in `CLAUDE.md` at the project root. In short:
   The sample file has an optional `courses` column (course titles, several separated by `;`). Preview shows every row with its courses and errors, and
   nothing is saved until you press **Confirm and import**. Only students can be uploaded this way.
 - The server refuses a teacher replacement or a student removal that was not confirmed, even if the form is bypassed.
+
+## Step 8: student profile and subject marks
+- **Profile** (`/students/<id>`, "My Profile" for a student): tabs **Personal** (photo, date of birth, phone, address), **Parents**, **Education**, **Marks** and **Analysis**. Every field is optional.
+  - Admin edits everything (Site Administration > Users > open a student > "Open student profile"). A student edits only their own photo, phone and address. A teacher sees only photo, name, education, marks and analysis of students in their own courses.
+  - Photos: JPG or PNG (checked by content), up to 2 MB, stored privately in `data/uploads` and served only by `/files/photo/<id>` after an access check.
+- **Exam marks**: a teacher adds, edits and deletes test or exam marks on the **Marks** tab of a student in their own courses (course, subject, exam name, marks, maximum, date). Marks must be from 0 to the maximum, the date cannot be in the future, and the same course + subject + exam name cannot be entered twice for a student.
+- **Marks tab**: graded assignments and exam marks per course, with the total and the percentage (total marks / total maximum).
+- **Analysis**: exam percentages are included in the average score and the trend, each piece counted once. The rule is written in `src/modules/shared/analysis/config.ts`.
+- **Privacy**: profile details are never sent to the AI service and never written to reports or the activity log (it only says "Student profile updated" with the tab name).
+- New tables `student_profiles` and `exam_marks` are added automatically; existing data is kept.

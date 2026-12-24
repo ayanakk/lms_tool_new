@@ -53,7 +53,8 @@ export function analyse(viewer: User, studentId: string, filters: Filters, now =
   const courseIds = courseIdsFor(viewer, studentId, filters);
   if (!courseIds) return null;
   const range = dueRange(filters);
-  const metrics = computeMetrics(getStudentFacts(studentId, courseIds, range), now, ANALYSIS_CONFIG.trend.window);
+  const examRange = { from: filters.from || undefined, to: filters.to || undefined }; // exams have plain dates, no time
+  const metrics = computeMetrics(getStudentFacts(studentId, courseIds, range, examRange), now, ANALYSIS_CONFIG.trend.window);
   const passMark = getSettings().passingPercentage;
   const scopeKey = `${[...courseIds].sort((a, b) => a - b).join(",")}|${filters.from}|${filters.to}`;
   return { courseIds, metrics, result: computeStatus(metrics, passMark), passMark, scopeKey };

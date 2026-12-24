@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { UserListItem } from "@/data/users";
 import { formatDateIST } from "@/modules/shared/lib/dates";
 import type { CourseOption } from "./CoursePicker";
@@ -23,7 +24,12 @@ export default function EditUserPage({
       <div className="space-y-4">
         <section className="rounded-2xl bg-white p-5 shadow">
           <h2 className="text-lg font-bold text-navy">{target.name}</h2>
-          <p className="mb-4 text-sm text-gray-500">Created {formatDateIST(target.createdAt)}</p>
+          <p className="mb-4 text-sm text-gray-500">
+            Created {formatDateIST(target.createdAt)}
+            {target.role === "student" && (
+              <> · <Link href={`/students/${target.id}`} className="font-semibold text-accent hover:underline">Open student profile (photo, parents, education, marks)</Link></>
+            )}
+          </p>
           <UserForm user={target} courses={courses} assignedCourseIds={assignedCourseIds} />
         </section>
 

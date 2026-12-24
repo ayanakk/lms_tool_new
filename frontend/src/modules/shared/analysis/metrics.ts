@@ -36,10 +36,19 @@ export function computeMetrics(facts: StudentFacts, now: Date, trendWindow: numb
   const missing = due.filter((a) => a.submittedAt === null);
   const late = submittedList.filter((a) => a.isLate);
 
-  const graded = facts.assignments
-    .filter((a) => a.marks !== null)
-    .map((a) => ({ a, percent: (a.marks! * 100) / a.maxMarks, at: a.gradedAt ?? a.submittedAt ?? a.dueAt }))
-    .sort((x, y) => x.at.localeCompare(y.at));
+  // The pool of scored work (see "Scores" in config.ts): each graded assignment once, plus each exam entry once.
+  const graded = [
+    ...facts.assignments
+      .filter((a) => a.marks !== null)
+      .map((a) => ({ label: a.title, sectionId: a.sectionId, isExam: false, percent: (a.marks! * 100) / a.maxMarks, at: a.gradedAt ?? a.submittedAt ?? a.dueAt })),
+    ...facts.exams.map((e) => ({
+      label: `Exam: ${e.subject} - ${e.examName}`,
+      sectionId: null,
+      isExam: true,
+      percent: (e.marks * 100) / e.maxMarks,
+      at: new Date(`${e.examDate}T12:00:00+05:30`).toISOString(), // an exam has a date but no time
+    })),
+  ].sort((x, y) => x.at.localeCompare(y.at));
   const scores = graded.map((g) => g.percent);
 
   let trendDropPoints: number | null = null;
@@ -49,7 +58,7 @@ export function computeMetrics(facts: StudentFacts, now: Date, trendWindow: numb
   }
 
   const sections: SectionMetric[] = facts.sections.map((s) => {
-    const own = graded.filter((g) => g.a.sectionId === s.id).map((g) => g.percent);
+    const own = graded.filter((g) => g.sectionId === s.id).map((g) => g.percent);
     return {
       course: s.courseTitle,
       section: s.title,
@@ -58,9 +67,13 @@ export function computeMetrics(facts: StudentFacts, now: Date, trendWindow: numb
       gradedCount: own.length,
     };
   });
-  const unlinked = graded.filter((g) => g.a.sectionId === null).map((g) => g.percent);
+  const unlinked = graded.filter((g) => !g.isExam && g.sectionId === null).map((g) => g.percent);
   if (unlinked.length) {
     sections.push({ course: "All courses", section: "Work not linked to a section", completionPct: null, averageScorePct: round1(mean(unlinked)), gradedCount: unlinked.length });
+  }
+  const exams = graded.filter((g) => g.isExam).map((g) => g.percent); // exams belong to no section: one row of their own, so nothing is counted twice
+  if (exams.length) {
+    sections.push({ course: "All courses", section: "Exams and tests", completionPct: null, averageScorePct: round1(mean(exams)), gradedCount: exams.length });
   }
 
   return {
@@ -76,7 +89,7 @@ export function computeMetrics(facts: StudentFacts, now: Date, trendWindow: numb
     lateTitles: late.map((a) => a.title),
     gradedCount: graded.length,
     averageScorePct: scores.length ? round1(mean(scores)) : null,
-    trend: graded.map((g) => ({ label: g.a.title, percent: round1(g.percent) })),
+    trend: graded.map((g) => ({ label: g.label, percent: round1(g.percent) })),
     trendDropPoints,
     sections,
     lastLoginAt: facts.lastLoginAt,
