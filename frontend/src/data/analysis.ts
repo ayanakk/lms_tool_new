@@ -17,11 +17,6 @@ export type AssignmentFacts = {
 };
 export type StudentFacts = { lastLoginAt: string | null; sections: SectionFacts[]; assignments: AssignmentFacts[] };
 
-// Ids of the courses a student is enrolled in.
-export function listEnrolledCourseIds(studentId: string): number[] {
-  return (db.prepare("SELECT course_id AS id FROM enrollments WHERE user_id = ?").all(studentId) as { id: number }[]).map((r) => r.id);
-}
-
 export function isStudent(userId: string): boolean {
   return !!db.prepare("SELECT 1 FROM users WHERE id = ? AND role = 'student'").get(userId);
 }

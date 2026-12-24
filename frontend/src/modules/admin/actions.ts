@@ -8,6 +8,7 @@ import { NOT_ALLOWED, refreshPages, text, userWithRole } from "@/modules/shared/
 import type { ActionState } from "@/modules/shared/lib/actionState";
 import { checkPassword, hashPassword } from "@/modules/shared/lib/passwords";
 import { checkUserFields } from "./validation";
+import { applyCourses, courseSummary, planCourses } from "./userCourses";
 
 const LIST_URL = "/admin/site-administration/users";
 
@@ -42,10 +43,15 @@ export async function createUserAction(_prev: ActionState, formData: FormData): 
     checkPassword(password);
   if (problem) return { error: problem, values };
 
+  // Courses chosen for the new user (a teacher replaces the current teachers, so that needs a confirmation).
+  const plan = planCourses(role, null, `${fields.firstName} ${fields.lastName}`, formData.get("suspended") === "on", formData);
+  if (plan.error) return { error: plan.error, values };
+  if (plan.confirmations.length && text(formData, "confirmed") !== "yes") return { error: "Please confirm the changes shown first.", values };
+
   const passwordHash = await hashPassword(password);
   // The check and the insert follow each other with no waiting in between, so two admins cannot both take one email.
   if (isEmailTaken(fields.email)) return { error: "A user with this email address already exists.", values };
-  createUser({
+  const newId = createUser({
     ...fields,
     phone: fields.phone || null,
     role: role as "teacher" | "student",
@@ -54,7 +60,8 @@ export async function createUserAction(_prev: ActionState, formData: FormData): 
     forcePasswordChange: formData.get("forcePasswordChange") === "on",
   });
 
-  logActivity(admin, "User created", `${fields.firstName} ${fields.lastName} (${role})`);
+  applyCourses(role, newId, plan);
+  logActivity(admin, "User created", `${fields.firstName} ${fields.lastName} (${role}), ${courseSummary(plan)}`);
   refreshPages();
   redirect(`${LIST_URL}?notice=created`);
 }
@@ -72,8 +79,14 @@ export async function updateUserAction(_prev: ActionState, formData: FormData): 
   if (problem) return { error: problem, values: fields };
   if (isEmailTaken(fields.email, user.id)) return { error: "A user with this email address already exists.", values: fields };
 
+  // Courses (teacher: courses taught, student: courses enrolled). Everything is checked before anything is saved.
+  const plan = planCourses(user.role, user.id, `${fields.firstName} ${fields.lastName}`, user.status === "suspended", formData);
+  if (plan.error) return { error: plan.error, values: fields };
+  if (plan.confirmations.length && text(formData, "confirmed") !== "yes") return { error: "Please confirm the changes shown first.", values: fields };
+
   updateUserDetails(user.id, { ...fields, phone: fields.phone || null });
-  logActivity(admin, "User details changed", `${fields.firstName} ${fields.lastName}`);
+  applyCourses(user.role, user.id, plan);
+  logActivity(admin, "User details changed", `${fields.firstName} ${fields.lastName}${user.role === "admin" ? "" : `, ${courseSummary(plan)}`}`);
   refreshPages();
   return { success: "Changes saved." };
 }

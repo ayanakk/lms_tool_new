@@ -17,10 +17,11 @@ export default function BulkUploadPage({ admin }: { admin: User }) {
         <ol className="mb-4 mt-2 list-decimal space-y-1 pl-5 text-sm text-gray-600">
           <li>
             Download the <a href="/admin/site-administration/bulk-upload/sample" className="font-semibold text-accent hover:underline">sample CSV file</a> and
-            fill it in (up to {MAX_ROWS} students). Columns: first_name, last_name, email, phone (optional), password.
+            fill it in (up to {MAX_ROWS} students). Columns: first_name, last_name, email, password, and the optional phone and courses.
+            In <b>courses</b> write the course titles exactly as on the Courses tab; separate several with a semicolon (;).
           </li>
           <li>Choose the file and press Preview. Every row is checked and errors are shown line by line. Nothing is saved yet.</li>
-          <li>When there are no errors, press Import. The students must choose a new password at their first login.</li>
+          <li>When there are no errors, press Confirm and import. The students must choose a new password at their first login.</li>
         </ol>
         <BulkUploadForm targets={targets} />
       </section>

@@ -57,12 +57,20 @@ export default function UsersPage({ params }: { params: Params }) {
     <SiteAdminFrame crumbs={[{ label: "Users" }]}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-bold text-navy">Users</h2>
-        <Link
-          href="/admin/site-administration/users/new"
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-dark"
-        >
-          Add user
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/admin/site-administration/bulk-upload"
+            className="rounded-lg border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-gray-50"
+          >
+            Upload CSV
+          </Link>
+          <Link
+            href="/admin/site-administration/users/new"
+            className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-dark"
+          >
+            Add user
+          </Link>
+        </div>
       </div>
 
       {notice && (

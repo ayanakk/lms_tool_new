@@ -1,19 +1,30 @@
 import type { UserListItem } from "@/data/users";
 import { formatDateIST } from "@/modules/shared/lib/dates";
+import type { CourseOption } from "./CoursePicker";
 import ResetPasswordForm from "./ResetPasswordForm";
 import SiteAdminFrame from "./SiteAdminFrame";
 import StatusForm from "./StatusForm";
 import { UserStatusBadge } from "./UserBadges";
 import UserForm from "./UserForm";
 
-export default function EditUserPage({ target, adminId }: { target: UserListItem; adminId: string }) {
+export default function EditUserPage({
+  target,
+  adminId,
+  courses,
+  assignedCourseIds,
+}: {
+  target: UserListItem;
+  adminId: string;
+  courses: CourseOption[];
+  assignedCourseIds: number[];
+}) {
   return (
     <SiteAdminFrame crumbs={[{ label: "Users", href: "/admin/site-administration/users" }, { label: target.name }]}>
       <div className="space-y-4">
         <section className="rounded-2xl bg-white p-5 shadow">
           <h2 className="text-lg font-bold text-navy">{target.name}</h2>
           <p className="mb-4 text-sm text-gray-500">Created {formatDateIST(target.createdAt)}</p>
-          <UserForm user={target} />
+          <UserForm user={target} courses={courses} assignedCourseIds={assignedCourseIds} />
         </section>
 
         <section className="rounded-2xl bg-white p-5 shadow">

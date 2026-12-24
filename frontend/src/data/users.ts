@@ -110,6 +110,7 @@ export function isEmailTaken(email: string, exceptUserId?: string): boolean {
   return !!row;
 }
 
+// Returns the id of the new user.
 export function createUser(input: {
   firstName: string;
   lastName: string;
@@ -119,12 +120,13 @@ export function createUser(input: {
   passwordHash: string;
   suspended: boolean;
   forcePasswordChange: boolean;
-}) {
+}): string {
+  const id = crypto.randomUUID();
   db.prepare(
     `INSERT INTO users (id, name, first_name, last_name, email, phone, role, password_hash, status, force_password_change, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
-    crypto.randomUUID(),
+    id,
     `${input.firstName} ${input.lastName}`,
     input.firstName,
     input.lastName,
@@ -136,6 +138,7 @@ export function createUser(input: {
     input.forcePasswordChange ? 1 : 0,
     new Date().toISOString(),
   );
+  return id;
 }
 
 export function updateUserDetails(id: string, input: { firstName: string; lastName: string; email: string; phone: string | null }) {

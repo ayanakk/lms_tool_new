@@ -1,6 +1,6 @@
 // Pieces of the bulk upload that the browser form also uses (no server-only imports here).
 
-export type PreviewRow = { line: number; firstName: string; lastName: string; email: string; phone: string; errors: string[] };
+export type PreviewRow = { line: number; firstName: string; lastName: string; email: string; phone: string; courses: string[]; errors: string[] };
 
 export type BulkState = {
   error?: string;
@@ -10,7 +10,9 @@ export type BulkState = {
 };
 
 // A short fingerprint of the file text (not secret, only used to tell whether the file changed since the preview).
-export function fingerprint(csv: string): string {
+// Browsers change line breaks to \r\n when a form is sent, so the breaks are made equal first.
+export function fingerprint(rawCsv: string): string {
+  const csv = rawCsv.replace(/\r\n?/g, "\n");
   let hash = 5381;
   for (let i = 0; i < csv.length; i++) hash = ((hash * 33) ^ csv.charCodeAt(i)) >>> 0;
   return `${csv.length}-${hash}`;

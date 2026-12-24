@@ -92,3 +92,15 @@ See "Code structure" in `CLAUDE.md` at the project root. In short:
   `npm run seed:demo:remove` removes only those demo items. Set `LMS_DATA_DIR` to use another folder.
 - Older databases are upgraded automatically (new `lesson_progress` and `ai_summaries` tables, `users.last_login_at`, `assignments.section_id`);
   existing rows are kept. "Last login" is recorded from the next login on.
+
+## Step 6: four fixes
+- **Favicon**: the tab icon is a square "É" (white on navy, made from the logo in `docs/`; `docs/eclat-icon.png` is the source image).
+  It is `src/app/icon.png` (and `apple-icon.png` for phones). The old Next.js `favicon.ico` is removed.
+- **Teacher courses** (Site Administration > Users > Add user / Edit user, role Teacher): tick one or more courses. The current teacher is shown beside
+  each course, and ticking a course asks for confirmation because a course has only one teacher (the old teacher is replaced). A course a teacher already
+  teaches stays ticked and locked: to move it, choose a new teacher on the course's Manage page (a course may never be left without a teacher).
+- **Student courses** (same forms, role Student): tick the courses. Unticking a course removes the enrolment after a confirmation; the student's submissions and marks are kept.
+- **CSV upload** already existed (Step 4D, tab "Bulk upload"). It is now also reachable with an **Upload CSV** button on the Users page.
+  The sample file has an optional `courses` column (course titles, several separated by `;`). Preview shows every row with its courses and errors, and
+  nothing is saved until you press **Confirm and import**. Only students can be uploaded this way.
+- The server refuses a teacher replacement or a student removal that was not confirmed, even if the form is bypassed.

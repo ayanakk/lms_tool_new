@@ -177,3 +177,41 @@ export function removeStudents(courseId: number, studentIds: string[]): number {
   }
   return removed;
 }
+
+// ---------- admin: courses of one user (Add user / Edit user forms) ----------
+
+// Ids of the courses a student is enrolled in.
+export function listEnrolledCourseIds(studentId: string): number[] {
+  return (db.prepare("SELECT course_id AS id FROM enrollments WHERE user_id = ?").all(studentId) as { id: number }[]).map((r) => r.id);
+}
+
+// Ids of the courses a teacher teaches.
+export function listTaughtCourseIds(teacherId: string): number[] {
+  return (db.prepare("SELECT id FROM courses WHERE teacher_id = ?").all(teacherId) as { id: number }[]).map((r) => r.id);
+}
+
+// Every course with its id and title (for matching the "courses" column of the CSV upload).
+export function listCourseTitles(): { id: number; title: string }[] {
+  return (db.prepare("SELECT id, title FROM courses ORDER BY id").all() as { id: number; title: string }[]).map((r) => ({ ...r }));
+}
+
+// Makes this teacher the teacher of all these courses (each course keeps exactly one teacher, so the old one is replaced).
+export function assignTeacherToCourses(teacherId: string, courseIds: number[]) {
+  const set = db.prepare("UPDATE courses SET teacher_id = ? WHERE id = ?");
+  db.exec("BEGIN");
+  try {
+    for (const id of courseIds) set.run(teacherId, id);
+    db.exec("COMMIT");
+  } catch (e) {
+    db.exec("ROLLBACK");
+    throw e;
+  }
+}
+
+// Sets the courses of a student to exactly this list: new ones are enrolled, the others are removed.
+// Only the enrollment rows are removed. Submissions and marks are never touched.
+export function setStudentCourses(studentId: string, courseIds: number[]) {
+  const now = listEnrolledCourseIds(studentId);
+  for (const id of courseIds) if (!now.includes(id)) enrolStudents(id, [studentId]);
+  for (const id of now) if (!courseIds.includes(id)) removeStudents(id, [studentId]);
+}

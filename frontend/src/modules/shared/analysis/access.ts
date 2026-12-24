@@ -1,8 +1,8 @@
 // Who may see whose analysis, and the filters. Checked on the server for every page and action.
 //   student: only themselves        teacher: only students of their own courses        admin: everyone
 import "server-only";
-import { getCoursesForUser } from "@/data/courses";
-import { listEnrolledCourseIds, getStudentFacts, isStudent } from "@/data/analysis";
+import { getCoursesForUser, listEnrolledCourseIds } from "@/data/courses";
+import { getStudentFacts, isStudent } from "@/data/analysis";
 import { getSettings } from "@/data/settings";
 import type { User } from "@/data/users";
 import { istInputToUtc } from "@/modules/shared/lib/dates";

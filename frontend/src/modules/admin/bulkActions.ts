@@ -42,13 +42,19 @@ export async function bulkStudentsAction(_prev: BulkState, formData: FormData): 
     return { error: "Could not save the students (an email may have been added by someone else just now). Nothing was saved." };
   }
 
-  let where = "no enrolment";
-  if (course) { enrolStudents(course.id, ids); where = `enrolled in course "${course.title}"`; }
+  // courses named in the CSV row (the optional "courses" column)
+  rows.forEach((r, i) => r.courseIds.forEach((courseId) => enrolStudents(courseId, [ids[i]])));
+  const own = rows.reduce((n, r) => n + r.courseIds.length, 0);
+
+  const parts: string[] = [];
+  if (own) parts.push(`${own} course enrolment(s) from the file`);
+  if (course) { enrolStudents(course.id, ids); parts.push(`all enrolled in course "${course.title}"`); }
   if (batch) {
     addBatchStudents(batch.id, ids);
     enrolStudentsInBatch(batch.id, ids);
-    where = `added to batch "${batch.name}" and its courses`;
+    parts.push(`all added to batch "${batch.name}" and its courses`);
   }
+  const where = parts.length ? parts.join(", ") : "no enrolment";
   logActivity(admin, "Bulk student upload", `${ids.length} students created, ${where}`);
   refreshPages();
   return { success: `${ids.length} students created (${where}). They must choose a new password at their first login.` };
