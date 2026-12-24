@@ -78,7 +78,33 @@ const schema = `
     graded_at TEXT,
     UNIQUE (assignment_id, student_id)
   );
+  -- Step 4C. Batches: a named group of students and courses. Removing a batch link never touches enrollments or submissions.
+  CREATE TABLE IF NOT EXISTS batches (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','closed')),
+    created_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS batch_courses (
+    batch_id INTEGER NOT NULL REFERENCES batches(id),
+    course_id INTEGER NOT NULL REFERENCES courses(id),
+    PRIMARY KEY (batch_id, course_id)
+  );
+  CREATE TABLE IF NOT EXISTS batch_students (
+    batch_id INTEGER NOT NULL REFERENCES batches(id),
+    user_id TEXT NOT NULL REFERENCES users(id),
+    PRIMARY KEY (batch_id, user_id)
+  );
 `;
+
+// Older databases get the Step 4C columns: courses.status (Active / Hidden) and enrollments.enrolled_at.
+// Existing rows are kept. Old enrollments have no date (empty text), so they are left out of "recent activity".
+function addMissingCourseColumns(db: DatabaseSync) {
+  const has = (table: string, column: string) =>
+    (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some((c) => c.name === column);
+  if (!has("courses", "status")) db.exec("ALTER TABLE courses ADD COLUMN status TEXT NOT NULL DEFAULT 'active'");
+  if (!has("enrollments", "enrolled_at")) db.exec("ALTER TABLE enrollments ADD COLUMN enrolled_at TEXT NOT NULL DEFAULT ''");
+}
 
 // Older databases (created before Step 4B) get the new user columns added. Existing rows are kept.
 function addMissingUserColumns(db: DatabaseSync) {
@@ -105,9 +131,11 @@ function addMissingUserColumns(db: DatabaseSync) {
 function open(): DatabaseSync {
   mkdirSync(DATA_DIR, { recursive: true });
   const db = new DatabaseSync(path.join(DATA_DIR, "lms.db"));
+  db.exec("PRAGMA busy_timeout = 5000"); // wait a little instead of failing when another process (like a build worker) uses the file
   db.exec("PRAGMA foreign_keys = ON");
   db.exec(schema);
   addMissingUserColumns(db);
+  addMissingCourseColumns(db);
   const { n } = db.prepare("SELECT COUNT(*) AS n FROM users").get() as { n: number };
   if (n === 0) seedDemoData(db);
   return db;

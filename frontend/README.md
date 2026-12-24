@@ -43,3 +43,17 @@ See "Code structure" in `CLAUDE.md` at the project root. In short:
 - A user with "Force password change" must choose a new password at `/change-password` before using anything else.
 - The role of an existing user cannot be changed, and an admin cannot suspend their own account.
 - Older databases are upgraded automatically on the next start; existing users and data are kept.
+
+## Step 4C: course management (admin only)
+- **Site Administration > Courses**: add and edit courses (title, category, description, Active or Hidden). A **Hidden** course is not
+  shown to students (list, course page, files and actions); admin and the course teacher still see it.
+- **Manage** a course: change the teacher, enrol students (search name or email, tick many, one button) and remove students.
+  Removing a student only removes the enrollment; their submissions and grades are kept (and show again if they are re-enrolled).
+- **Site Administration > Batches**: create a batch, add courses and students, then **Enrol whole batch** (every student of the batch in every
+  course of the batch; already enrolled students are skipped). Removing someone from a batch does not change course enrollments.
+  A closed batch cannot be enrolled.
+- **All Courses** (admin): search by title or teacher, category filter, and a **Manage** button on each card.
+- **Admin dashboard**: students, teachers, courses, active batches, and recent activity built from real records
+  (submissions, grading, enrollments, new users, assignments, notes, batches). Enrollments made before this step have no date, so they are not listed.
+- Older databases are upgraded automatically (new `courses.status`, `enrollments.enrolled_at`, and the batch tables); existing rows are kept.
+- Known gap: a newly added course has no sections or lessons yet (there is no screen to add them).

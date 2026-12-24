@@ -2,12 +2,18 @@ import Link from "next/link";
 import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
 
 // Heading and tab bar for every Site Administration page. More tabs can be added to `tabs` later.
-const tabs = [{ key: "users", label: "Users", href: "/admin/site-administration/users" }];
+const tabs = [
+  { key: "users", label: "Users", href: "/admin/site-administration/users" },
+  { key: "courses", label: "Courses", href: "/admin/site-administration/courses" },
+  { key: "batches", label: "Batches", href: "/admin/site-administration/batches" },
+];
 
 export default function SiteAdminFrame({
+  active = "users",
   crumbs,
   children,
 }: {
+  active?: "users" | "courses" | "batches"; // which tab is highlighted
   crumbs: { label: string; href?: string }[]; // the part of the breadcrumbs after "Site Administration"
   children: React.ReactNode;
 }) {
@@ -23,7 +29,14 @@ export default function SiteAdminFrame({
       <h1 className="text-2xl font-bold text-navy">Site Administration</h1>
       <nav aria-label="Site administration tabs" className="mt-3 flex gap-1 border-b border-gray-300">
         {tabs.map((tab) => (
-          <Link key={tab.key} href={tab.href} className="-mb-px border-b-2 border-accent px-4 py-2 text-sm font-semibold text-navy">
+          <Link
+            key={tab.key}
+            href={tab.href}
+            aria-current={tab.key === active ? "page" : undefined}
+            className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold ${
+              tab.key === active ? "border-accent text-navy" : "border-transparent text-gray-500 hover:text-navy"
+            }`}
+          >
             {tab.label}
           </Link>
         ))}

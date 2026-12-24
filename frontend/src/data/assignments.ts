@@ -143,7 +143,7 @@ export function getPendingAssignments(studentId: string): PendingAssignment[] {
        FROM assignments a
        JOIN courses c ON c.id = a.course_id
        JOIN enrollments e ON e.course_id = a.course_id AND e.user_id = ?
-       WHERE NOT EXISTS (SELECT 1 FROM submissions s WHERE s.assignment_id = a.id AND s.student_id = ?)
+       WHERE c.status = 'active' AND NOT EXISTS (SELECT 1 FROM submissions s WHERE s.assignment_id = a.id AND s.student_id = ?)
        ORDER BY a.due_at LIMIT 10`,
     )
     .all(studentId, studentId) as PendingAssignment[];
