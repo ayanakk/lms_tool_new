@@ -1,6 +1,7 @@
 "use server";
 // Server actions: this code only ever runs on the server.
 import { redirect } from "next/navigation";
+import { logActivity } from "@/data/activity";
 import { findUserByEmail, findUserById, setUserPassword } from "@/data/users";
 import type { ActionState } from "@/modules/shared/lib/actionState";
 import { checkPassword, hashPassword, passwordMatches } from "@/modules/shared/lib/passwords";
@@ -22,14 +23,19 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   const user = findUserByEmail(email);
   const ok = await passwordMatches(password, user?.passwordHash ?? DUMMY_HASH);
   if (!user || !ok) {
+    // Only text that looks like an email is written down (people sometimes type a password in this box).
+    const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
+    logActivity(null, "Login failed", looksLikeEmail ? `Email: ${email}` : "Unknown or invalid email");
     return { error: "Incorrect email or password.", email };
   }
   // Said only after the password is right, so nobody can use it to find out which emails exist.
   if (user.status === "suspended") {
+    logActivity(user, "Login refused", "Account is suspended");
     return { error: "This account is suspended. Please contact your administrator.", email };
   }
 
   await createSession(user.id);
+  logActivity(user, "Logged in");
   redirect(user.forcePasswordChange ? "/change-password" : dashboardPath(user.role));
 }
 
@@ -51,10 +57,13 @@ export async function changePassword(_prev: ActionState, formData: FormData): Pr
   if (next === current) return { error: "Please choose a password that is different from the current one." };
 
   setUserPassword(user.id, await hashPassword(next), false);
+  logActivity(user, "Changed own password");
   redirect(dashboardPath(user.role));
 }
 
 export async function logout() {
+  const user = await getCurrentUser();
+  if (user) logActivity(user, "Logged out");
   await destroySession();
   redirect("/");
 }

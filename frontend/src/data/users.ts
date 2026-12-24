@@ -156,3 +156,26 @@ export function setUserPassword(id: string, passwordHash: string, forcePasswordC
 export function setUserStatus(id: string, status: UserStatus) {
   db.prepare("UPDATE users SET status = ? WHERE id = ?").run(status, id);
 }
+
+// Bulk upload: creates many students in one transaction (all or none). They must change their password at the first login.
+export function createStudents(students: { firstName: string; lastName: string; email: string; phone: string | null; passwordHash: string }[]): string[] {
+  const insert = db.prepare(
+    `INSERT INTO users (id, name, first_name, last_name, email, phone, role, password_hash, status, force_password_change, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, 'student', ?, 'active', 1, ?)`,
+  );
+  const now = new Date().toISOString();
+  const ids: string[] = [];
+  db.exec("BEGIN");
+  try {
+    for (const s of students) {
+      const id = crypto.randomUUID();
+      insert.run(id, `${s.firstName} ${s.lastName}`, s.firstName, s.lastName, s.email.trim().toLowerCase(), s.phone, s.passwordHash, now);
+      ids.push(id);
+    }
+    db.exec("COMMIT");
+  } catch (e) {
+    db.exec("ROLLBACK");
+    throw e;
+  }
+  return ids;
+}

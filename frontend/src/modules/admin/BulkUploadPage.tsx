@@ -1,0 +1,29 @@
+import { listBatches } from "@/data/batches";
+import { getCoursesForUser } from "@/data/courses";
+import type { User } from "@/data/users";
+import BulkUploadForm from "./BulkUploadForm";
+import { MAX_ROWS } from "./bulkUpload";
+import SiteAdminFrame from "./SiteAdminFrame";
+
+export default function BulkUploadPage({ admin }: { admin: User }) {
+  const targets = [
+    ...getCoursesForUser(admin).map((c) => ({ value: `course:${c.id}`, label: `Course: ${c.title}` })),
+    ...listBatches().filter((b) => b.status === "active").map((b) => ({ value: `batch:${b.id}`, label: `Batch: ${b.name} (enrols in all its courses)` })),
+  ];
+  return (
+    <SiteAdminFrame active="bulk" crumbs={[{ label: "Bulk upload" }]}>
+      <section className="rounded-2xl bg-white p-5 shadow">
+        <h2 className="text-lg font-bold text-navy">Bulk student upload</h2>
+        <ol className="mb-4 mt-2 list-decimal space-y-1 pl-5 text-sm text-gray-600">
+          <li>
+            Download the <a href="/admin/site-administration/bulk-upload/sample" className="font-semibold text-accent hover:underline">sample CSV file</a> and
+            fill it in (up to {MAX_ROWS} students). Columns: first_name, last_name, email, phone (optional), password.
+          </li>
+          <li>Choose the file and press Preview. Every row is checked and errors are shown line by line. Nothing is saved yet.</li>
+          <li>When there are no errors, press Import. The students must choose a new password at their first login.</li>
+        </ol>
+        <BulkUploadForm targets={targets} />
+      </section>
+    </SiteAdminFrame>
+  );
+}

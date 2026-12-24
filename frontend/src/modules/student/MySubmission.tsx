@@ -1,4 +1,5 @@
 import { getSubmission, statusOf, type Assignment } from "@/data/assignments";
+import { getSettings } from "@/data/settings";
 import type { User } from "@/data/users";
 import FileLinks from "@/modules/shared/assignments/FileLinks";
 import StatusBadge from "@/modules/shared/components/StatusBadge";
@@ -7,6 +8,7 @@ import SubmitForm from "./SubmitForm";
 
 // The student's own work on one assignment: status, file, marks, feedback, and the upload form.
 export default function MySubmission({ user, assignment }: { user: User; assignment: Assignment }) {
+  const passing = getSettings().passingPercentage;
   const mine = getSubmission(assignment.id, user.id); // only this student's own submission is ever loaded
 
   return (
@@ -28,6 +30,10 @@ export default function MySubmission({ user, assignment }: { user: User; assignm
             <div className="mt-4 rounded-lg bg-gray-50 p-4">
               <p className="text-lg font-bold text-navy">
                 Marks: {mine.marks} / {assignment.maxMarks}
+              </p>
+              <p className="text-sm text-gray-600">
+                {Math.round((mine.marks * 10000) / assignment.maxMarks) / 100}% ·{" "}
+                <span className="font-semibold">{(mine.marks * 100) / assignment.maxMarks >= passing ? "Passed" : "Not passed"}</span> (pass mark {passing}%)
               </p>
               <p className="mt-2 text-sm font-semibold text-gray-600">Feedback</p>
               <p className="whitespace-pre-wrap text-navy">{mine.feedback || "No written feedback."}</p>

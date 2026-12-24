@@ -57,3 +57,16 @@ See "Code structure" in `CLAUDE.md` at the project root. In short:
   (submissions, grading, enrollments, new users, assignments, notes, batches). Enrollments made before this step have no date, so they are not listed.
 - Older databases are upgraded automatically (new `courses.status`, `enrollments.enrolled_at`, and the batch tables); existing rows are kept.
 - Known gap: a newly added course has no sections or lessons yet (there is no screen to add them).
+
+## Step 4D: more admin features (Site Administration tabs)
+- **Bulk upload**: download the sample CSV (`first_name, last_name, email, phone (optional), password`), choose your file and press **Preview**.
+  Every row is checked and errors are shown line by line; nothing is saved. When all rows are fine, press **Import** (all rows or none, up to 100).
+  Optionally enrol the new students in a course, or in a batch (and so in all its courses). New students must choose a new password at their first login.
+- **Reports**: Users, Enrolments, and Submissions and grades, each with filters and an **Export CSV** button (same filters). Pass / Fail uses the passing percentage from Settings.
+  Cells that start with `=`, `+`, `-` or `@` get a `'` in front in the CSV so a spreadsheet cannot run them as formulas.
+- **Activity log**: logins (also failed ones), logouts, password changes, and the main admin, teacher and student actions, newest first, with search and a role filter.
+  Passwords are never written to it. A failed login records the email only when it looks like an email address.
+- **Announcements**: the admin writes one for everyone, a role, or a course (its teacher and enrolled students; students of a Hidden course do not get it).
+  Users see them under the bell icon in the top bar (unread count) on the **Notifications** page, with "Mark all as read".
+- **Settings**: institute name (login page, footer), contact email (login page, footer) and passing percentage (reports and the student's graded work). Only these three exist because only these are used.
+- Older databases are upgraded automatically (new tables `activity_log`, `announcements`, `announcement_reads`, `settings`); existing rows are kept.

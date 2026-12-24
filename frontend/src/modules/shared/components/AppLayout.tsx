@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { countUnread } from "@/data/announcements";
+import { getSettings } from "@/data/settings";
 import { dashboardPath, getCurrentUser } from "@/modules/shared/lib/session";
 import AppShell from "./AppShell";
 
@@ -10,13 +12,21 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
   if (!user) redirect("/");
 
+  const settings = getSettings();
   const nav = [
     { href: dashboardPath(user.role), label: "Dashboard" },
     { href: "/courses", label: user.role === "admin" ? "All Courses" : "My Courses" },
   ];
   if (user.role === "admin") nav.push({ href: "/admin/site-administration", label: "Site Administration" });
   return (
-    <AppShell userName={user.name} roleLabel={roleLabels[user.role]} nav={nav}>
+    <AppShell
+      userName={user.name}
+      roleLabel={roleLabels[user.role]}
+      nav={nav}
+      unread={countUnread(user)}
+      instituteName={settings.instituteName}
+      contactEmail={settings.contactEmail}
+    >
       {children}
     </AppShell>
   );

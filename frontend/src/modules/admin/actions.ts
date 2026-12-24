@@ -2,6 +2,7 @@
 // Admin-only server actions for Site Administration > Users.
 // Each one first checks on the server that the logged-in user is an admin.
 import { redirect } from "next/navigation";
+import { logActivity } from "@/data/activity";
 import { findUserById, createUser, isEmailTaken, setUserPassword, setUserStatus, updateUserDetails } from "@/data/users";
 import { NOT_ALLOWED, refreshPages, text, userWithRole } from "@/modules/shared/lib/actionHelpers";
 import type { ActionState } from "@/modules/shared/lib/actionState";
@@ -53,6 +54,7 @@ export async function createUserAction(_prev: ActionState, formData: FormData): 
     forcePasswordChange: formData.get("forcePasswordChange") === "on",
   });
 
+  logActivity(admin, "User created", `${fields.firstName} ${fields.lastName} (${role})`);
   refreshPages();
   redirect(`${LIST_URL}?notice=created`);
 }
@@ -71,6 +73,7 @@ export async function updateUserAction(_prev: ActionState, formData: FormData): 
   if (isEmailTaken(fields.email, user.id)) return { error: "A user with this email address already exists.", values: fields };
 
   updateUserDetails(user.id, { ...fields, phone: fields.phone || null });
+  logActivity(admin, "User details changed", `${fields.firstName} ${fields.lastName}`);
   refreshPages();
   return { success: "Changes saved." };
 }
@@ -88,6 +91,7 @@ export async function resetPasswordAction(_prev: ActionState, formData: FormData
   if (problem) return { error: problem };
 
   setUserPassword(user.id, await hashPassword(password), formData.get("forcePasswordChange") === "on");
+  logActivity(admin, "Password reset for a user", user.name); // the new password is never written down
   refreshPages();
   return { success: "Password reset." };
 }
@@ -105,6 +109,7 @@ export async function setStatusAction(_prev: ActionState, formData: FormData): P
   if (status === "suspended" && user.id === admin.id) return { error: "You cannot suspend your own account." };
 
   setUserStatus(user.id, status);
+  logActivity(admin, status === "suspended" ? "User suspended" : "User reactivated", user.name);
   refreshPages();
   return { success: status === "suspended" ? "User suspended. They are logged out and cannot log in." : "User reactivated." };
 }

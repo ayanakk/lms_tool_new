@@ -95,6 +95,36 @@ const schema = `
     user_id TEXT NOT NULL REFERENCES users(id),
     PRIMARY KEY (batch_id, user_id)
   );
+  -- Step 4D. The activity log keeps the user's name next to the id, so old lines stay readable. Passwords are never stored in it.
+  CREATE TABLE IF NOT EXISTS activity_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    at TEXT NOT NULL,
+    user_id TEXT,
+    user_name TEXT NOT NULL,
+    role TEXT NOT NULL,
+    action TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT ''
+  );
+  CREATE INDEX IF NOT EXISTS activity_log_at ON activity_log (at);
+  CREATE TABLE IF NOT EXISTS announcements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    audience TEXT NOT NULL CHECK (audience IN ('all','role','course')),
+    role TEXT,
+    course_id INTEGER REFERENCES courses(id),
+    created_by TEXT NOT NULL REFERENCES users(id),
+    created_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS announcement_reads (
+    announcement_id INTEGER NOT NULL REFERENCES announcements(id),
+    user_id TEXT NOT NULL REFERENCES users(id),
+    PRIMARY KEY (announcement_id, user_id)
+  );
+  CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  );
 `;
 
 // Older databases get the Step 4C columns: courses.status (Active / Hidden) and enrollments.enrolled_at.

@@ -1,6 +1,7 @@
 "use server";
 // Teacher-only server actions: upload notes, create assignments, give marks.
 // Every action checks on the server: who is logged in, their role, and their access to the course.
+import { logActivity } from "@/data/activity";
 import { createAssignment, getSubmissionById, gradeSubmission } from "@/data/assignments";
 import { getCourseForUser } from "@/data/courses";
 import { readPdf, storePdf } from "@/data/files";
@@ -25,6 +26,7 @@ export async function uploadMaterial(_prev: ActionState, formData: FormData): Pr
   if ("error" in pdf) return { error: pdf.error };
 
   addMaterial(sectionId, title, pdf.fileName, await storePdf(pdf.bytes));
+  logActivity(user, "Notes uploaded", `"${title}" (course ${courseId})`);
   refreshPages();
   return { success: "Material uploaded." };
 }
@@ -48,6 +50,7 @@ export async function createAssignmentAction(_prev: ActionState, formData: FormD
   if (!Number.isInteger(maxMarks) || maxMarks < 1 || maxMarks > 1000) return { error: "Maximum marks must be a whole number from 1 to 1000." };
 
   createAssignment(courseId, title, instructions, dueAt, maxMarks);
+  logActivity(user, "Assignment created", `"${title}" (course ${courseId})`);
   refreshPages();
   return { success: "Assignment created." };
 }
@@ -70,6 +73,7 @@ export async function gradeSubmissionAction(_prev: ActionState, formData: FormDa
   if (feedback.length > 2000) return { error: "Feedback is too long (up to 2000 characters)." };
 
   gradeSubmission(submission.id, marks, feedback);
+  logActivity(user, "Work graded", `Submission ${submission.id}: ${marks} / ${submission.maxMarks}`);
   refreshPages();
   return { success: "Marks saved." };
 }

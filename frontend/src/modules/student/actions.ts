@@ -1,6 +1,7 @@
 "use server";
 // Student-only server action: submit (or replace) a PDF.
 // It checks on the server that the user is a student enrolled in the assignment's course.
+import { logActivity } from "@/data/activity";
 import { getAssignment, getSubmission, saveSubmission } from "@/data/assignments";
 import { getCourseForUser } from "@/data/courses";
 import { deleteStoredPdf, readPdf, storePdf } from "@/data/files";
@@ -26,6 +27,7 @@ export async function submitAssignment(_prev: ActionState, formData: FormData): 
   const storedName = await storePdf(pdf.bytes);
   const oldFile = saveSubmission(assignment.id, user.id, pdf.fileName, storedName, now.toISOString(), isLate);
   if (oldFile) await deleteStoredPdf(oldFile); // the replaced file is removed
+  logActivity(user, isLate ? "Work submitted (late)" : "Work submitted", `"${assignment.title}" (course ${assignment.courseId})`);
 
   refreshPages();
   return { success: isLate ? "Submitted. It is marked as a late submission." : "Submitted." };

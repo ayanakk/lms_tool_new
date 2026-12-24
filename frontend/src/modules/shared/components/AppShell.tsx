@@ -12,11 +12,17 @@ export default function AppShell({
   userName,
   roleLabel,
   nav,
+  unread,
+  instituteName,
+  contactEmail,
   children,
 }: {
   userName: string;
   roleLabel: string;
   nav: NavItem[];
+  unread: number; // unread announcements, shown on the bell
+  instituteName: string;
+  contactEmail: string;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -67,6 +73,21 @@ export default function AppShell({
             Menu
           </button>
           <div className="ml-auto flex items-center gap-4">
+            <Link
+              href="/notifications"
+              aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications, none unread"}
+              className="relative rounded-lg p-2 text-navy hover:bg-gray-100"
+            >
+              <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+              </svg>
+              {unread > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 min-w-5 rounded-full bg-accent px-1.5 text-center text-xs font-bold text-white">
+                  {unread > 99 ? "99+" : unread}
+                </span>
+              )}
+            </Link>
             <span className="flex items-center gap-2 text-sm text-navy">
               <span className="font-semibold">{userName}</span>
               <span className="rounded-full bg-navy px-2.5 py-0.5 text-xs font-semibold text-white">{roleLabel}</span>
@@ -79,6 +100,15 @@ export default function AppShell({
           </div>
         </header>
         <main className="flex-1 p-4 md:p-6">{children}</main>
+        <footer className="border-t border-gray-200 bg-white px-4 py-3 text-xs text-gray-500 md:px-6">
+          {instituteName}
+          {contactEmail && (
+            <>
+              {" · Need help? "}
+              <a href={`mailto:${contactEmail}`} className="font-semibold text-accent hover:underline">{contactEmail}</a>
+            </>
+          )}
+        </footer>
       </div>
     </div>
   );

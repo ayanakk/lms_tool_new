@@ -119,3 +119,11 @@ export function enrolWholeBatch(batchId: number): { enrolled: number; students: 
   for (const c of courses) enrolled += enrolStudents(c.id, students);
   return { enrolled, students: students.length, courses: courses.length };
 }
+
+// Puts the given students in the batch and enrols them in every course of the batch.
+export function enrolStudentsInBatch(batchId: number, studentIds: string[]): number {
+  addBatchStudents(batchId, studentIds);
+  let enrolled = 0;
+  for (const c of listBatchCourses(batchId)) enrolled += enrolStudents(c.id, studentIds);
+  return enrolled;
+}
