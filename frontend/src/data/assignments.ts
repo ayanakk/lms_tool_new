@@ -6,6 +6,7 @@ import { db } from "./db";
 export type Assignment = {
   id: number;
   courseId: number;
+  sectionId: number | null; // the section it belongs to (optional, used for section-wise performance)
   title: string;
   instructions: string;
   dueAt: string; // UTC
@@ -33,7 +34,7 @@ export function statusOf(submission: Submission | undefined): Status {
   return submission.isLate ? "Late Submission" : "Submitted";
 }
 
-const assignmentColumns = "id, course_id AS courseId, title, instructions, due_at AS dueAt, max_marks AS maxMarks";
+const assignmentColumns = "id, course_id AS courseId, section_id AS sectionId, title, instructions, due_at AS dueAt, max_marks AS maxMarks";
 const submissionColumns = `id, assignment_id AS assignmentId, student_id AS studentId, file_name AS fileName,
   submitted_at AS submittedAt, is_late AS isLate, marks, feedback, graded_at AS gradedAt`;
 
@@ -50,10 +51,10 @@ export function getAssignment(id: number): Assignment | undefined {
   return db.prepare(`SELECT ${assignmentColumns} FROM assignments WHERE id = ?`).get(id) as Assignment | undefined;
 }
 
-export function createAssignment(courseId: number, title: string, instructions: string, dueAt: string, maxMarks: number) {
+export function createAssignment(courseId: number, sectionId: number | null, title: string, instructions: string, dueAt: string, maxMarks: number) {
   db.prepare(
-    "INSERT INTO assignments (course_id, title, instructions, due_at, max_marks, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-  ).run(courseId, title, instructions, dueAt, maxMarks, new Date().toISOString());
+    "INSERT INTO assignments (course_id, section_id, title, instructions, due_at, max_marks, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+  ).run(courseId, sectionId, title, instructions, dueAt, maxMarks, new Date().toISOString());
 }
 
 // ---------- submissions ----------

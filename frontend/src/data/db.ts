@@ -125,6 +125,21 @@ const schema = `
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
   );
+  -- Step 5. Lessons a student marked complete, and the last AI summary made for a student (so it is not paid for on every page view).
+  CREATE TABLE IF NOT EXISTS lesson_progress (
+    user_id TEXT NOT NULL REFERENCES users(id),
+    lesson_id INTEGER NOT NULL REFERENCES lessons(id),
+    completed_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, lesson_id)
+  );
+  CREATE TABLE IF NOT EXISTS ai_summaries (
+    student_id TEXT NOT NULL REFERENCES users(id),
+    scope_key TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    model TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (student_id, scope_key)
+  );
 `;
 
 // Older databases get the Step 4C columns: courses.status (Active / Hidden) and enrollments.enrolled_at.
@@ -134,6 +149,9 @@ function addMissingCourseColumns(db: DatabaseSync) {
     (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some((c) => c.name === column);
   if (!has("courses", "status")) db.exec("ALTER TABLE courses ADD COLUMN status TEXT NOT NULL DEFAULT 'active'");
   if (!has("enrollments", "enrolled_at")) db.exec("ALTER TABLE enrollments ADD COLUMN enrolled_at TEXT NOT NULL DEFAULT ''");
+  // Step 5: the time of the last successful login, and the (optional) section an assignment belongs to.
+  if (!has("users", "last_login_at")) db.exec("ALTER TABLE users ADD COLUMN last_login_at TEXT");
+  if (!has("assignments", "section_id")) db.exec("ALTER TABLE assignments ADD COLUMN section_id INTEGER REFERENCES sections(id)");
 }
 
 // Older databases (created before Step 4B) get the new user columns added. Existing rows are kept.

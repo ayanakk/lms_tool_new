@@ -2,6 +2,7 @@
 // Student-only server action: submit (or replace) a PDF.
 // It checks on the server that the user is a student enrolled in the assignment's course.
 import { logActivity } from "@/data/activity";
+import { getLessonCourseId, setLessonComplete } from "@/data/progress";
 import { getAssignment, getSubmission, saveSubmission } from "@/data/assignments";
 import { getCourseForUser } from "@/data/courses";
 import { deleteStoredPdf, readPdf, storePdf } from "@/data/files";
@@ -31,4 +32,18 @@ export async function submitAssignment(_prev: ActionState, formData: FormData): 
 
   refreshPages();
   return { success: isLate ? "Submitted. It is marked as a late submission." : "Submitted." };
+}
+
+// ---------- Student: mark a lesson complete (or undo it) ----------
+export async function setLessonCompleteAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const user = await userWithRole("student");
+  if (!user) return NOT_ALLOWED;
+
+  const lessonId = Number(text(formData, "lessonId"));
+  const courseId = getLessonCourseId(lessonId);
+  if (!courseId || !getCourseForUser(user, courseId)) return NOT_ALLOWED; // must be enrolled in a visible course
+
+  setLessonComplete(user.id, lessonId, text(formData, "complete") === "yes");
+  refreshPages();
+  return {};
 }

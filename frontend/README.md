@@ -70,3 +70,25 @@ See "Code structure" in `CLAUDE.md` at the project root. In short:
   Users see them under the bell icon in the top bar (unread count) on the **Notifications** page, with "Mark all as read".
 - **Settings**: institute name (login page, footer), contact email (login page, footer) and passing percentage (reports and the student's graded work). Only these three exist because only these are used.
 - Older databases are upgraded automatically (new tables `activity_log`, `announcements`, `announcement_reads`, `settings`); existing rows are kept.
+
+## Step 5: student analysis
+- **Lessons**: a student can press "Mark complete" next to a lesson (and undo it). Only students enrolled in a visible course can.
+- **Student profile** (`/analysis`): lesson completion, submission rate, average score, late and missing work, last login,
+  a score-trend line chart (with the pass mark) and a section-wise bar chart plus a table with the same figures (Recharts).
+  An assignment can be linked to a section when the teacher creates it ("Section" box); work without a section is shown as "not linked".
+- **Status**: On Track, Needs Attention, At Risk or Not Enough Data, always with the reasons and the real figures.
+  All thresholds are in one documented file: `src/modules/shared/analysis/config.ts`. The pass mark comes from Settings.
+  Work that was due before the student was enrolled is not counted as missing.
+- **Who sees what** (checked on the server): a student sees only themselves; a teacher sees only students of their own courses;
+  the admin sees everyone. Teacher and admin get a list (worst status first) with course, date and (admin) batch filters.
+  The date filter applies to the assignments' due dates.
+- **AI summary and revision suggestions**: set `AI_API_KEY` and `AI_MODEL` (and optionally `AI_API_BASE_URL`, default OpenAI) in
+  `frontend/.env.local` (see `.env.example`). Any OpenAI-compatible service works. The summary is made when someone presses the button,
+  kept in the database, and shown with its date. Only recorded figures, course and section titles are sent: no names, no emails, no ids.
+  If it is not set up, the page says so. With Not Enough Data it makes no summary. Repeated clicks within 30 seconds are refused.
+- **Demo data command** (separate from the app): `npm run seed:demo` adds 12 labelled demo students (`[DEMO] ...`, emails
+  `demo.analysis.01..12@eclat-demo.com`, password `Demo#Analysis1`) with demo assignments, marks, lesson progress and a `[DEMO] Batch`,
+  one student for each status. Run it after starting the app once (so the database is upgraded). Running it twice adds nothing twice.
+  `npm run seed:demo:remove` removes only those demo items. Set `LMS_DATA_DIR` to use another folder.
+- Older databases are upgraded automatically (new `lesson_progress` and `ai_summaries` tables, `users.last_login_at`, `assignments.section_id`);
+  existing rows are kept. "Last login" is recorded from the next login on.

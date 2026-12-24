@@ -3,7 +3,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { createAssignmentAction } from "./actions";
 import { buttonClass, FormMessage, inputClass } from "@/modules/shared/components/formParts";
 
-export default function NewAssignmentForm({ courseId }: { courseId: number }) {
+export default function NewAssignmentForm({ courseId, sections }: { courseId: number; sections: { id: number; title: string }[] }) {
   const [state, action, pending] = useActionState(createAssignmentAction, {});
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -22,6 +22,13 @@ export default function NewAssignmentForm({ courseId }: { courseId: number }) {
         <div>
           <label htmlFor="instructions" className="mb-1 block text-sm font-medium text-navy">Instructions</label>
           <textarea id="instructions" name="instructions" required rows={4} maxLength={5000} className={inputClass} />
+        </div>
+        <div className="sm:w-1/2">
+          <label htmlFor="sectionId" className="mb-1 block text-sm font-medium text-navy">Section (optional, used for section-wise performance)</label>
+          <select id="sectionId" name="sectionId" defaultValue="" className={inputClass}>
+            <option value="">Not linked to a section</option>
+            {sections.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+          </select>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>

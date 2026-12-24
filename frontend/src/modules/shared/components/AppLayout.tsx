@@ -17,6 +17,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
     { href: dashboardPath(user.role), label: "Dashboard" },
     { href: "/courses", label: user.role === "admin" ? "All Courses" : "My Courses" },
   ];
+  nav.push({ href: "/analysis", label: user.role === "student" ? "My Progress" : "Student Analysis" });
   if (user.role === "admin") nav.push({ href: "/admin/site-administration", label: "Site Administration" });
   return (
     <AppShell

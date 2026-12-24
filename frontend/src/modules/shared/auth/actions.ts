@@ -2,7 +2,7 @@
 // Server actions: this code only ever runs on the server.
 import { redirect } from "next/navigation";
 import { logActivity } from "@/data/activity";
-import { findUserByEmail, findUserById, setUserPassword } from "@/data/users";
+import { findUserByEmail, findUserById, recordLogin, setUserPassword } from "@/data/users";
 import type { ActionState } from "@/modules/shared/lib/actionState";
 import { checkPassword, hashPassword, passwordMatches } from "@/modules/shared/lib/passwords";
 import { createSession, dashboardPath, destroySession, getCurrentUser } from "@/modules/shared/lib/session";
@@ -35,6 +35,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   }
 
   await createSession(user.id);
+  recordLogin(user.id);
   logActivity(user, "Logged in");
   redirect(user.forcePasswordChange ? "/change-password" : dashboardPath(user.role));
 }

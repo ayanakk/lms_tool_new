@@ -153,6 +153,10 @@ export function setUserPassword(id: string, passwordHash: string, forcePasswordC
   db.prepare("UPDATE users SET password_hash = ?, force_password_change = ? WHERE id = ?").run(passwordHash, forcePasswordChange ? 1 : 0, id);
 }
 
+export function recordLogin(id: string) {
+  db.prepare("UPDATE users SET last_login_at = ? WHERE id = ?").run(new Date().toISOString(), id);
+}
+
 export function setUserStatus(id: string, status: UserStatus) {
   db.prepare("UPDATE users SET status = ? WHERE id = ?").run(status, id);
 }

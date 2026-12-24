@@ -3,7 +3,7 @@
 // Every action checks on the server: who is logged in, their role, and their access to the course.
 import { logActivity } from "@/data/activity";
 import { createAssignment, getSubmissionById, gradeSubmission } from "@/data/assignments";
-import { getCourseForUser } from "@/data/courses";
+import { getCourseContent, getCourseForUser } from "@/data/courses";
 import { readPdf, storePdf } from "@/data/files";
 import { addMaterial, getSectionCourseId } from "@/data/materials";
 import { istInputToUtc } from "@/modules/shared/lib/dates";
@@ -49,7 +49,11 @@ export async function createAssignmentAction(_prev: ActionState, formData: FormD
   if (!dueAt) return { error: "Please choose a due date and time." };
   if (!Number.isInteger(maxMarks) || maxMarks < 1 || maxMarks > 1000) return { error: "Maximum marks must be a whole number from 1 to 1000." };
 
-  createAssignment(courseId, title, instructions, dueAt, maxMarks);
+  const sectionText = text(formData, "sectionId");
+  const sectionId = sectionText ? Number(sectionText) : null;
+  if (sectionId !== null && !getCourseContent(courseId).some((s) => s.id === sectionId)) return { error: "Please choose a section of this course." };
+
+  createAssignment(courseId, sectionId, title, instructions, dueAt, maxMarks);
   logActivity(user, "Assignment created", `"${title}" (course ${courseId})`);
   refreshPages();
   return { success: "Assignment created." };

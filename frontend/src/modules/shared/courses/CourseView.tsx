@@ -12,16 +12,19 @@ import { dashboardPath } from "@/modules/shared/lib/session";
 // The course page, the same for every role. Role-only parts are passed in from outside:
 //   assignmentTools: shown under the assignment list (the teacher's "create assignment" form)
 //   sectionTools:    shown under each section (the teacher's "upload notes" form)
+//   lessonTools:     shown next to each lesson (the student's "mark complete" button)
 export default function CourseView({
   user,
   course,
   assignmentTools,
   sectionTools,
+  lessonTools,
 }: {
   user: User;
   course: Course;
   assignmentTools?: ReactNode;
   sectionTools?: (sectionId: number) => ReactNode;
+  lessonTools?: (lessonId: number) => ReactNode; // the student's "mark complete" button
 }) {
   const sections = getCourseContent(course.id);
   const materials = listMaterials(course.id);
@@ -76,11 +79,14 @@ export default function CourseView({
               </h2>
               <ol className="mt-3 divide-y divide-gray-100">
                 {s.lessons.map((l, j) => (
-                  <li key={l.id} className="py-3">
-                    <p className="font-medium text-navy">
-                      {i + 1}.{j + 1} {l.title}
-                    </p>
-                    <p className="text-sm text-gray-500">{l.description}</p>
+                  <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                    <div>
+                      <p className="font-medium text-navy">
+                        {i + 1}.{j + 1} {l.title}
+                      </p>
+                      <p className="text-sm text-gray-500">{l.description}</p>
+                    </div>
+                    {lessonTools?.(l.id)}
                   </li>
                 ))}
               </ol>
