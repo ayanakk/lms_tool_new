@@ -28,6 +28,7 @@ export default async function Page({ params }: PageProps<"/courses/[id]">) {
   const allProgress = user.role === "student" ? [] : listProgressForCourse(course.id);
   return (
     <CourseView
+      canEditContent={user.role !== "student"}
       user={user}
       course={course}
       assignmentTools={isTeacher ? <NewAssignmentForm courseId={course.id} sections={getCourseContent(course.id).map((s) => ({ id: s.id, title: s.title }))} /> : null}

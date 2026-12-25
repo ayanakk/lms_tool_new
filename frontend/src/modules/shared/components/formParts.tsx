@@ -98,11 +98,11 @@ export function PdfInput({ name = "file" }: { name?: string }) {
 
 // A clear "+ Add ..." button that opens a form underneath (for teacher actions on the course page).
 // It is a <details>/<summary>, so it opens and closes without extra code.
-export function ActionPanel({ label, children }: { label: string; children: ReactNode }) {
+export function ActionPanel({ label, children, plus = true }: { label: string; children: ReactNode; plus?: boolean }) {
   return (
     <details className="group mt-3">
       <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-navy/20 bg-white px-3 py-1.5 text-sm font-semibold text-navy transition hover:border-accent hover:text-accent group-open:border-accent group-open:text-accent [&::-webkit-details-marker]:hidden">
-        <Icon name="plus" />
+        {plus && <Icon name="plus" />}
         {label}
       </summary>
       <div className="mt-3 rounded-xl border border-gray-200 bg-gray-50 p-4">{children}</div>

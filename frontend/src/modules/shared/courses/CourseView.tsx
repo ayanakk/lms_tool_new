@@ -6,6 +6,7 @@ import { listMaterials } from "@/data/materials";
 import { listVideos, type Video } from "@/data/videos";
 import type { User } from "@/data/users";
 import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
+import { AddLessonForm, AddSectionForm, LessonEditor, SectionEditor } from "./ContentForms";
 import Icon, { type IconName } from "@/modules/shared/components/icons";
 import StatusBadge from "@/modules/shared/components/StatusBadge";
 import { formatIST } from "@/modules/shared/lib/dates";
@@ -17,6 +18,7 @@ import { dashboardPath } from "@/modules/shared/lib/session";
 //   lessonTools:     shown next to each lesson (the student's "mark complete" button)
 //   videoView:       how one video is shown (student: the player, teacher/admin: the progress table)
 //   videoTools:      shown under the videos of each section (the teacher's "add video" form)
+//   canEditContent:  true for the course's teacher and for admins: shows add / edit / remove for sections and lessons
 export default function CourseView({
   user,
   course,
@@ -25,6 +27,7 @@ export default function CourseView({
   lessonTools,
   videoView,
   videoTools,
+  canEditContent = false,
 }: {
   user: User;
   course: Course;
@@ -33,6 +36,7 @@ export default function CourseView({
   lessonTools?: (lessonId: number) => ReactNode;
   videoView: (video: Video) => ReactNode;
   videoTools?: (sectionId: number) => ReactNode;
+  canEditContent?: boolean;
 }) {
   const sections = getCourseContent(course.id);
   const materials = listMaterials(course.id);
@@ -87,7 +91,7 @@ export default function CourseView({
 
       {/* Course content: one collapsible card per section (the first one is open) */}
       <h2 className="mt-8 mb-3 text-lg font-bold text-navy">Course content</h2>
-      {sections.length === 0 && <Empty>This course has no sections yet.</Empty>}
+      {sections.length === 0 && <Empty>This course has no sections yet.{canEditContent && " Use \"Add section\" below to start."}</Empty>}
       <div className="space-y-4">
         {sections.map((s, i) => {
           const sectionNotes = materials.filter((m) => m.sectionId === s.id);
@@ -114,7 +118,7 @@ export default function CourseView({
                   ) : (
                     <ol className="mt-2 divide-y divide-gray-100">
                       {s.lessons.map((l, j) => (
-                        <li key={l.id} className="flex items-start gap-3 py-2.5">
+                        <li key={l.id} className="flex flex-wrap items-start gap-x-3 py-2.5">
                           <span className="mt-0.5 w-10 shrink-0 rounded-md bg-gray-100 py-0.5 text-center text-xs font-semibold text-gray-600">
                             {i + 1}.{j + 1}
                           </span>
@@ -123,10 +127,16 @@ export default function CourseView({
                             {l.description && <p className="line-clamp-2 text-sm text-gray-500">{l.description}</p>}
                           </div>
                           {lessonTools && <div className="shrink-0">{lessonTools(l.id)}</div>}
+                          {canEditContent && (
+                            <div className="basis-full pl-[52px]">
+                              <LessonEditor lessonId={l.id} title={l.title} description={l.description} />
+                            </div>
+                          )}
                         </li>
                       ))}
                     </ol>
                   )}
+                  {canEditContent && <AddLessonForm sectionId={s.id} />}
                 </div>
 
                 {/* Notes */}
@@ -173,11 +183,18 @@ export default function CourseView({
                   )}
                   {videoTools?.(s.id)}
                 </div>
+
+                {canEditContent && (
+                  <div className="border-t border-gray-100 pt-4">
+                    <SectionEditor sectionId={s.id} title={s.title} />
+                  </div>
+                )}
               </div>
             </details>
           );
         })}
       </div>
+      {canEditContent && <AddSectionForm courseId={course.id} />}
     </>
   );
 }
