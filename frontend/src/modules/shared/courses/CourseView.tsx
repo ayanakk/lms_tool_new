@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { getSubmission, listAssignments, statusOf } from "@/data/assignments";
 import { getCourseContent, type Course } from "@/data/courses";
 import { listMaterials } from "@/data/materials";
+import { listVideos, type Video } from "@/data/videos";
 import type { User } from "@/data/users";
 import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
 import StatusBadge from "@/modules/shared/components/StatusBadge";
@@ -13,22 +14,29 @@ import { dashboardPath } from "@/modules/shared/lib/session";
 //   assignmentTools: shown under the assignment list (the teacher's "create assignment" form)
 //   sectionTools:    shown under each section (the teacher's "upload notes" form)
 //   lessonTools:     shown next to each lesson (the student's "mark complete" button)
+//   videoView:       how one video is shown (student: the player, teacher/admin: the progress table)
+//   videoTools:      shown under the videos of each section (the teacher's "add video" form)
 export default function CourseView({
   user,
   course,
   assignmentTools,
   sectionTools,
   lessonTools,
+  videoView,
+  videoTools,
 }: {
   user: User;
   course: Course;
   assignmentTools?: ReactNode;
   sectionTools?: (sectionId: number) => ReactNode;
   lessonTools?: (lessonId: number) => ReactNode; // the student's "mark complete" button
+  videoView: (video: Video) => ReactNode;
+  videoTools?: (sectionId: number) => ReactNode;
 }) {
   const sections = getCourseContent(course.id);
   const materials = listMaterials(course.id);
   const assignments = listAssignments(course.id);
+  const videos = listVideos(course.id);
 
   return (
     <>
@@ -90,6 +98,18 @@ export default function CourseView({
                   </li>
                 ))}
               </ol>
+
+              <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-gray-500">Videos</h3>
+              {videos.filter((v) => v.sectionId === s.id).length === 0 ? (
+                <p className="mt-1 text-sm text-gray-500">No videos yet.</p>
+              ) : (
+                <div className="mt-2 space-y-3">
+                  {videos.filter((v) => v.sectionId === s.id).map((v) => (
+                    <div key={v.id}>{videoView(v)}</div>
+                  ))}
+                </div>
+              )}
+              {videoTools?.(s.id)}
 
               <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-gray-500">Notes (PDF)</h3>
               {sectionMaterials.length === 0 ? (

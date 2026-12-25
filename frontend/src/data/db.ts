@@ -168,6 +168,29 @@ const schema = `
     created_at TEXT NOT NULL,
     UNIQUE (student_id, course_id, subject, exam_name) -- the same exam cannot be entered twice
   );
+  -- Step 7. YouTube videos (a "module" is a section) and what each student watched.
+  -- Only the 11-character YouTube id is stored. A removed video is only hidden (removed_at), so its watch records are kept.
+  -- "covered" has one character per second of the video: '1' = this second was watched, '0' = not. Skipped or replayed parts cannot raise it.
+  CREATE TABLE IF NOT EXISTS videos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    section_id INTEGER NOT NULL REFERENCES sections(id),
+    title TEXT NOT NULL,
+    youtube_id TEXT NOT NULL,
+    created_by TEXT NOT NULL REFERENCES users(id),
+    created_at TEXT NOT NULL,
+    removed_at TEXT
+  );
+  CREATE TABLE IF NOT EXISTS video_progress (
+    user_id TEXT NOT NULL REFERENCES users(id),
+    video_id INTEGER NOT NULL REFERENCES videos(id),
+    plays INTEGER NOT NULL DEFAULT 0,
+    watch_seconds INTEGER NOT NULL DEFAULT 0,
+    duration_seconds INTEGER NOT NULL,
+    covered TEXT NOT NULL,
+    last_watched_at TEXT NOT NULL,
+    last_saved_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, video_id)
+  );
 `;
 
 // Older databases get the Step 4C columns: courses.status (Active / Hidden) and enrollments.enrolled_at.

@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local SQLite database (created automatically on first run)
 /data/
+
+# backups of the data folder
+/data_backup*/
