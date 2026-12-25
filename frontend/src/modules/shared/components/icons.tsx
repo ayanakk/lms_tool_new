@@ -1,0 +1,23 @@
+// Small outline icons (24x24, drawn with the text colour). Used on the course page.
+const paths = {
+  lessons:
+    "M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25",
+  notes:
+    "M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z",
+  videos:
+    "M21 12a9 9 0 11-18 0 9 9 0 0118 0zM15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z",
+  assignments:
+    "M9 12h6m-6 4h4M9 3.75h6a1.5 1.5 0 011.5 1.5V6h-9v-.75A1.5 1.5 0 019 3.75zM7.5 5.25H6A1.5 1.5 0 004.5 6.75v12.75A1.5 1.5 0 006 21h12a1.5 1.5 0 001.5-1.5V6.75A1.5 1.5 0 0018 5.25h-1.5",
+  chevron: "M19.5 8.25l-7.5 7.5-7.5-7.5",
+  plus: "M12 4.5v15m7.5-7.5h-15",
+};
+
+export type IconName = keyof typeof paths;
+
+export default function Icon({ name, className = "h-4 w-4" }: { name: IconName; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d={paths[name]} />
+    </svg>
+  );
+}

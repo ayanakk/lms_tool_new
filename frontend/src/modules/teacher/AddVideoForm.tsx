@@ -1,7 +1,7 @@
 "use client";
 import { useActionState, useEffect, useRef } from "react";
 import { addVideoAction } from "./videoActions";
-import { buttonClass, FormMessage, inputClass } from "@/modules/shared/components/formParts";
+import { ActionPanel, buttonClass, FormMessage, inputClass } from "@/modules/shared/components/formParts";
 
 export default function AddVideoForm({ sectionId }: { sectionId: number }) {
   const [state, action, pending] = useActionState(addVideoAction, {});
@@ -11,9 +11,8 @@ export default function AddVideoForm({ sectionId }: { sectionId: number }) {
   }, [state]);
 
   return (
-    <details className="mt-3 rounded-lg border border-gray-200 p-3">
-      <summary className="cursor-pointer text-sm font-semibold text-navy">Add a YouTube video to this module</summary>
-      <form ref={form} action={action} className="mt-3 space-y-3">
+    <ActionPanel label="Add video">
+      <form ref={form} action={action} className="space-y-3">
         <input type="hidden" name="sectionId" value={sectionId} />
         <input name="title" placeholder="Title, for example: Lecture 1" required maxLength={120} className={inputClass} />
         <input name="link" placeholder="YouTube link, for example: https://www.youtube.com/watch?v=..." required className={inputClass} />
@@ -23,6 +22,6 @@ export default function AddVideoForm({ sectionId }: { sectionId: number }) {
           {pending ? "Adding..." : "Add video"}
         </button>
       </form>
-    </details>
+    </ActionPanel>
   );
 }

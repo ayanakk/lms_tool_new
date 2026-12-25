@@ -1,7 +1,8 @@
 "use client";
 // Small pieces shared by all the forms.
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { ActionState } from "@/modules/shared/lib/actionState";
+import Icon from "./icons";
 import { inputClass } from "./formStyles";
 
 export { buttonClass, checkboxClass, inputClass } from "./formStyles"; // so forms can import everything from here
@@ -92,5 +93,19 @@ export function PdfInput({ name = "file" }: { name?: string }) {
       <p className="mt-1 text-xs text-gray-500">PDF only, up to 5 MB.</p>
       {warning && <p className="text-xs font-semibold text-accent-dark">{warning}</p>}
     </div>
+  );
+}
+
+// A clear "+ Add ..." button that opens a form underneath (for teacher actions on the course page).
+// It is a <details>/<summary>, so it opens and closes without extra code.
+export function ActionPanel({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details className="group mt-3">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-navy/20 bg-white px-3 py-1.5 text-sm font-semibold text-navy transition hover:border-accent hover:text-accent group-open:border-accent group-open:text-accent [&::-webkit-details-marker]:hidden">
+        <Icon name="plus" />
+        {label}
+      </summary>
+      <div className="mt-3 rounded-xl border border-gray-200 bg-gray-50 p-4">{children}</div>
+    </details>
   );
 }

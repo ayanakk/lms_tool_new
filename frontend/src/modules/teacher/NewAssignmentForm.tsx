@@ -1,7 +1,7 @@
 "use client";
 import { useActionState, useEffect, useRef } from "react";
 import { createAssignmentAction } from "./actions";
-import { buttonClass, FormMessage, inputClass } from "@/modules/shared/components/formParts";
+import { ActionPanel, buttonClass, FormMessage, inputClass } from "@/modules/shared/components/formParts";
 
 export default function NewAssignmentForm({ courseId, sections }: { courseId: number; sections: { id: number; title: string }[] }) {
   const [state, action, pending] = useActionState(createAssignmentAction, {});
@@ -11,9 +11,8 @@ export default function NewAssignmentForm({ courseId, sections }: { courseId: nu
   }, [state]);
 
   return (
-    <details className="mt-4 rounded-lg border border-gray-200 p-3">
-      <summary className="cursor-pointer text-sm font-semibold text-navy">Create a new assignment</summary>
-      <form ref={form} action={action} className="mt-3 space-y-3">
+    <ActionPanel label="Create assignment">
+      <form ref={form} action={action} className="space-y-3">
         <input type="hidden" name="courseId" value={courseId} />
         <div>
           <label htmlFor="title" className="mb-1 block text-sm font-medium text-navy">Title</label>
@@ -45,6 +44,6 @@ export default function NewAssignmentForm({ courseId, sections }: { courseId: nu
           {pending ? "Creating..." : "Create assignment"}
         </button>
       </form>
-    </details>
+    </ActionPanel>
   );
 }
