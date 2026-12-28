@@ -9,6 +9,7 @@ type Params = Record<string, string | string[] | undefined>;
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
 // "My Courses" (or "All Courses" for admin): course cards for the courses this user may see, with search and a category filter.
+// Admin always gets the search and filter. Teachers and students get them only with more than 6 courses.
 // manageHref: the admin route passes this in to get a "Manage" button (shared code must not import the admin module).
 export default function CoursesList({
   user,
@@ -19,8 +20,9 @@ export default function CoursesList({
   params?: Params;
   manageHref?: (courseId: number) => string;
 }) {
-  const search = first(params.q).trim().slice(0, 100);
-  const category = listCategories().includes(first(params.category)) ? first(params.category) : "";
+  const showFilter = user.role === "admin" || getCoursesForUser(user).length > 6; // count before filtering
+  const search = showFilter ? first(params.q).trim().slice(0, 100) : "";
+  const category = showFilter && listCategories().includes(first(params.category)) ? first(params.category) : "";
   const courses = getCoursesForUser(user, { search, category }); // only the courses this user may see
   const title = user.role === "admin" ? "All Courses" : "My Courses";
   const filtering = !!(search || category);
@@ -30,28 +32,32 @@ export default function CoursesList({
       <Breadcrumbs items={[{ label: "Dashboard", href: dashboardPath(user.role) }, { label: title }]} />
       <h1 className="text-2xl font-bold text-navy">{title}</h1>
 
-      {/* A normal GET form, so it also works without JavaScript */}
-      <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-white p-4 shadow sm:grid-cols-[1fr_12rem_auto]">
-        <div>
-          <label htmlFor="q" className="mb-1 block text-xs font-semibold text-gray-600">Search title or teacher</label>
-          <input id="q" name="q" defaultValue={search} maxLength={100} className={inputClass} />
-        </div>
-        <div>
-          <label htmlFor="category" className="mb-1 block text-xs font-semibold text-gray-600">Category</label>
-          <select id="category" name="category" defaultValue={category} className={inputClass}>
-            <option value="">All categories</option>
-            {listCategories().map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
-        </div>
-        <div className="flex items-end gap-3">
-          <button className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Apply</button>
-          {filtering && (
-            <Link href="/courses" className="py-2 text-sm font-semibold text-accent hover:underline">Clear</Link>
-          )}
-        </div>
-      </form>
+      {showFilter && (
+        // A normal GET form, so it also works without JavaScript
+        <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-white p-4 shadow sm:grid-cols-[1fr_12rem_auto]">
+          <div>
+            <label htmlFor="q" className="mb-1 block text-xs font-semibold text-gray-600">
+              {user.role === "admin" ? "Search title or teacher" : "Search course title"}
+            </label>
+            <input id="q" name="q" defaultValue={search} maxLength={100} className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="category" className="mb-1 block text-xs font-semibold text-gray-600">Category</label>
+            <select id="category" name="category" defaultValue={category} className={inputClass}>
+              <option value="">All categories</option>
+              {listCategories().map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+          <div className="flex items-end gap-3">
+            <button className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Apply</button>
+            {filtering && (
+              <Link href="/courses" className="py-2 text-sm font-semibold text-accent hover:underline">Clear</Link>
+            )}
+          </div>
+        </form>
+      )}
 
       {courses.length === 0 ? (
         <p className="mt-6 rounded-2xl bg-white p-6 text-gray-600 shadow">
