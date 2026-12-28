@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getSettings } from "@/data/settings";
 import { dashboardPath, getCurrentUser } from "@/modules/shared/lib/session";
+import Spark from "@/modules/shared/spark/Spark";
 import LoginForm from "./LoginForm";
 
 // The font used on eclatinternational.com (only the login page uses it).
@@ -48,7 +49,7 @@ export default function LoginPage() {
       </Suspense>
 
       {/* Top left on computers, centred above the card on smaller screens */}
-      <header className="lg:absolute lg:left-16 lg:top-6">
+      <header className="mt-auto lg:absolute lg:left-16 lg:top-6">
         <Image src="/eclat-logo-white.png" alt="Éclat International" width={130} height={68} priority />
       </header>
 
@@ -81,6 +82,9 @@ export default function LoginPage() {
         </section>
       </div>
 
+
+      {/* Bottom right. On small screens it has its own strip, so it does not sit on the form. */}
+      <Spark className="sticky bottom-0 z-10 mt-auto flex w-full justify-end bg-[#171717] py-1 lg:absolute lg:bottom-4 lg:right-4 lg:w-auto lg:bg-transparent lg:py-0" />
     </main>
   );
 }

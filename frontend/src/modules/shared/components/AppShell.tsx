@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { logout } from "@/modules/shared/auth/actions";
+import Spark from "@/modules/shared/spark/Spark";
 
 type NavItem = { href: string; label: string };
 
@@ -100,7 +101,9 @@ export default function AppShell({
           </div>
         </header>
         <main className="flex-1 p-4 md:p-6">{children}</main>
-        <footer className="border-t border-gray-200 bg-white px-4 py-3 text-xs text-gray-500 md:px-6">
+        {/* Stays at the bottom of the screen. Spark has its own space here, so it never covers the page. */}
+        <footer className="sticky bottom-0 z-10 flex items-center justify-between gap-3 border-t border-gray-200 bg-white px-4 py-2 text-xs text-gray-500 md:px-6">
+          <p className="min-w-0 break-words">
           {instituteName}
           {contactEmail && (
             <>
@@ -108,6 +111,8 @@ export default function AppShell({
               <a href={`mailto:${contactEmail}`} className="font-semibold text-accent hover:underline">{contactEmail}</a>
             </>
           )}
+          </p>
+          <Spark />
         </footer>
       </div>
     </div>

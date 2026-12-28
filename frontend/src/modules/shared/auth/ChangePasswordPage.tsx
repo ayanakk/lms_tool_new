@@ -3,6 +3,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { dashboardPath, getCurrentUser } from "@/modules/shared/lib/session";
 import { logout } from "./actions";
+import Spark from "@/modules/shared/spark/Spark";
 import ChangePasswordForm from "./ChangePasswordForm";
 
 // Shown to users whom the admin forced to choose a new password. Nothing else works until they do.
@@ -34,6 +35,7 @@ export default function ChangePasswordPage() {
       <Suspense fallback={<p className="text-gray-500">Loading...</p>}>
         <Content />
       </Suspense>
+      <Spark className="sticky bottom-0 flex w-full justify-end bg-gray-100 py-1" />
     </main>
   );
 }
