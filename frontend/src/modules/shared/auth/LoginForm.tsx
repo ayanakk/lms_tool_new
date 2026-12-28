@@ -7,7 +7,7 @@ export default function LoginForm() {
   const [show, setShow] = useState(false);
 
   return (
-    <form action={formAction} className="space-y-5">
+    <form action={formAction} className="space-y-4">
       {state.error && (
         <p role="alert" className="border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-accent-dark">
           {state.error}

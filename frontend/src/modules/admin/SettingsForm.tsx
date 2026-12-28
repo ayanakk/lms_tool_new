@@ -12,7 +12,7 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
       <div className="sm:w-2/3">
         <label htmlFor="instituteName" className="mb-1 block text-sm font-medium text-navy">Institute name</label>
         <input id="instituteName" name="instituteName" required maxLength={100} defaultValue={v.instituteName ?? settings.instituteName} className={inputClass} />
-        <p className="mt-1 text-xs text-gray-500">Shown on the login page and in the page footer.</p>
+        <p className="mt-1 text-xs text-gray-500">Shown in the sidebar and the page footer.</p>
       </div>
       <div className="sm:w-2/3">
         <label htmlFor="contactEmail" className="mb-1 block text-sm font-medium text-navy">Contact email (optional)</label>

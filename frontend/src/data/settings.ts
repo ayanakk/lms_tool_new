@@ -1,5 +1,5 @@
 // Site settings. Only settings the app really uses are here:
-//   instituteName     -> sidebar, login page
+//   instituteName     -> sidebar and page footer
 //   contactEmail      -> login page and the footer ("need help?")
 //   passingPercentage -> pass / fail in the reports and on the student's graded work
 import "server-only";

@@ -68,7 +68,7 @@ See "Code structure" in `CLAUDE.md` at the project root. In short:
   Passwords are never written to it. A failed login records the email only when it looks like an email address.
 - **Announcements**: the admin writes one for everyone, a role, or a course (its teacher and enrolled students; students of a Hidden course do not get it).
   Users see them under the bell icon in the top bar (unread count) on the **Notifications** page, with "Mark all as read".
-- **Settings**: institute name (login page, footer), contact email (login page, footer) and passing percentage (reports and the student's graded work). Only these three exist because only these are used.
+- **Settings**: institute name (sidebar, footer), contact email (login page, footer) and passing percentage (reports and the student's graded work). Only these three exist because only these are used.
 - Older databases are upgraded automatically (new tables `activity_log`, `announcements`, `announcement_reads`, `settings`); existing rows are kept.
 
 ## Step 5: student analysis

@@ -17,11 +17,7 @@ async function RedirectIfLoggedIn() {
   return null;
 }
 
-// The institute name and contact email come from the settings (read at request time, not baked in at build time).
-async function SchoolName() {
-  await connection();
-  return <>{getSettings().instituteName}</>;
-}
+// The contact email comes from the settings (read at request time, not baked in at build time).
 async function ContactLine() {
   await connection();
   const { contactEmail } = getSettings();
@@ -33,17 +29,11 @@ async function ContactLine() {
   );
 }
 
-// The large faded "CMA" behind the page. Drawn as SVG so it stretches to any screen width.
+// The large faded "CMA" above the text on the left. It is as wide as its column, so it is never cut off.
 function Watermark() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 1000 400" className="pointer-events-none absolute inset-x-0 top-28 -z-10 h-44 w-full lg:top-0 lg:h-full">
-      <defs>
-        <linearGradient id="cma-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.2" stopColor="#fff" stopOpacity="0.14" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0.03" />
-        </linearGradient>
-      </defs>
-      <text x="500" y="345" textAnchor="middle" textLength="970" lengthAdjust="spacingAndGlyphs" fontSize="400" fontWeight="900" fill="url(#cma-fade)">
+    <svg aria-hidden="true" viewBox="0 0 1000 300" className="mb-8 w-full">
+      <text x="500" y="292" textAnchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" fontSize="400" fontWeight="900" fill="#fff" fillOpacity="0.12">
         CMA
       </text>
     </svg>
@@ -52,41 +42,37 @@ function Watermark() {
 
 export default function LoginPage() {
   return (
-    <main className={`${raleway.className} relative isolate flex min-h-screen flex-col overflow-hidden bg-[#171717] px-5 py-6 lining-nums sm:px-10 lg:px-16`}>
+    <main className={`${raleway.className} relative flex min-h-dvh flex-col items-center justify-center gap-6 bg-[#171717] px-5 py-6 lining-nums lg:px-16`}>
       <Suspense>
         <RedirectIfLoggedIn />
       </Suspense>
-      <Watermark />
 
-      <header className="mx-auto flex w-full max-w-7xl justify-center lg:justify-start">
+      {/* Top left on computers, centred above the card on smaller screens */}
+      <header className="lg:absolute lg:left-16 lg:top-6">
         <Image src="/eclat-logo-white.png" alt="Éclat International" width={130} height={68} priority />
       </header>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center gap-8 py-6 lg:flex-row lg:justify-between lg:gap-12">
-        {/* Computers: the introduction on the left */}
-        <section className="hidden text-white lg:block">
+      {/* Two equal columns. Both blocks have the same width, so the space on the far left and far right matches. */}
+      <div className="grid w-full max-w-7xl justify-items-center lg:grid-cols-2 lg:items-center lg:gap-12">
+        {/* Computers only: the introduction on the left */}
+        <section className="hidden w-full max-w-lg text-white lg:block">
+          <Watermark />
           <p className="text-sm font-semibold uppercase tracking-[0.2em]">Learning Management System</p>
-          <p className="mt-6 text-3xl font-bold text-accent">Chart Your Success Story.</p>
-          <h1 className="mt-2 text-[clamp(2.5rem,3.9vw,4.25rem)] font-bold leading-[1.15]">
-            <span className="block whitespace-nowrap">Experience the</span>
-            <span className="block whitespace-nowrap">Best in CMA Coaching.</span>
+          <p className="mt-6 text-2xl font-bold text-accent">Chart Your Success Story.</p>
+          <h1 className="mt-2 text-[clamp(2rem,3.3vw,2.875rem)] font-bold leading-[1.2]">
+            <span className="block whitespace-nowrap">Master the Numbers.</span>
+            <span className="block whitespace-nowrap">Lead with Confidence.</span>
           </h1>
-          <p className="mt-6 max-w-lg text-balance text-lg leading-relaxed text-white/75">
+          <p className="mt-6 text-balance text-lg leading-relaxed text-white/75">
             Your classes, notes, assignments and progress in one place.
           </p>
         </section>
 
-        {/* Phones and small tablets: a short heading above the card */}
-        <div className="text-center lg:hidden">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Learning Management System</p>
-          <h1 className="mt-2 text-xl font-bold text-accent sm:text-2xl">Chart Your Success Story.</h1>
-        </div>
-
-        <section className="w-full max-w-md shrink-0 border-t-4 border-accent bg-white px-6 py-8 shadow-2xl sm:px-10">
+        <section className="w-full max-w-md border-t-4 border-accent bg-white px-6 py-6 shadow-2xl sm:px-10 lg:max-w-lg">
           <h2 className="text-2xl font-bold text-navy">Student portal</h2>
-          <p className="mb-7 mt-1 text-gray-600">Sign in to continue learning.</p>
+          <p className="mb-5 mt-1 text-gray-600">Sign in to continue learning.</p>
           <LoginForm />
-          <div className="mt-7 border-t border-gray-200 pt-5 text-center text-sm text-gray-500">
+          <div className="mt-5 border-t border-gray-200 pt-4 text-center text-sm text-gray-500">
             <p>For students, teachers and administrators.</p>
             <Suspense>
               <ContactLine />
@@ -95,9 +81,6 @@ export default function LoginPage() {
         </section>
       </div>
 
-      <footer className="mx-auto w-full max-w-7xl text-center text-xs text-white/50 lg:text-left">
-        <Suspense fallback="Éclat International"><SchoolName /></Suspense>
-      </footer>
     </main>
   );
 }
