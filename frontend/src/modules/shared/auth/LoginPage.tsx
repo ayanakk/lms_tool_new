@@ -30,10 +30,10 @@ async function ContactLine() {
   );
 }
 
-// The large faded "CMA" above the text on the left. It is as wide as its column, so it is never cut off.
+// The large faded "CMA" above the text on the left. It is narrower than its column, so it is never cut off.
 function Watermark() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 1000 300" className="mb-8 w-full">
+    <svg aria-hidden="true" viewBox="0 0 1000 300" className="mb-12 w-3/4">
       <text x="500" y="292" textAnchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" fontSize="400" fontWeight="900" fill="#fff" fillOpacity="0.12">
         CMA
       </text>
@@ -58,9 +58,7 @@ export default function LoginPage() {
         {/* Computers only: the introduction on the left */}
         <section className="hidden w-full max-w-lg text-white lg:block">
           <Watermark />
-          <p className="text-sm font-semibold uppercase tracking-[0.2em]">Learning Management System</p>
-          <p className="mt-6 text-2xl font-bold text-accent">Chart Your Success Story.</p>
-          <h1 className="mt-2 text-[clamp(2rem,3.3vw,2.875rem)] font-bold leading-[1.2]">
+          <h1 className="text-[clamp(2rem,3.3vw,2.875rem)] font-bold leading-[1.2]">
             <span className="block whitespace-nowrap">Master the Numbers.</span>
             <span className="block whitespace-nowrap">Lead with Confidence.</span>
           </h1>
