@@ -8,7 +8,8 @@ import Initials from "@/modules/shared/components/Initials";
 import { formatIST, greetingFor } from "@/modules/shared/lib/dates";
 import BannerArt from "./BannerArt";
 
-const card = "rounded-2xl border border-gray-200 bg-white p-5 shadow-sm";
+const card = "rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm";
+const heading = "text-[17px] font-bold text-navy";
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 const blue = "bg-blue-100 text-blue-700";
 const green = "bg-green-100 text-green-700";
@@ -51,35 +52,35 @@ export default function TeacherDashboard({ user }: { user: User }) {
   actions.push({ label: "Student Performance", href: "/analysis", icon: "progress", tint: purple });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* Banner */}
-      <section className="flex items-center gap-4 overflow-hidden rounded-2xl border border-gray-200 bg-linear-to-r from-white via-white to-blue-100 p-5 shadow-sm sm:gap-6">
+      <section className="flex min-h-[120px] items-center gap-4 overflow-hidden rounded-xl border border-gray-200 bg-linear-to-r from-white via-white to-blue-100 px-5 py-3 shadow-sm">
         <span className="hidden sm:block">
-          <Initials name={user.name} size={96} />
+          <Initials name={user.name} size={72} />
         </span>
-        <div className="min-w-0 flex-1 break-words sm:border-l sm:border-gray-200 sm:pl-6">
-          <h1 className="text-2xl font-bold text-navy sm:text-3xl">{greetingFor(user.name, now)}!</h1>
-          <p className="mt-1 text-gray-600">Welcome back to your teaching workspace.</p>
-          <p className="mt-1 text-sm text-navy">
+        <div className="min-w-0 flex-1 break-words sm:border-l sm:border-gray-200 sm:pl-4">
+          <h1 className="text-[26px] font-bold leading-tight text-navy">{greetingFor(user.name, now)}!</h1>
+          <p className="mt-0.5 text-sm text-gray-600">Welcome back to your teaching workspace.</p>
+          <p className="text-xs text-navy">
             {now.toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", year: "numeric" })} · Demo data
           </p>
         </div>
-        <BannerArt className="hidden w-48 shrink-0 lg:block" />
+        <BannerArt className="hidden w-40 shrink-0 lg:block" />
       </section>
 
       {/* Four figures */}
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Figure icon="lessons" tint={blue} line="border-t-blue-700" value={courses.length} label="Assigned Courses" />
         <Figure icon="students" tint={green} line="border-t-green-700" value={students.size} label="Total Students" />
         <Figure icon="assignments" tint={amber} line="border-t-amber-700" value={waiting.length} label="Pending Reviews" />
         <Figure icon="layers" tint={purple} line="border-t-purple-700" value={assignments.length} label="Assignments Created" />
       </div>
 
-      <div className="grid items-start gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-3 lg:grid-cols-2">
         {/* Courses */}
         <section className={`${card} min-w-0`}>
-          <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-3">
-            <h2 className="text-lg font-bold text-navy">My Assigned Courses</h2>
+          <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-2">
+            <h2 className={heading}>My Assigned Courses</h2>
             {courses.length > 0 && (
               <Link href="/courses" className="shrink-0 text-sm font-semibold text-blue-700 hover:underline">
                 View All →
@@ -92,15 +93,15 @@ export default function TeacherDashboard({ user }: { user: User }) {
             <ul className="divide-y divide-gray-100">
               {courses.map((c, i) => (
                 <li key={c.id}>
-                  <Link href={`/courses/${c.id}`} className="flex items-center gap-3 py-3 hover:bg-gray-50">
-                    <span aria-hidden="true" className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center overflow-hidden rounded-xl text-center text-sm font-bold leading-tight ${i % 2 ? amber : blue}`}>
+                  <Link href={`/courses/${c.id}`} className="flex items-center gap-3 py-2 hover:bg-gray-50">
+                    <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 flex-col items-center justify-center overflow-hidden rounded-lg text-center text-xs font-bold leading-tight ${i % 2 ? amber : blue}`}>
                       {c.title.split(/\s+/).slice(0, 2).map((word, j) => (
                         <span key={j} className="max-w-full truncate px-1">{word}</span>
                       ))}
                     </span>
                     <span className="min-w-0 flex-1 break-words">
-                      <span className="block font-semibold text-navy">{c.title}</span>
-                      <span className="block text-sm text-gray-500">
+                      <span className="block text-sm font-semibold text-navy">{c.title}</span>
+                      <span className="block text-xs text-gray-500">
                         {plural(c.studentCount, "Student")} · {plural(c.lessonCount, "Lesson")}
                       </span>
                     </span>
@@ -115,9 +116,9 @@ export default function TeacherDashboard({ user }: { user: User }) {
           )}
         </section>
 
-        <div className="min-w-0 space-y-4">
+        <div className="min-w-0 space-y-3">
           <section className={card}>
-            <h2 className="border-b border-gray-100 pb-3 text-lg font-bold text-navy">Needs your attention</h2>
+            <h2 className={`${heading} border-b border-gray-100 pb-2`}>Needs your attention</h2>
             <div className="divide-y divide-gray-100">
               <Attention icon="assignments" tint={red} title="Assignment submissions" note="Awaiting evaluation" badge="Pending" items={waiting.map(submissionItem)} empty="Nothing to grade." />
               <Attention icon="students" tint={green} title="Recent student submissions" note="Received in the last 7 days" badge="New" items={recent.map(submissionItem)} empty="No new submissions." />
@@ -134,11 +135,11 @@ export default function TeacherDashboard({ user }: { user: User }) {
           </section>
 
           <section className={card}>
-            <h2 className="text-lg font-bold text-navy">Quick Actions</h2>
-            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <h2 className={heading}>Quick Actions</h2>
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {actions.map((a) => (
-                <Link key={a.label} href={a.href} className={`flex flex-col items-center gap-2 rounded-xl p-3 text-center hover:brightness-95 ${a.tint}`}>
-                  <Icon name={a.icon} className="h-7 w-7" />
+                <Link key={a.label} href={a.href} className={`flex flex-col items-center gap-1 rounded-lg p-2 text-center hover:brightness-95 ${a.tint}`}>
+                  <Icon name={a.icon} className="h-5 w-5" />
                   <span className="text-xs font-semibold text-navy">{a.label}</span>
                 </Link>
               ))}
@@ -152,12 +153,12 @@ export default function TeacherDashboard({ user }: { user: User }) {
 
 function Figure({ icon, tint, line, value, label }: { icon: IconName; tint: string; line: string; value: number; label: string }) {
   return (
-    <div className={`flex items-center gap-3 rounded-2xl border-t-4 bg-white p-4 shadow-sm ${line}`}>
-      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${tint}`}>
-        <Icon name={icon} className="h-7 w-7" />
+    <div className={`flex min-h-[90px] items-center gap-3 rounded-xl border-t-4 bg-white px-4 py-2 shadow-sm ${line}`}>
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tint}`}>
+        <Icon name={icon} className="h-6 w-6" />
       </span>
       <div className="min-w-0">
-        <p className="text-2xl font-bold leading-tight text-navy">{value}</p>
+        <p className="text-[24px] font-bold leading-tight text-navy">{value}</p>
         <p className="text-sm text-gray-600">{label}</p>
       </div>
     </div>
@@ -168,7 +169,7 @@ function Figure({ icon, tint, line, value, label }: { icon: IconName; tint: stri
 function Attention({ icon, tint, title, note, badge, items, empty }: { icon: IconName; tint: string; title: string; note: string; badge: string; items: Item[]; empty: string }) {
   const row = (badgeArea: ReactNode) => (
     <>
-      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tint}`}>
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tint}`}>
         <Icon name={icon} className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1 break-words">
@@ -179,11 +180,11 @@ function Attention({ icon, tint, title, note, badge, items, empty }: { icon: Ico
     </>
   );
   if (items.length === 0) {
-    return <div className="flex items-center gap-3 py-3">{row(<span className="shrink-0 text-right text-xs text-gray-500">{empty}</span>)}</div>;
+    return <div className="flex items-center gap-3 py-2">{row(<span className="shrink-0 text-right text-xs text-gray-500">{empty}</span>)}</div>;
   }
   return (
     <details className="group">
-      <summary className="flex cursor-pointer list-none items-center gap-3 py-3 hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center gap-3 py-2 hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
         {row(
           <>
             <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${tint}`}>
@@ -193,7 +194,7 @@ function Attention({ icon, tint, title, note, badge, items, empty }: { icon: Ico
           </>,
         )}
       </summary>
-      <ul className="mb-3 space-y-2 sm:pl-[52px]">
+      <ul className="mb-2 space-y-1.5 sm:pl-12">
         {items.slice(0, 5).map((item) => (
           <li key={item.key} className="break-words">
             <Link href={item.href} className="text-sm font-semibold text-navy hover:text-accent hover:underline">

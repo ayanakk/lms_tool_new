@@ -43,10 +43,10 @@ async function Shell({ children }: { children: React.ReactNode }) {
       avatar={isTeacher ? <Initials name={user.name} /> : <StudentPhoto studentId={user.id} name={user.name} hasPhoto={!!getPhotoName(user.id)} size={36} />}
       profileCard={
         isTeacher ? (
-          <div className="mt-4 flex items-center gap-3 rounded-xl bg-white/10 p-3">
-            <Initials name={user.name} size={48} />
+          <div className="mt-3 flex items-center gap-2.5 rounded-xl bg-white/10 p-2.5">
+            <Initials name={user.name} size={38} />
             <div className="min-w-0">
-              <p className="break-words font-semibold">{user.name}</p>
+              <p className="break-words text-sm font-semibold">{user.name}</p>
               <span className="rounded-full bg-blue-800 px-2.5 py-0.5 text-xs font-semibold">{roleLabels.teacher}</span>
             </div>
           </div>
