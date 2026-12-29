@@ -1,7 +1,7 @@
 // Turns the recorded facts (from src/data/analysis.ts) into figures. Pure maths, no database here.
 import type { StudentFacts } from "@/data/analysis";
 
-export type TrendPoint = { label: string; percent: number };
+export type TrendPoint = { label: string; percent: number; at: string }; // at = when it was scored (UTC)
 export type SectionMetric = { course: string; section: string; completionPct: number | null; averageScorePct: number | null; gradedCount: number };
 export type Metrics = {
   lessonsTotal: number;
@@ -89,7 +89,7 @@ export function computeMetrics(facts: StudentFacts, now: Date, trendWindow: numb
     lateTitles: late.map((a) => a.title),
     gradedCount: graded.length,
     averageScorePct: scores.length ? round1(mean(scores)) : null,
-    trend: graded.map((g) => ({ label: g.label, percent: round1(g.percent) })),
+    trend: graded.map((g) => ({ label: g.label, percent: round1(g.percent), at: g.at })),
     trendDropPoints,
     sections,
     lastLoginAt: facts.lastLoginAt,

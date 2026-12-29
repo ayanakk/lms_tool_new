@@ -7,12 +7,15 @@ import { useState } from "react";
 import { logout } from "@/modules/shared/auth/actions";
 import Spark from "@/modules/shared/spark/Spark";
 import { buttonStyle } from "./formStyles";
+import Icon, { type IconName } from "./icons";
 
-type NavGroup = { heading: string; items: { href: string; label: string }[] };
+export type NavGroup = { heading?: string; items: { href: string; label: string; icon: IconName }[] };
 
 export default function AppShell({
   userName,
   roleLabel,
+  avatar,
+  greeting,
   nav,
   unread,
   instituteName,
@@ -20,7 +23,9 @@ export default function AppShell({
   children,
 }: {
   userName: string;
-  roleLabel: string;
+  roleLabel: string; // empty = no badge
+  avatar: React.ReactNode; // the photo or initial next to the name
+  greeting?: { title: string; date: string }; // only students have one; shown on their dashboard
   nav: NavGroup[];
   unread: number; // unread announcements, shown on the bell
   instituteName: string;
@@ -32,6 +37,8 @@ export default function AppShell({
   // The menu item with the longest matching address is the active one.
   const matches = nav.flatMap((group) => group.items).filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"));
   const activeHref = matches.sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const welcome = pathname === "/student" ? greeting : undefined;
+  const menuLink = "flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium";
 
   return (
     <div className="min-h-screen bg-gray-100 md:flex">
@@ -51,8 +58,8 @@ export default function AppShell({
         </div>
         <nav aria-label="Main menu" className="mt-6 space-y-5">
           {nav.map((group) => (
-            <div key={group.heading}>
-              <p className="px-3 text-xs font-bold uppercase tracking-wider text-white/50">{group.heading}</p>
+            <div key={group.heading ?? "menu"}>
+              {group.heading && <p className="px-3 text-xs font-bold uppercase tracking-wider text-white/50">{group.heading}</p>}
               <ul className="mt-1 space-y-1">
                 {group.items.map((item) => {
                   const active = item.href === activeHref;
@@ -62,10 +69,9 @@ export default function AppShell({
                         href={item.href}
                         onClick={() => setOpen(false)}
                         aria-current={active ? "page" : undefined}
-                        className={`block rounded-lg px-3 py-2.5 text-base font-medium ${
-                          active ? "bg-accent text-white" : "text-white/80 hover:bg-white/10"
-                        }`}
+                        className={`${menuLink} ${active ? "bg-accent text-white" : "text-white/80 hover:bg-white/10"}`}
                       >
+                        <Icon name={item.icon} className="h-5 w-5 shrink-0" />
                         {item.label}
                       </Link>
                     </li>
@@ -74,15 +80,28 @@ export default function AppShell({
               </ul>
             </div>
           ))}
+          <form action={logout}>
+            <button className={`${menuLink} w-full text-white/80 hover:bg-white/10`}>
+              <Icon name="logout" className="h-5 w-5 shrink-0" />
+              Log out
+            </button>
+          </form>
         </nav>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* One line on every screen size. On phones the role badge is left out and a long name is cut short. */}
-        <header className="flex items-center gap-2 border-b border-gray-200 bg-white px-4 py-3 sm:gap-4 md:px-6">
+        {/* With a greeting the bar blends into the page, and on phones the greeting gets its own line. */}
+        <header className={`flex flex-wrap items-center gap-2 px-4 py-3 sm:flex-nowrap sm:gap-4 md:px-6 ${welcome ? "md:pt-6" : "border-b border-gray-200 bg-white"}`}>
           <button type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className={`${buttonStyle("normal")} md:hidden`}>
             Menu
           </button>
+          {welcome && (
+            <div className="order-last min-w-0 basis-full sm:order-none sm:basis-auto">
+              <h1 className="break-words text-2xl font-bold text-navy">{welcome.title}</h1>
+              <p className="text-sm text-gray-500">{welcome.date}</p>
+            </div>
+          )}
           <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-4">
             <Link
               href="/notifications"
@@ -100,12 +119,10 @@ export default function AppShell({
               )}
             </Link>
             <span className="flex min-w-0 items-center gap-2 text-sm text-navy">
+              {avatar}
               <span className="truncate font-semibold">{userName}</span>
-              <span className="hidden shrink-0 rounded-full bg-navy px-2.5 py-0.5 text-xs font-semibold text-white sm:inline">{roleLabel}</span>
+              {roleLabel && <span className="hidden shrink-0 rounded-full bg-navy px-2.5 py-0.5 text-xs font-semibold text-white sm:inline">{roleLabel}</span>}
             </span>
-            <form action={logout} className="shrink-0">
-              <button className={buttonStyle("normal")}>Logout</button>
-            </form>
           </div>
         </header>
         <main className="flex-1 p-4 md:p-6">{children}</main>

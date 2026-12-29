@@ -124,8 +124,7 @@ export function listStudentSubmissions(assignment: Assignment): { studentId: str
 
 // ---------- dashboard lists ----------
 
-export type PendingAssignment = { id: number; courseId: number; title: string; courseTitle: string; dueAt: string };
-export type RecentGrade = { assignmentId: number; courseId: number; title: string; courseTitle: string; marks: number; maxMarks: number };
+export type Feedback = { assignmentId: number; courseId: number; title: string; courseTitle: string; teacherName: string; marks: number; maxMarks: number; feedback: string };
 export type WaitingSubmission = {
   assignmentId: number;
   courseId: number;
@@ -136,31 +135,21 @@ export type WaitingSubmission = {
   isLate: boolean;
 };
 
-// Assignments in the student's courses that they have not submitted yet (oldest due date first).
-export function getPendingAssignments(studentId: string): PendingAssignment[] {
+// The newest teacher feedback the student received, only from active courses they are still enrolled in.
+export function getLatestFeedback(studentId: string): Feedback | undefined {
   return db
     .prepare(
-      `SELECT a.id, a.course_id AS courseId, a.title, c.title AS courseTitle, a.due_at AS dueAt
-       FROM assignments a
-       JOIN courses c ON c.id = a.course_id
-       JOIN enrollments e ON e.course_id = a.course_id AND e.user_id = ?
-       WHERE c.status = 'active' AND NOT EXISTS (SELECT 1 FROM submissions s WHERE s.assignment_id = a.id AND s.student_id = ?)
-       ORDER BY a.due_at LIMIT 10`,
-    )
-    .all(studentId, studentId) as PendingAssignment[];
-}
-
-export function getRecentGrades(studentId: string): RecentGrade[] {
-  return db
-    .prepare(
-      `SELECT a.id AS assignmentId, a.course_id AS courseId, a.title, c.title AS courseTitle, s.marks, a.max_marks AS maxMarks
+      `SELECT a.id AS assignmentId, a.course_id AS courseId, a.title, c.title AS courseTitle, t.name AS teacherName,
+         s.marks, a.max_marks AS maxMarks, s.feedback
        FROM submissions s
        JOIN assignments a ON a.id = s.assignment_id
        JOIN courses c ON c.id = a.course_id
-       WHERE s.student_id = ? AND s.marks IS NOT NULL
-       ORDER BY s.graded_at DESC LIMIT 5`,
+       JOIN users t ON t.id = c.teacher_id
+       JOIN enrollments e ON e.course_id = c.id AND e.user_id = s.student_id
+       WHERE s.student_id = ? AND c.status = 'active' AND s.marks IS NOT NULL AND TRIM(COALESCE(s.feedback, '')) <> ''
+       ORDER BY s.graded_at DESC LIMIT 1`,
     )
-    .all(studentId) as RecentGrade[];
+    .get(studentId) as Feedback | undefined;
 }
 
 // Submitted work in the teacher's courses that has no marks yet (oldest first).

@@ -1,4 +1,4 @@
-// Small outline icons (24x24, drawn with the text colour). Used on the course page.
+// Small outline icons (24x24, drawn with the text colour).
 const paths = {
   lessons:
     "M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25",
@@ -10,6 +10,13 @@ const paths = {
     "M9 12h6m-6 4h4M9 3.75h6a1.5 1.5 0 011.5 1.5V6h-9v-.75A1.5 1.5 0 019 3.75zM7.5 5.25H6A1.5 1.5 0 004.5 6.75v12.75A1.5 1.5 0 006 21h12a1.5 1.5 0 001.5-1.5V6.75A1.5 1.5 0 0018 5.25h-1.5",
   chevron: "M19.5 8.25l-7.5 7.5-7.5-7.5",
   plus: "M12 4.5v15m7.5-7.5h-15",
+  dashboard: "M3 11l9-8 9 8M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5",
+  progress: "M4 20V10m6 10V4m6 16v-7m4 7H2",
+  profile: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM4.5 20.5a7.5 7.5 0 0115 0",
+  admin: "M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12m4 0h0M16 4v4m-6 2v4m8 2v4",
+  logout: "M15 17l5-5-5-5m5 5H9m3 9H5a2 2 0 01-2-2V5a2 2 0 012-2h7",
+  check: "M4.5 12.75l5 5 10-11",
+  message: "M21 11.5a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z",
 };
 
 export type IconName = keyof typeof paths;

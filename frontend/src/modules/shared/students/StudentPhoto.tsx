@@ -4,7 +4,7 @@ export default function StudentPhoto({ studentId, name, hasPhoto, size = 80 }: {
   if (!hasPhoto) {
     return (
       <span style={style} className="flex shrink-0 items-center justify-center rounded-full bg-navy text-xl font-bold text-white" aria-hidden="true">
-        {name.trim().charAt(0).toUpperCase() || "?"}
+        {name.replace(/^\[DEMO\]\s*/, "").trim().charAt(0).toUpperCase() || "?"}
       </span>
     );
   }
