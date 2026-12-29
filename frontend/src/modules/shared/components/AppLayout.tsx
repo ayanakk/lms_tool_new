@@ -4,7 +4,6 @@ import { countUnread } from "@/data/announcements";
 import { getSettings } from "@/data/settings";
 import { dashboardPath, getCurrentUser } from "@/modules/shared/lib/session";
 import AppShell from "./AppShell";
-import { siteAdminPages } from "./siteAdminPages";
 
 const roleLabels = { admin: "Admin", teacher: "Teacher", student: "Student" };
 
@@ -24,7 +23,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
     ],
   });
   if (user.role === "student") nav.push({ heading: "Account", items: [{ href: `/students/${user.id}`, label: "My Profile" }] });
-  if (user.role === "admin") nav.push({ heading: "Site Administration", items: siteAdminPages.map(({ href, label }) => ({ href, label })) });
+  if (user.role === "admin") nav.push({ heading: "Management", items: [{ href: "/admin/site-administration", label: "Site Administration" }] });
   return (
     <AppShell
       userName={user.name}
