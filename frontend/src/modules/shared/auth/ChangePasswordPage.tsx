@@ -5,6 +5,7 @@ import { dashboardPath, getCurrentUser } from "@/modules/shared/lib/session";
 import { logout } from "./actions";
 import Spark from "@/modules/shared/spark/Spark";
 import ChangePasswordForm from "./ChangePasswordForm";
+import { buttonStyle } from "@/modules/shared/components/formStyles";
 
 // Shown to users whom the admin forced to choose a new password. Nothing else works until they do.
 async function Content() {
@@ -20,7 +21,7 @@ async function Content() {
       </p>
       <ChangePasswordForm />
       <form action={logout} className="mt-4 text-center">
-        <button className="text-sm font-medium text-gray-500 hover:text-navy hover:underline">Log out instead</button>
+        <button className={buttonStyle("normal")}>Log out instead</button>
       </form>
     </div>
   );

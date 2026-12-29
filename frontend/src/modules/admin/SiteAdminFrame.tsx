@@ -1,24 +1,14 @@
 import Link from "next/link";
 import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
+import { siteAdminPages } from "@/modules/shared/components/siteAdminPages";
 
-// Heading and tab bar for every Site Administration page. More tabs can be added to `tabs` later.
-const tabs = [
-  { key: "users", label: "Users", href: "/admin/site-administration/users" },
-  { key: "courses", label: "Courses", href: "/admin/site-administration/courses" },
-  { key: "batches", label: "Batches", href: "/admin/site-administration/batches" },
-  { key: "bulk", label: "Bulk upload", href: "/admin/site-administration/bulk-upload" },
-  { key: "reports", label: "Reports", href: "/admin/site-administration/reports" },
-  { key: "activity", label: "Activity log", href: "/admin/site-administration/activity" },
-  { key: "announcements", label: "Announcements", href: "/admin/site-administration/announcements" },
-  { key: "settings", label: "Settings", href: "/admin/site-administration/settings" },
-];
-
+// Heading and tab bar for every Site Administration page. The list of pages is in shared/components/siteAdminPages.ts.
 export default function SiteAdminFrame({
   active = "users",
   crumbs,
   children,
 }: {
-  active?: (typeof tabs)[number]["key"]; // which tab is highlighted
+  active?: (typeof siteAdminPages)[number]["key"]; // which tab is highlighted
   crumbs: { label: string; href?: string }[]; // the part of the breadcrumbs after "Site Administration"
   children: React.ReactNode;
 }) {
@@ -33,7 +23,7 @@ export default function SiteAdminFrame({
       />
       <h1 className="text-2xl font-bold text-navy">Site Administration</h1>
       <nav aria-label="Site administration tabs" className="mt-3 flex gap-1 overflow-x-auto border-b border-gray-300">
-        {tabs.map((tab) => (
+        {siteAdminPages.map((tab) => (
           <Link
             key={tab.key}
             href={tab.href}

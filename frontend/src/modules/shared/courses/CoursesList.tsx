@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCoursesForUser, listCategories } from "@/data/courses";
 import type { User } from "@/data/users";
 import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
-import { inputClass } from "@/modules/shared/components/formStyles";
+import { buttonClass, buttonStyle, inputClass } from "@/modules/shared/components/formStyles";
 import { dashboardPath } from "@/modules/shared/lib/session";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -51,7 +51,7 @@ export default function CoursesList({
             </select>
           </div>
           <div className="flex items-end gap-3">
-            <button className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Apply</button>
+            <button className={buttonClass}>Apply</button>
             {filtering && (
               <Link href="/courses" className="py-2 text-sm font-semibold text-accent hover:underline">Clear</Link>
             )}
@@ -91,14 +91,14 @@ export default function CoursesList({
               <div className="mt-4 flex gap-2">
                 <Link
                   href={`/courses/${c.id}`}
-                  className="flex-1 rounded-lg bg-accent py-2 text-center text-sm font-semibold text-white hover:bg-accent-dark"
+                  className={`${buttonStyle()} flex-1`}
                 >
                   Open course
                 </Link>
                 {manageHref && (
                   <Link
                     href={manageHref(c.id)}
-                    className="flex-1 rounded-lg border border-navy py-2 text-center text-sm font-semibold text-navy hover:bg-gray-50"
+                    className={`${buttonStyle("normal")} flex-1`}
                   >
                     Manage
                   </Link>
@@ -108,7 +108,7 @@ export default function CoursesList({
           ))}
         </div>
       )}
-      <p className="mt-6 text-xs text-gray-400">Demo courses for the prototype.</p>
+      <p className="mt-6 text-xs text-gray-400">Demo courses.</p>
     </>
   );
 }

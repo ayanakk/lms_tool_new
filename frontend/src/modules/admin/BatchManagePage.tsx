@@ -16,6 +16,7 @@ import BatchForm from "./BatchForm";
 import EnrolBatchForm from "./EnrolBatchForm";
 import Picker from "./Picker";
 import SiteAdminFrame from "./SiteAdminFrame";
+import { buttonClass } from "@/modules/shared/components/formStyles";
 
 // Manage one batch: name/status, its courses, its students, and "enrol the whole batch".
 export default function BatchManagePage({ batch, search, created }: { batch: Batch; search: string; created: boolean }) {
@@ -69,7 +70,7 @@ export default function BatchManagePage({ batch, search, created }: { batch: Bat
                   <label htmlFor="q" className="mb-1 block text-xs font-semibold text-gray-600">Search name or email</label>
                   <input id="q" name="q" defaultValue={search} maxLength={100} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-navy outline-none focus:border-accent focus:ring-2 focus:ring-accent/30" />
                 </div>
-                <button className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Search</button>
+                <button className={buttonClass}>Search</button>
                 {search && <Link href={`/admin/site-administration/batches/${batch.id}`} className="py-2 text-sm font-semibold text-accent hover:underline">Clear</Link>}
               </form>
               <Picker action={addBatchStudentsAction} hidden={hidden} field="studentId" items={studentItems(candidates)}

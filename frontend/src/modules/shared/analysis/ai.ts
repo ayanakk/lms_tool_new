@@ -65,12 +65,16 @@ export async function requestSummary(a: Analysis): Promise<{ text: string; model
       }),
       signal: AbortSignal.timeout(40_000),
     });
-    if (!response.ok) return { error: `The AI service answered with an error (HTTP ${response.status}). Check AI_API_KEY, AI_MODEL and AI_API_BASE_URL.` };
+    if (!response.ok) {
+      console.error(`AI service error: HTTP ${response.status}. Check AI_API_KEY, AI_MODEL and AI_API_BASE_URL.`); // server log only
+      return { error: "AI summary is not available yet." };
+    }
     const data = (await response.json()) as { choices?: { message?: { content?: string } }[] };
     const text = data.choices?.[0]?.message?.content?.trim();
-    if (!text) return { error: "The AI service sent an empty answer." };
+    if (!text) return { error: "AI summary is not available yet." };
     return { text: text.slice(0, 4000), model: config.model };
   } catch {
-    return { error: "Could not reach the AI service. Check AI_API_BASE_URL and your connection." }; // the key is never put in a message
+    console.error("Could not reach the AI service. Check AI_API_BASE_URL and the connection."); // server log only, never the key
+    return { error: "AI summary is not available yet." };
   }
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCoursesForUser } from "@/data/courses";
 import type { User } from "@/data/users";
 import SiteAdminFrame from "./SiteAdminFrame";
+import { buttonStyle } from "@/modules/shared/components/formStyles";
 
 // Site Administration > Courses: every course (also hidden ones) in a table.
 export default function CoursesAdminPage({ admin }: { admin: User }) {
@@ -10,11 +11,11 @@ export default function CoursesAdminPage({ admin }: { admin: User }) {
     <SiteAdminFrame active="courses" crumbs={[{ label: "Courses" }]}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-bold text-navy">Courses</h2>
-        <Link href="/admin/site-administration/courses/new" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-dark">
+        <Link href="/admin/site-administration/courses/new" className={buttonStyle("key")}>
           Add course
         </Link>
       </div>
-      <div className="mt-4 overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-white shadow">
         <table className="w-full min-w-[40rem] text-left text-sm">
           <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
             <tr>

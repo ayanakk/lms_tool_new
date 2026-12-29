@@ -25,8 +25,8 @@ export default function StatusForm({ userId, userName, status, isSelf }: { userI
       ) : (
         <>
           <input type="hidden" name="status" value="suspended" />
-          <details className="rounded-lg border border-accent/40 p-3">
-            <summary className="cursor-pointer text-sm font-semibold text-accent-dark">Suspend user...</summary>
+          <details className="rounded-lg border border-gray-300 p-3">
+            <summary className="cursor-pointer text-sm font-semibold text-navy">Suspend user...</summary>
             <p className="mt-3 text-sm text-navy">
               Suspend <strong>{userName}</strong>? They will be logged out straight away and cannot log in until you reactivate them.
             </p>

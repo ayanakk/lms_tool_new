@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { buttonClass, FormMessage, inputClass } from "@/modules/shared/components/formParts";
 import type { ActionState } from "@/modules/shared/lib/actionState";
 import type { Field } from "./fields";
+import { fileInputClass } from "@/modules/shared/components/formStyles";
 
 export type FormField = Field & { value: string; editable: boolean };
 
@@ -46,7 +47,7 @@ export default function ProfileForm({
                 <textarea {...common} rows={3} maxLength={f.maxLength} />
               ) : f.type === "photo" ? (
                 <>
-                  <input id={common.id} name="photo" type="file" accept="image/jpeg,image/png" className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-navy file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white" />
+                  <input id={common.id} name="photo" type="file" accept="image/jpeg,image/png" className={fileInputClass} />
                   <p className="mt-1 text-xs text-gray-500">JPG or PNG, up to 2 MB. Choosing a new photo replaces the old one.</p>
                 </>
               ) : (

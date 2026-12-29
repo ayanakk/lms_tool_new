@@ -9,6 +9,7 @@ import { analyse, type Filters } from "./access";
 import AnalysisStatusBadge from "./AnalysisStatusBadge";
 import FilterBar from "./FilterBar";
 import { STATUS_ORDER } from "./status";
+import { buttonStyle } from "@/modules/shared/components/formStyles";
 
 const pct = (v: number | null) => (v === null ? "–" : `${v}%`);
 
@@ -48,7 +49,7 @@ export default function AnalysisList({ viewer, filters }: { viewer: User; filter
         {rows.length} student{rows.length === 1 ? "" : "s"}
         {rows.length > 0 && ` · ${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(" · ")}`}
       </p>
-      <div className="mt-2 overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="mt-2 relative overflow-x-auto rounded-2xl bg-white shadow">
         <table className="w-full min-w-[44rem] text-left text-sm">
           <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
             <tr>
@@ -70,7 +71,7 @@ export default function AnalysisList({ viewer, filters }: { viewer: User; filter
                 <td className="px-4 py-3 text-gray-700">{a.metrics.lateCount}</td>
                 <td className="px-4 py-3 text-gray-700">{a.metrics.missingCount}</td>
                 <td className="px-4 py-3 text-right">
-                  <Link href={`/analysis/${s.id}${suffix}`} className="font-semibold text-accent hover:underline">Open</Link>
+                  <Link href={`/analysis/${s.id}${suffix}`} className={buttonStyle("normal", true)}>Open</Link>
                 </td>
               </tr>
             ))}

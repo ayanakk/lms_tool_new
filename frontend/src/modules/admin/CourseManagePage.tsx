@@ -6,6 +6,7 @@ import CourseForm from "./CourseForm";
 import Picker from "./Picker";
 import SiteAdminFrame from "./SiteAdminFrame";
 import TeacherForm from "./TeacherForm";
+import { buttonClass } from "@/modules/shared/components/formStyles";
 
 // Manage one course: details, teacher, and who is enrolled.
 export default function CourseManagePage({ course, search, created }: { course: Course; search: string; created: boolean }) {
@@ -41,7 +42,7 @@ export default function CourseManagePage({ course, search, created }: { course: 
               <label htmlFor="q" className="mb-1 block text-xs font-semibold text-gray-600">Search name or email</label>
               <input id="q" name="q" defaultValue={search} maxLength={100} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-navy outline-none focus:border-accent focus:ring-2 focus:ring-accent/30" />
             </div>
-            <button className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Search</button>
+            <button className={buttonClass}>Search</button>
             {search && <Link href={base} className="py-2 text-sm font-semibold text-accent hover:underline">Clear</Link>}
           </form>
           <div className="mt-4">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { listBatches } from "@/data/batches";
 import { formatDateIST } from "@/modules/shared/lib/dates";
 import SiteAdminFrame from "./SiteAdminFrame";
+import { buttonStyle } from "@/modules/shared/components/formStyles";
 
 export default function BatchesPage() {
   const batches = listBatches();
@@ -9,11 +10,11 @@ export default function BatchesPage() {
     <SiteAdminFrame active="batches" crumbs={[{ label: "Batches" }]}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-bold text-navy">Batches</h2>
-        <Link href="/admin/site-administration/batches/new" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-dark">
+        <Link href="/admin/site-administration/batches/new" className={buttonStyle("key")}>
           Create batch
         </Link>
       </div>
-      <div className="mt-4 overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-white shadow">
         <table className="w-full min-w-[36rem] text-left text-sm">
           <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
             <tr>

@@ -1,7 +1,7 @@
 "use client";
 import { useActionState, useEffect, useRef } from "react";
 import { submitAssignment } from "./actions";
-import { buttonClass, FormMessage, PdfInput } from "@/modules/shared/components/formParts";
+import { buttonStyle, FormMessage, PdfInput } from "@/modules/shared/components/formParts";
 
 export default function SubmitForm({ assignmentId, hasSubmitted }: { assignmentId: number; hasSubmitted: boolean }) {
   const [state, action, pending] = useActionState(submitAssignment, {});
@@ -18,7 +18,7 @@ export default function SubmitForm({ assignmentId, hasSubmitted }: { assignmentI
       </p>
       <PdfInput />
       <FormMessage state={state} />
-      <button disabled={pending} className={buttonClass}>
+      <button disabled={pending} className={buttonStyle("key")}>
         {pending ? "Uploading..." : hasSubmitted ? "Replace submission" : "Submit"}
       </button>
     </form>

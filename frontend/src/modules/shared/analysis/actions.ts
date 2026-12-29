@@ -20,7 +20,7 @@ export async function generateSummaryAction(_prev: ActionState, formData: FormDa
   const analysis = analyse(viewer, studentId, filters);
   if (!analysis) return NOT_ALLOWED;
 
-  if (!aiConfig()) return { error: "The AI summary is not set up. An administrator must add AI_API_KEY and AI_MODEL to .env.local." };
+  if (!aiConfig()) return { error: "AI summary is not available yet." };
   if (analysis.result.status === "Not Enough Data") return { error: "There is not enough recorded work yet for a summary." };
 
   const old = getStoredSummary(studentId, analysis.scopeKey);

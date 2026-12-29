@@ -2,7 +2,7 @@
 // A list with a tick box on every row and one button that acts on all ticked rows.
 // Used to enrol / remove students and to add / remove batch members, so there is only one list component.
 import { useActionState, useRef } from "react";
-import { buttonClass, checkboxClass, FormMessage } from "@/modules/shared/components/formParts";
+import { buttonClass, buttonStyle, checkboxClass, FormMessage } from "@/modules/shared/components/formParts";
 import type { ActionState } from "@/modules/shared/lib/actionState";
 
 export type PickerItem = { id: string; label: string; sub?: string };
@@ -40,7 +40,7 @@ export default function Picker({
     form.current?.querySelectorAll<HTMLInputElement>(`input[name="${field}"]`).forEach((box) => (box.checked = checked));
 
   const button = (
-    <button disabled={pending} className={buttonClass}>
+    <button disabled={pending} className={confirmText ? buttonStyle("remove") : buttonClass}>
       {pending ? "Saving..." : confirmText ? "Yes, " + buttonLabel.toLowerCase() : buttonLabel}
     </button>
   );

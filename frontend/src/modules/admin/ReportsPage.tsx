@@ -5,6 +5,7 @@ import { getSettings } from "@/data/settings";
 import { inputClass } from "@/modules/shared/components/formStyles";
 import { readReport, REPORT_TYPES, runReport } from "./reportQuery";
 import SiteAdminFrame from "./SiteAdminFrame";
+import { buttonClass, buttonStyle } from "@/modules/shared/components/formStyles";
 
 const SHOWN = 200;
 type Params = Record<string, string | string[] | undefined>;
@@ -72,9 +73,9 @@ export default function ReportsPage({ admin, params }: { admin: User; params: Pa
           </div>
         )}
         <div className="flex items-end gap-3 lg:col-span-4">
-          <button className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Apply</button>
+          <button className={buttonClass}>Apply</button>
           <Link href="/admin/site-administration/reports" className="py-2 text-sm font-semibold text-accent hover:underline">Clear</Link>
-          <a href={`/admin/site-administration/reports/export?${exportQuery}`} className="ml-auto rounded-lg border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-gray-50">
+          <a href={`/admin/site-administration/reports/export?${exportQuery}`} className={`${buttonStyle("normal")} ml-auto`}>
             Export CSV
           </a>
         </div>
@@ -84,7 +85,7 @@ export default function ReportsPage({ admin, params }: { admin: User; params: Pa
         {report.total === 0 ? "No rows." : `Showing ${Math.min(SHOWN, report.total)} of ${report.total} rows.`}
         {report.total > SHOWN && " The CSV export contains all of them."}
       </p>
-      <div className="mt-2 overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="mt-2 relative overflow-x-auto rounded-2xl bg-white shadow">
         <table className="w-full min-w-[40rem] text-left text-sm">
           <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
             <tr>{report.columns.map((c) => <th key={c} className="px-4 py-3">{c}</th>)}</tr>

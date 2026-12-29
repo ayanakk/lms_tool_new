@@ -3,9 +3,9 @@
 import { useState, type ReactNode } from "react";
 import type { ActionState } from "@/modules/shared/lib/actionState";
 import Icon from "./icons";
-import { inputClass } from "./formStyles";
+import { buttonStyle, fileInputClass, inputClass } from "./formStyles";
 
-export { buttonClass, checkboxClass, inputClass } from "./formStyles"; // so forms can import everything from here
+export { buttonClass, buttonStyle, checkboxClass, inputClass } from "./formStyles"; // so forms can import everything from here
 
 // Password input with a Show / Hide button and the password rules underneath.
 export function PasswordField({
@@ -88,7 +88,7 @@ export function PdfInput({ name = "file" }: { name?: string }) {
             setWarning("");
           }
         }}
-        className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-navy file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
+        className={fileInputClass}
       />
       <p className="mt-1 text-xs text-gray-500">PDF only, up to 5 MB.</p>
       {warning && <p className="text-xs font-semibold text-accent-dark">{warning}</p>}
@@ -100,8 +100,8 @@ export function PdfInput({ name = "file" }: { name?: string }) {
 // It is a <details>/<summary>, so it opens and closes without extra code.
 export function ActionPanel({ label, children, plus = true }: { label: string; children: ReactNode; plus?: boolean }) {
   return (
-    <details className="group mt-3">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-navy/20 bg-white px-3 py-1.5 text-sm font-semibold text-navy transition hover:border-accent hover:text-accent group-open:border-accent group-open:text-accent [&::-webkit-details-marker]:hidden">
+    <details className="mt-3">
+      <summary className={`${buttonStyle("normal")} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
         {plus && <Icon name="plus" />}
         {label}
       </summary>

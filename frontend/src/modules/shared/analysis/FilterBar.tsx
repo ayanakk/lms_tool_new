@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Course } from "@/data/courses";
 import { inputClass } from "@/modules/shared/components/formStyles";
 import type { Filters } from "./access";
+import { buttonClass } from "@/modules/shared/components/formStyles";
 
 // Course, batch (admin only) and due-date filters. A normal GET form, so it also works without JavaScript.
 export default function FilterBar({
@@ -43,7 +44,7 @@ export default function FilterBar({
         <input id="to" name="to" type="date" defaultValue={filters.to} className={inputClass} />
       </div>
       <div className="flex items-end gap-3">
-        <button className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Apply</button>
+        <button className={buttonClass}>Apply</button>
         {active && <Link href={clearHref} className="py-2 text-sm font-semibold text-accent hover:underline">Clear</Link>}
       </div>
     </form>

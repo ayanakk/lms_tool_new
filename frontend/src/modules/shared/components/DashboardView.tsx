@@ -27,7 +27,7 @@ export default function DashboardView({ user, title, children }: { user: User; t
       <Link href="/courses" className="mt-6 inline-block font-semibold text-accent hover:underline">
         {user.role === "admin" ? "View all courses" : "View my courses"} →
       </Link>
-      <p className="mt-6 text-xs text-gray-400">Demo data for the prototype.</p>
+      <p className="mt-6 text-xs text-gray-400">Demo data.</p>
     </>
   );
 }

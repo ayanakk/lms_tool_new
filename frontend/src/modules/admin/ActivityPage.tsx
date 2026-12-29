@@ -4,6 +4,7 @@ import { inputClass } from "@/modules/shared/components/formStyles";
 import { formatIST } from "@/modules/shared/lib/dates";
 import { RoleBadge } from "./UserBadges";
 import SiteAdminFrame from "./SiteAdminFrame";
+import { buttonClass, buttonStyle } from "@/modules/shared/components/formStyles";
 
 const PAGE_SIZE = 25;
 type Params = Record<string, string | string[] | undefined>;
@@ -38,12 +39,12 @@ export default function ActivityPage({ params }: { params: Params }) {
           </select>
         </div>
         <div className="flex items-end gap-3">
-          <button className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Apply</button>
+          <button className={buttonClass}>Apply</button>
           {(search || role) && <Link href="/admin/site-administration/activity" className="py-2 text-sm font-semibold text-accent hover:underline">Clear</Link>}
         </div>
       </form>
 
-      <div className="mt-4 overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-white shadow">
         <table className="w-full min-w-[40rem] text-left text-sm">
           <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
             <tr><th className="px-4 py-3">When</th><th className="px-4 py-3">Who</th><th className="px-4 py-3">Action</th><th className="px-4 py-3">Details</th></tr>
@@ -67,8 +68,8 @@ export default function ActivityPage({ params }: { params: Params }) {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600">
         <p>{total === 0 ? "No entries" : `Page ${page} of ${lastPage} · ${total} entries`}</p>
         <div className="flex gap-2">
-          {page > 1 && <Link href={link(page - 1)} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 font-semibold text-navy hover:bg-gray-50">Newer</Link>}
-          {page < lastPage && <Link href={link(page + 1)} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 font-semibold text-navy hover:bg-gray-50">Older</Link>}
+          {page > 1 && <Link href={link(page - 1)} className={buttonStyle("normal")}>Newer</Link>}
+          {page < lastPage && <Link href={link(page + 1)} className={buttonStyle("normal")}>Older</Link>}
         </div>
       </div>
     </SiteAdminFrame>

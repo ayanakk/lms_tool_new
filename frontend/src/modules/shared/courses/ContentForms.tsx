@@ -1,7 +1,7 @@
 "use client";
 // Forms for adding, editing and removing sections and lessons (shown to the course's teacher and to admins only).
 import { useActionState, useEffect, useRef } from "react";
-import { ActionPanel, buttonClass, FormMessage, inputClass } from "@/modules/shared/components/formParts";
+import { ActionPanel, buttonClass, buttonStyle, FormMessage, inputClass } from "@/modules/shared/components/formParts";
 import {
   addLessonAction,
   addSectionAction,
@@ -10,8 +10,6 @@ import {
   updateLessonAction,
   updateSectionAction,
 } from "./contentActions";
-
-const removeClass = "rounded-lg border border-accent px-3 py-1.5 text-sm font-semibold text-accent-dark hover:bg-accent/10 disabled:opacity-60";
 
 // Clears the form after a successful "add".
 function useResetOnSuccess(success?: string) {
@@ -28,7 +26,7 @@ function RemoveButton({ action, idName, id, label, confirmText }: { action: type
   return (
     <form action={run} onSubmit={(e) => { if (!confirm(confirmText)) e.preventDefault(); }} className="flex flex-wrap items-center gap-2">
       <input type="hidden" name={idName} value={id} />
-      <button disabled={pending} className={removeClass}>
+      <button disabled={pending} className={buttonStyle("remove")}>
         {pending ? "Removing..." : label}
       </button>
       {state.error && <span role="alert" className="text-sm text-accent-dark">{state.error}</span>}

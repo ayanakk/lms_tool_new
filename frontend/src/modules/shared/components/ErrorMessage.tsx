@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect } from "react";
+import { buttonClass } from "@/modules/shared/components/formStyles";
 
 // Shown inside the layout when a page crashes, so the sidebar and top bar keep working.
 export default function ErrorMessage({ error, retry }: { error: unknown; retry: () => void }) {
@@ -16,7 +17,7 @@ export default function ErrorMessage({ error, retry }: { error: unknown; retry: 
         <button
           type="button"
           onClick={() => retry()}
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-dark"
+          className={buttonClass}
         >
           Try again
         </button>

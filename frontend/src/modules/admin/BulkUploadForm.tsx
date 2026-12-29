@@ -1,9 +1,10 @@
 "use client";
 // Choose a CSV, check it (Preview), then Import. Nothing is saved until "Import" is pressed.
 import { useActionState, useState } from "react";
-import { buttonClass, FormMessage, inputClass } from "@/modules/shared/components/formParts";
+import { buttonClass, buttonStyle, FormMessage, inputClass } from "@/modules/shared/components/formParts";
 import { bulkStudentsAction } from "./bulkActions";
 import { fingerprint, type BulkState } from "./bulkShared";
+import { fileInputClass } from "@/modules/shared/components/formStyles";
 
 export default function BulkUploadForm({ targets }: { targets: { value: string; label: string }[] }) {
   const [state, action, pending] = useActionState<BulkState, FormData>(bulkStudentsAction, {});
@@ -34,7 +35,7 @@ export default function BulkUploadForm({ targets }: { targets: { value: string; 
           type="file"
           accept=".csv,text/csv"
           onChange={(e) => chooseFile(e.target.files?.[0])}
-          className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-navy file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
+          className={fileInputClass}
         />
         {fileName && <p className="mt-1 text-xs text-gray-500">Chosen: {fileName}</p>}
         {tooBig && <p className="mt-1 text-xs font-semibold text-accent-dark">This file is too large (up to 100 KB).</p>}
@@ -56,7 +57,7 @@ export default function BulkUploadForm({ targets }: { targets: { value: string; 
           <p className="mb-2 text-sm font-semibold text-navy">
             {rows.length} row{rows.length === 1 ? "" : "s"} checked: {rows.length - errorCount} fine, {errorCount} with errors.
           </p>
-          <div className="overflow-x-auto rounded-lg border border-gray-200">
+          <div className="relative overflow-x-auto rounded-lg border border-gray-200">
             <table className="w-full min-w-[44rem] text-left text-sm">
               <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
                 <tr><th className="px-3 py-2">Line</th><th className="px-3 py-2">Name</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Phone</th><th className="px-3 py-2">Courses</th><th className="px-3 py-2">Check</th></tr>
@@ -81,11 +82,11 @@ export default function BulkUploadForm({ targets }: { targets: { value: string; 
       )}
 
       <div className="flex flex-wrap gap-3">
-        <button name="intent" value="preview" disabled={pending || !csv} className={buttonClass}>
+        <button name="intent" value="preview" disabled={pending || !csv} className={buttonStyle("normal")}>
           {pending ? "Checking..." : "Preview (nothing is saved)"}
         </button>
         {canImport && (
-          <button name="intent" value="import" disabled={pending} className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90 disabled:opacity-60">
+          <button name="intent" value="import" disabled={pending} className={buttonClass}>
             {pending ? "Importing..." : `Confirm and import ${rows.length} student${rows.length === 1 ? "" : "s"}`}
           </button>
         )}

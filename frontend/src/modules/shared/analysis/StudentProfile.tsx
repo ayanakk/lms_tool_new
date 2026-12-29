@@ -66,7 +66,6 @@ export default function StudentProfile({
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-navy">
           {result.reasons.map((r) => <li key={r}>{r}</li>)}
         </ul>
-        <p className="mt-3 text-xs text-gray-400">The rules and numbers behind the status are in one file: src/modules/shared/analysis/config.ts.</p>
       </section>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -106,7 +105,7 @@ export default function StudentProfile({
         ) : (
           <>
             <SectionChart sections={m.sections} />
-            <div className="mt-3 overflow-x-auto">
+            <div className="relative mt-3 overflow-x-auto">
               <table className="w-full min-w-[32rem] text-left text-sm">
                 <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
                   <tr><th className="py-2 pr-3">Chart</th><th className="py-2 pr-3">Section</th><th className="py-2 pr-3">Lessons complete</th><th className="py-2">Average score</th></tr>

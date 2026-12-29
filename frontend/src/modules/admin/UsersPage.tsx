@@ -4,6 +4,7 @@ import { formatDateIST } from "@/modules/shared/lib/dates";
 import { inputClass } from "@/modules/shared/components/formStyles";
 import SiteAdminFrame from "./SiteAdminFrame";
 import { RoleBadge, UserStatusBadge } from "./UserBadges";
+import { buttonClass, buttonStyle } from "@/modules/shared/components/formStyles";
 
 const PAGE_SIZE = 10;
 type Params = Record<string, string | string[] | undefined>;
@@ -60,13 +61,13 @@ export default function UsersPage({ params }: { params: Params }) {
         <div className="flex flex-wrap gap-2">
           <Link
             href="/admin/site-administration/bulk-upload"
-            className="rounded-lg border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-gray-50"
+            className={buttonStyle("normal")}
           >
             Upload CSV
           </Link>
           <Link
             href="/admin/site-administration/users/new"
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-dark"
+            className={buttonStyle("key")}
           >
             Add user
           </Link>
@@ -105,7 +106,7 @@ export default function UsersPage({ params }: { params: Params }) {
           </select>
         </div>
         <div className="flex items-end gap-3">
-          <button className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Apply</button>
+          <button className={buttonClass}>Apply</button>
           {filtering && (
             <Link href="/admin/site-administration/users" className="py-2 text-sm font-semibold text-accent hover:underline">
               Clear
@@ -114,7 +115,7 @@ export default function UsersPage({ params }: { params: Params }) {
         </div>
       </form>
 
-      <div className="mt-4 overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-white shadow">
         <table className="w-full min-w-[40rem] text-left text-sm">
           <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
             <tr>
@@ -171,7 +172,7 @@ export default function UsersPage({ params }: { params: Params }) {
         {lastPage > 1 && (
           <nav aria-label="Pages" className="flex flex-wrap items-center gap-1">
             {page > 1 && (
-              <Link href={link(query, { page: String(page - 1) })} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 font-semibold text-navy hover:bg-gray-50">
+              <Link href={link(query, { page: String(page - 1) })} className={buttonStyle("normal")}>
                 Previous
               </Link>
             )}
@@ -181,14 +182,14 @@ export default function UsersPage({ params }: { params: Params }) {
                 href={link(query, { page: String(n) })}
                 aria-current={n === page ? "page" : undefined}
                 className={`rounded-lg border px-3 py-1.5 font-semibold ${
-                  n === page ? "border-accent bg-accent text-white" : "border-gray-300 bg-white text-navy hover:bg-gray-50"
+                  n === page ? "border-navy bg-navy text-white" : "border-gray-300 bg-white text-navy hover:bg-gray-50"
                 }`}
               >
                 {n}
               </Link>
             ))}
             {page < lastPage && (
-              <Link href={link(query, { page: String(page + 1) })} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 font-semibold text-navy hover:bg-gray-50">
+              <Link href={link(query, { page: String(page + 1) })} className={buttonStyle("normal")}>
                 Next
               </Link>
             )}

@@ -6,7 +6,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Éclat International LMS",
-  description: "Learning Management System prototype for CMA USA and CMA India courses",
+  description: "Learning Management System for CMA USA and CMA India courses",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

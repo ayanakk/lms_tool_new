@@ -1,7 +1,7 @@
 "use client";
 // One form for both "Add user" and "Edit user" (edit when a `user` is given).
 import { useActionState, useRef, useState } from "react";
-import { buttonClass, checkboxClass, FormMessage, inputClass, PasswordField } from "@/modules/shared/components/formParts";
+import { buttonClass, buttonStyle, checkboxClass, FormMessage, inputClass, PasswordField } from "@/modules/shared/components/formParts";
 import { createUserAction, updateUserAction } from "./actions";
 import CoursePicker, { type CourseOption } from "./CoursePicker";
 
@@ -124,7 +124,7 @@ export default function UserForm({
           </ul>
           <div className="mt-3 flex gap-3">
             <button type="button" onClick={confirmAndSave} className={buttonClass}>Yes, confirm and save</button>
-            <button type="button" onClick={() => setConfirming(false)} className="text-sm font-semibold text-gray-600 hover:underline">Cancel</button>
+            <button type="button" onClick={() => setConfirming(false)} className={buttonStyle("normal")}>Cancel</button>
           </div>
         </div>
       )}

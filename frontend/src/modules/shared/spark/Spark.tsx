@@ -94,7 +94,7 @@ export default function Spark({ className = "" }: { className?: string }) {
                 maxLength={200}
                 className="min-w-0 flex-1 border border-gray-300 px-3 py-2 text-base text-navy outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 sm:text-sm"
               />
-              <button className="bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-dark">Send</button>
+              <button className="bg-navy px-4 text-sm font-semibold text-white hover:bg-navy/90">Send</button>
             </form>
           </div>
         )}
@@ -105,7 +105,7 @@ export default function Spark({ className = "" }: { className?: string }) {
           onClick={() => (open ? close() : setOpen(true))}
           aria-label={open ? "Close Spark" : "Open Spark, your study assistant"}
           aria-expanded={open}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white shadow-lg transition hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-navy text-white shadow-lg transition hover:bg-navy/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
         >
           <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z" />

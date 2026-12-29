@@ -14,10 +14,7 @@ export default function AiSummary({ studentId, analysis, filters }: { studentId:
     <section className="mt-4 rounded-2xl bg-white p-5 shadow">
       <h2 className="text-lg font-bold text-navy">AI summary and revision suggestions</h2>
       {!configured ? (
-        <p className="mt-2 text-sm text-gray-600">
-          The AI summary is not set up on this server, so no summary is shown. An administrator can turn it on by adding <code>AI_API_KEY</code> and{" "}
-          <code>AI_MODEL</code> (and optionally <code>AI_API_BASE_URL</code>) to <code>frontend/.env.local</code>.
-        </p>
+        <p className="mt-2 text-sm text-gray-600">AI summary is not available yet.</p>
       ) : notEnough ? (
         <p className="mt-2 text-sm text-gray-600">There is not enough recorded work yet for a summary.</p>
       ) : (

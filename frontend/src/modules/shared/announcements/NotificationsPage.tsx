@@ -4,6 +4,7 @@ import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
 import { formatIST } from "@/modules/shared/lib/dates";
 import { dashboardPath } from "@/modules/shared/lib/session";
 import { markAllReadAction } from "./actions";
+import { buttonStyle } from "@/modules/shared/components/formStyles";
 
 // The page the bell icon opens: announcements this user may see. Unread ones are marked "New".
 export default function NotificationsPage({ user }: { user: User }) {
@@ -17,7 +18,7 @@ export default function NotificationsPage({ user }: { user: User }) {
         <h1 className="text-2xl font-bold text-navy">Notifications</h1>
         {unread > 0 && (
           <form action={markAllReadAction}>
-            <button className="rounded-lg border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-gray-50">Mark all as read ({unread})</button>
+            <button className={buttonStyle("normal")}>Mark all as read ({unread})</button>
           </form>
         )}
       </div>

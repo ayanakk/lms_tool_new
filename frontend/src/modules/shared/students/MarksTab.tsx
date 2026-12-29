@@ -33,7 +33,7 @@ export default function MarksTab({
         return (
           <section key={c.id} className="rounded-2xl bg-white p-5 shadow">
             <h2 className="text-lg font-bold text-navy">{c.title}</h2>
-            <div className="mt-2 overflow-x-auto">
+            <div className="relative mt-2 overflow-x-auto">
               <table className="w-full min-w-[34rem] text-left text-sm">
                 <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
                   <tr><th className="py-2 pr-3">Type</th><th className="py-2 pr-3">Name</th><th className="py-2 pr-3">Date</th><th className="py-2 pr-3">Marks</th><th className="py-2 pr-3">%</th>{rowActions && <th className="py-2"><span className="sr-only">Actions</span></th>}</tr>

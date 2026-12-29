@@ -37,7 +37,7 @@ export default function VideoStats({
         {students.length === 0 ? (
           <p className="mt-2 text-sm text-gray-500">No students are enrolled in this course.</p>
         ) : (
-          <div className="mt-2 overflow-x-auto">
+          <div className="relative mt-2 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-gray-500">
                 <tr>
