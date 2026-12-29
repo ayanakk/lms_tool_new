@@ -6,7 +6,6 @@ import type { User } from "@/data/users";
 import Icon, { type IconName } from "@/modules/shared/components/icons";
 import Initials from "@/modules/shared/components/Initials";
 import { formatIST, greetingFor } from "@/modules/shared/lib/dates";
-import BannerArt from "./BannerArt";
 
 const card = "rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm";
 const heading = "text-[17px] font-bold text-navy";
@@ -65,7 +64,6 @@ export default function TeacherDashboard({ user }: { user: User }) {
             {now.toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", year: "numeric" })} · Demo data
           </p>
         </div>
-        <BannerArt className="hidden w-40 shrink-0 lg:block" />
       </section>
 
       {/* Four figures */}
