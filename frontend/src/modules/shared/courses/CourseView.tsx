@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getSubmission, listAssignments, statusOf } from "@/data/assignments";
 import { getCourseContent, type Course } from "@/data/courses";
+import type { LiveClass } from "@/data/liveClasses";
 import { listMaterials } from "@/data/materials";
 import { listVideos, type Video } from "@/data/videos";
 import type { User } from "@/data/users";
@@ -10,9 +11,11 @@ import { AddLessonForm, AddSectionForm, LessonEditor, SectionEditor } from "./Co
 import Icon, { type IconName } from "@/modules/shared/components/icons";
 import StatusBadge from "@/modules/shared/components/StatusBadge";
 import { formatIST } from "@/modules/shared/lib/dates";
+import LiveClassBox from "@/modules/shared/live/LiveClassBox";
 import { dashboardPath } from "@/modules/shared/lib/session";
 
 // The course page, the same for every role. Role-only parts are passed in from outside:
+//   classTools, classEditor: the teacher's "add live class" form and the edit / remove buttons of each class
 //   assignmentTools: shown under the assignment list (the teacher's "create assignment" form)
 //   sectionTools:    shown under the notes of each section (the teacher's "upload notes" form)
 //   lessonTools:     shown next to each lesson (the student's "mark complete" button)
@@ -22,6 +25,8 @@ import { dashboardPath } from "@/modules/shared/lib/session";
 export default function CourseView({
   user,
   course,
+  classTools,
+  classEditor,
   assignmentTools,
   sectionTools,
   lessonTools,
@@ -31,6 +36,8 @@ export default function CourseView({
 }: {
   user: User;
   course: Course;
+  classTools?: ReactNode;
+  classEditor?: (liveClass: LiveClass) => ReactNode;
   assignmentTools?: ReactNode;
   sectionTools?: (sectionId: number) => ReactNode;
   lessonTools?: (lessonId: number) => ReactNode;
@@ -63,6 +70,8 @@ export default function CourseView({
           {count(course.lessonCount, "lesson")}
         </p>
       </header>
+
+      <LiveClassBox courseId={course.id} showEnded={user.role !== "student"} addForm={classTools} editor={classEditor} />
 
       {/* Assignments */}
       <section className="mt-6 rounded-2xl bg-white p-5 shadow">

@@ -105,6 +105,12 @@ See "Code structure" in `CLAUDE.md` at the project root. In short:
   nothing is saved until you press **Confirm and import**. Only students can be uploaded this way.
 - The server refuses a teacher replacement or a student removal that was not confirmed, even if the form is bypassed.
 
+## Live classes
+- The course's teacher adds, edits and removes classes on the course page (title, date, time in India time, length, https Zoom or Google Meet link).
+- **Join** works from 10 minutes before until the class ends. It opens `/live/<id>`, which checks login, course access and time on the server
+  before forwarding to the meeting link. Only enrolled students, the course teacher and admin pass.
+- Students also see a strip on the dashboard for a class today, and class days marked on the calendar.
+
 ## Step 8: student profile and subject marks
 - **Profile** (`/students/<id>`, "My Profile" for a student): tabs **Personal** (photo, date of birth, phone, address), **Parents**, **Education**, **Marks** and **Analysis**. A student sees them in two places: **My Profile** has Personal, Parents and Education; **My Progress** has Analysis and Marks. Every field is optional.
   - Admin edits everything (Site Administration > Users > open a student > "Open student profile"). A student edits only their own photo, phone and address. A teacher sees only photo, name, education, marks and analysis of students in their own courses.

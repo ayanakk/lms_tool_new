@@ -4,10 +4,12 @@ import { completedLessonIds } from "@/data/progress";
 import { getCoveredSeconds, getVideoProgress, listProgressForCourse } from "@/data/videos";
 import CourseView from "@/modules/shared/courses/CourseView";
 import { requireUser } from "@/modules/shared/lib/session";
+import { istDay } from "@/modules/shared/live/rules";
 import VideoStats from "@/modules/shared/videos/VideoStats";
 import CompleteLessonButton from "@/modules/student/CompleteLessonButton";
 import VideoPlayer from "@/modules/student/VideoPlayer";
 import AddVideoForm from "@/modules/teacher/AddVideoForm";
+import { AddClassForm, ClassEditor } from "@/modules/teacher/LiveClassForms";
 import NewAssignmentForm from "@/modules/teacher/NewAssignmentForm";
 import RemoveVideoButton from "@/modules/teacher/RemoveVideoButton";
 import UploadMaterialForm from "@/modules/teacher/UploadMaterialForm";
@@ -31,6 +33,17 @@ export default async function Page({ params }: PageProps<"/courses/[id]">) {
       canEditContent={user.role !== "student"}
       user={user}
       course={course}
+      classTools={isTeacher ? <AddClassForm courseId={course.id} /> : null}
+      // The current link goes into the edit form, so only the course's teacher gets this.
+      classEditor={
+        isTeacher
+          ? (c) => {
+              const start = Date.parse(c.startsAt);
+              const time = new Date(start).toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
+              return <ClassEditor classId={c.id} values={{ title: c.title, date: istDay(start), time, minutes: String(c.minutes), link: c.link }} />;
+            }
+          : undefined
+      }
       assignmentTools={isTeacher ? <NewAssignmentForm courseId={course.id} sections={getCourseContent(course.id).map((s) => ({ id: s.id, title: s.title }))} /> : null}
       sectionTools={isTeacher ? (sectionId) => <UploadMaterialForm sectionId={sectionId} /> : undefined}
       videoView={(video) => {

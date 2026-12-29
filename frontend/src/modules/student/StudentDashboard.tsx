@@ -4,11 +4,14 @@ import { getStudentFacts } from "@/data/analysis";
 import { listAnnouncementsFor } from "@/data/announcements";
 import { getLatestFeedback } from "@/data/assignments";
 import { getCourseContent, getCoursesForUser, type Course } from "@/data/courses";
+import { listLiveClasses } from "@/data/liveClasses";
 import { completedLessonIds } from "@/data/progress";
 import type { User } from "@/data/users";
 import { analyse } from "@/modules/shared/analysis/access";
 import Icon, { type IconName } from "@/modules/shared/components/icons";
 import { formatDateIST, todayIST } from "@/modules/shared/lib/dates";
+import JoinButton from "@/modules/shared/live/JoinButton";
+import { classTimes, istDay, istTime } from "@/modules/shared/live/rules";
 import DueCalendar from "./DueCalendar";
 
 const card = "rounded-2xl bg-white p-5 shadow-sm";
@@ -19,7 +22,6 @@ const statusTint = {
   "At Risk": "bg-accent/15 text-accent-dark",
   "Not Enough Data": "bg-gray-200 text-gray-800",
 };
-const istDay = (utcIso: string) => new Date(utcIso).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); // YYYY-MM-DD
 const shortDate = (utcIso: string) => new Date(utcIso).toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" });
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
@@ -52,12 +54,20 @@ export default function StudentDashboard({ user }: { user: User }) {
   const upcoming = open.filter((a) => new Date(a.dueAt) > now);
   const overdue = open.filter((a) => new Date(a.dueAt) <= now).reverse();
   const toDo = [...upcoming, ...overdue];
-  const daysLeft = (dueAt: string) => Math.round((Date.parse(istDay(dueAt)) - Date.parse(today)) / 86_400_000);
+  const daysLeft = (dueAt: string) => Math.round((Date.parse(istDay(Date.parse(dueAt))) - Date.parse(today)) / 86_400_000);
   const dueText = (dueAt: string) => {
     if (new Date(dueAt) <= now) return "Overdue";
     const n = daysLeft(dueAt);
     return n === 0 ? "Due today" : `${plural(n, "day")} left`;
   };
+
+  // Live classes: the strip shows the next one that is today (or running now) and not over.
+  const classes = listLiveClasses(analysis.courseIds);
+  const todayClasses = classes.filter((c) => {
+    const { start, endsAt } = classTimes(c);
+    return endsAt > now.getTime() && (start <= now.getTime() || istDay(start) === today);
+  });
+  const liveNow = todayClasses[0];
 
   const resume = courses.find((c) => c.next);
   const scores = m.trend.slice(-6);
@@ -67,6 +77,18 @@ export default function StudentDashboard({ user }: { user: User }) {
 
   return (
     <div className="space-y-4">
+      {liveNow && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-orange bg-white px-4 py-2">
+          <p className="min-w-0 break-words text-sm text-navy">
+            <span className="font-bold text-accent">Live class today</span> · <span className="font-semibold">{liveNow.title}</span> · {istTime(Date.parse(liveNow.startsAt))}
+            {todayClasses.length > 1 && (
+              <span className="text-gray-500"> · {todayClasses.length - 1} more today on your course pages</span>
+            )}
+          </p>
+          <JoinButton classId={liveNow.id} opensAt={classTimes(liveNow).opensAt} endsAt={classTimes(liveNow).endsAt} serverNow={now.getTime()} />
+        </div>
+      )}
+
       {/* Continue learning */}
       <section className="relative overflow-hidden rounded-2xl bg-navy p-6 text-white">
         <span aria-hidden="true" className="absolute -top-16 right-10 h-44 w-44 rounded-full bg-accent sm:right-24" />
@@ -191,7 +213,7 @@ export default function StudentDashboard({ user }: { user: User }) {
         <div className="min-w-0 space-y-4">
           <div id="due-work" className={`${card} scroll-mt-4`}>
             <h2 className="mb-3 font-bold text-navy">Calendar</h2>
-            <DueCalendar today={today} dueDates={assignments.map((a) => istDay(a.dueAt))} />
+            <DueCalendar today={today} dueDates={assignments.map((a) => istDay(Date.parse(a.dueAt)))} classDates={classes.map((c) => istDay(Date.parse(c.startsAt)))} />
             {toDo.length === 0 ? (
               <Empty>Nothing to submit right now.</Empty>
             ) : (

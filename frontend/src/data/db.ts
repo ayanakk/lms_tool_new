@@ -191,6 +191,18 @@ const schema = `
     last_saved_at TEXT NOT NULL,
     PRIMARY KEY (user_id, video_id)
   );
+  -- Live classes (external Zoom / Google Meet link). Only a new table. A removed class is only hidden (removed_at).
+  CREATE TABLE IF NOT EXISTS live_classes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    course_id INTEGER NOT NULL REFERENCES courses(id),
+    title TEXT NOT NULL,
+    starts_at TEXT NOT NULL,
+    minutes INTEGER NOT NULL,
+    link TEXT NOT NULL,
+    created_by TEXT NOT NULL REFERENCES users(id),
+    created_at TEXT NOT NULL,
+    removed_at TEXT
+  );
 `;
 
 // Older databases get the Step 4C columns: courses.status (Active / Hidden) and enrollments.enrolled_at.

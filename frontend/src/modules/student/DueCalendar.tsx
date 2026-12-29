@@ -1,8 +1,9 @@
 "use client";
-// A month calendar with previous / next buttons. Today and the days with an assignment due are highlighted.
+// A month calendar with previous / next buttons. Today and the days with an assignment due are highlighted;
+// days with a live class have a red dot.
 import { useState } from "react";
 
-export default function DueCalendar({ today, dueDates }: { today: string; dueDates: string[] }) {
+export default function DueCalendar({ today, dueDates, classDates }: { today: string; dueDates: string[]; classDates: string[] }) {
   const [shift, setShift] = useState(0); // months away from the current month
 
   const [year, month] = today.split("-").map(Number);
@@ -31,6 +32,7 @@ export default function DueCalendar({ today, dueDates }: { today: string; dueDat
         {days.map((day) => {
           const iso = day.toISOString().slice(0, 10);
           const due = dueDates.includes(iso);
+          const hasClass = classDates.includes(iso);
           const colour =
             iso === today ? "bg-navy font-bold text-white"
             : due ? "bg-orange/30 font-bold text-navy"
@@ -39,17 +41,23 @@ export default function DueCalendar({ today, dueDates }: { today: string; dueDat
             <span
               key={iso}
               aria-current={iso === today ? "date" : undefined}
-              title={due ? "Assignment due" : undefined}
+              title={[due && "Assignment due", hasClass && "Live class"].filter(Boolean).join(", ") || undefined}
               // A ring marks a due date that is also today.
-              className={`mx-auto flex h-7 w-7 items-center justify-center rounded-lg ${colour} ${due && iso === today ? "ring-2 ring-orange" : ""}`}
+              className={`relative mx-auto flex h-7 w-7 items-center justify-center rounded-lg ${colour} ${due && iso === today ? "ring-2 ring-orange" : ""}`}
             >
               {day.getUTCDate()}
               {due && <span className="sr-only"> assignment due</span>}
+              {hasClass && (
+                <>
+                  <span aria-hidden="true" className="absolute bottom-0.5 h-1.5 w-1.5 rounded-full bg-accent" />
+                  <span className="sr-only"> live class</span>
+                </>
+              )}
             </span>
           );
         })}
       </div>
-      <p className="mt-2 text-xs text-gray-500">Dark: today · Orange: assignment due</p>
+      <p className="mt-2 text-xs text-gray-500">Dark: today · Orange: assignment due · Red dot: live class</p>
     </div>
   );
 }
