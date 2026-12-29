@@ -106,7 +106,7 @@ See "Code structure" in `CLAUDE.md` at the project root. In short:
 - The server refuses a teacher replacement or a student removal that was not confirmed, even if the form is bypassed.
 
 ## Step 8: student profile and subject marks
-- **Profile** (`/students/<id>`, "My Profile" for a student): tabs **Personal** (photo, date of birth, phone, address), **Parents**, **Education**, **Marks** and **Analysis**. Every field is optional.
+- **Profile** (`/students/<id>`, "My Profile" for a student): tabs **Personal** (photo, date of birth, phone, address), **Parents**, **Education**, **Marks** and **Analysis**. A student sees them in two places: **My Profile** has Personal, Parents and Education; **My Progress** has Analysis and Marks. Every field is optional.
   - Admin edits everything (Site Administration > Users > open a student > "Open student profile"). A student edits only their own photo, phone and address. A teacher sees only photo, name, education, marks and analysis of students in their own courses.
   - Photos: JPG or PNG (checked by content), up to 2 MB, stored privately in `data/uploads` and served only by `/files/photo/<id>` after an access check.
 - **Exam marks**: a teacher adds, edits and deletes test or exam marks on the **Marks** tab of a student in their own courses (course, subject, exam name, marks, maximum, date). Marks must be from 0 to the maximum, the date cannot be in the future, and the same course + subject + exam name cannot be entered twice for a student.

@@ -38,7 +38,7 @@ export const TOPICS = [
   {
     question: "How do I see my marks and progress?",
     answer:
-      "Students: open an assignment to see its marks and feedback. My Profile has a Marks tab, and My Progress shows your lessons, submissions and scores. Teachers and admins use Student Analysis in the menu.",
+      "Students: open an assignment to see its marks and feedback. My Progress shows your lessons, submissions and scores, and has a Marks tab. Teachers and admins use Student Analysis in the menu.",
     keywords: ["marks", "mark", "grade", "grades", "score", "scores", "progress", "feedback", "result", "results", "analysis"],
   },
 ];

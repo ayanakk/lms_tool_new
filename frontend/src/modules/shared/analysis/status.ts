@@ -8,11 +8,12 @@ export type StatusResult = { status: AnalysisStatus; reasons: string[] };
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export function computeStatus(m: Metrics, passMark: number): StatusResult {
-  // 1. Not enough recorded work: say what is missing, never guess.
+  // 1. Not enough recorded work: say what is needed, never guess.
   if (m.dueAssignments < C.minDueAssignments || m.gradedCount < C.minGradedWork) {
-    const reasons = [`Only ${plural(m.dueAssignments, "assignment")} due so far (at least ${C.minDueAssignments} are needed).`];
-    reasons.push(`${plural(m.gradedCount, "graded piece")} of work so far (at least ${C.minGradedWork} is needed).`);
-    return { status: "Not Enough Data", reasons };
+    const isAre = (n: number) => (n === 1 ? "is" : "are");
+    const due = `${plural(C.minDueAssignments, "assignment")} ${isAre(C.minDueAssignments)} due`;
+    const graded = `${plural(C.minGradedWork, "piece")} of work ${isAre(C.minGradedWork)} graded`;
+    return { status: "Not Enough Data", reasons: [`The status will appear after ${due} and ${graded}.`] };
   }
 
   const risk: string[] = [];

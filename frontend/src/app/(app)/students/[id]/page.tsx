@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getCoursesForUser } from "@/data/courses";
 import { listAssignmentMarks, listExamMarks } from "@/data/marks";
 import { getProfile } from "@/data/profiles";
@@ -22,7 +22,8 @@ export default async function Page({ params, searchParams }: PageProps<"/student
   if (!access || !user) notFound();
 
   const wanted = (await searchParams).tab;
-  const allowed = tabsFor(viewer).filter((t): t is Exclude<TabKey, "analysis"> => t !== "analysis");
+  if (viewer.role === "student" && wanted === "marks") redirect("/analysis?tab=marks"); // a student's marks are under My Progress
+  const allowed = tabsFor(viewer, "personal").filter((t): t is Exclude<TabKey, "analysis"> => t !== "analysis");
   const tab = allowed.find((t) => t === wanted) ?? allowed[0];
 
   // Marks only from the courses this viewer may see (a teacher: their own courses).

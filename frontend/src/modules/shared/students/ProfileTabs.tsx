@@ -4,20 +4,26 @@ import type { User } from "@/data/users";
 export type TabKey = "personal" | "parents" | "education" | "marks" | "analysis";
 const LABELS: Record<TabKey, string> = { personal: "Personal", parents: "Parents", education: "Education", marks: "Marks", analysis: "Analysis" };
 
-// A teacher gets only Education, Marks and Analysis. The server checks this again on every page.
-export function tabsFor(viewer: User): TabKey[] {
-  return viewer.role === "teacher" ? ["education", "marks", "analysis"] : ["personal", "parents", "education", "marks", "analysis"];
+// A student has two tab bars: "My Profile" (personal details) and "My Progress" (analysis and marks).
+// Admin sees all five tabs in one bar, a teacher only Education, Marks and Analysis. The server checks this again on every page.
+export function tabsFor(viewer: User, active: TabKey): TabKey[] {
+  if (viewer.role === "teacher") return ["education", "marks", "analysis"];
+  if (viewer.role === "admin") return ["personal", "parents", "education", "marks", "analysis"];
+  return active === "analysis" || active === "marks" ? ["analysis", "marks"] : ["personal", "parents", "education"];
 }
 
 function hrefFor(viewer: User, studentId: string, tab: TabKey): string {
-  if (tab === "analysis") return viewer.role === "student" ? "/analysis" : `/analysis/${studentId}`;
+  // A student's analysis and marks are both under /analysis, so the sidebar keeps "My Progress" highlighted.
+  if (viewer.role === "student" && tab === "analysis") return "/analysis";
+  if (viewer.role === "student" && tab === "marks") return "/analysis?tab=marks";
+  if (tab === "analysis") return `/analysis/${studentId}`;
   return `/students/${studentId}?tab=${tab}`;
 }
 
 export default function ProfileTabs({ viewer, studentId, active }: { viewer: User; studentId: string; active: TabKey }) {
   return (
     <nav aria-label="Student profile" className="mt-4 flex flex-wrap gap-1 border-b border-gray-200">
-      {tabsFor(viewer).map((tab) => (
+      {tabsFor(viewer, active).map((tab) => (
         <Link
           key={tab}
           href={hrefFor(viewer, studentId, tab)}
