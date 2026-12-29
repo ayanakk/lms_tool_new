@@ -3,7 +3,7 @@
 // days with a live class have a red dot.
 import { useState } from "react";
 
-export default function DueCalendar({ today, dueDates, classDates }: { today: string; dueDates: string[]; classDates: string[] }) {
+export default function DueCalendar({ today, dueDates, classDates = [] }: { today: string; dueDates: string[]; classDates?: string[] }) {
   const [shift, setShift] = useState(0); // months away from the current month
 
   const [year, month] = today.split("-").map(Number);
