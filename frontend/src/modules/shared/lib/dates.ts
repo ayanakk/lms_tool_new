@@ -43,3 +43,10 @@ export function isRealDate(value: string): boolean {
 export function formatPlainDate(value: string): string {
   return formatDateIST(new Date(`${value}T12:00:00+05:30`).toISOString());
 }
+
+// "Good morning, Asha", by the time of day in India. Used on the student and teacher dashboards.
+export function greetingFor(name: string, now = new Date()): string {
+  const hour = Number(now.toLocaleString("en-GB", { timeZone: "Asia/Kolkata", hour: "numeric", hourCycle: "h23" }));
+  const part = hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening";
+  return `Good ${part}, ${name.replace(/^\[DEMO\]\s*/, "").split(" ")[0]}`;
+}

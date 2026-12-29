@@ -3,10 +3,10 @@ import { getDashboardStats } from "@/data/stats";
 import type { User } from "@/data/users";
 import Breadcrumbs from "./Breadcrumbs";
 
-// The dashboard frame used by admin and teacher: title, real counts from the database, and a link to courses.
-// Each role puts its own lists in `children`.
+// The dashboard frame used by the admin: title, real counts from the database, and a link to courses.
+// The admin's own lists go in `children`.
 export default function DashboardView({ user, title, children }: { user: User; title: string; children?: React.ReactNode }) {
-  const stats = getDashboardStats(user);
+  const stats = getDashboardStats();
   return (
     <>
       <Breadcrumbs items={[{ label: "Dashboard" }]} />

@@ -125,7 +125,7 @@ export function listStudentSubmissions(assignment: Assignment): { studentId: str
 // ---------- dashboard lists ----------
 
 export type Feedback = { assignmentId: number; courseId: number; title: string; courseTitle: string; teacherName: string; marks: number; maxMarks: number; feedback: string };
-export type WaitingSubmission = {
+export type TeacherSubmission = {
   assignmentId: number;
   courseId: number;
   title: string;
@@ -133,6 +133,7 @@ export type WaitingSubmission = {
   studentName: string;
   submittedAt: string;
   isLate: boolean;
+  isGraded: boolean;
 };
 
 // The newest teacher feedback the student received, only from active courses they are still enrolled in.
@@ -152,19 +153,21 @@ export function getLatestFeedback(studentId: string): Feedback | undefined {
     .get(studentId) as Feedback | undefined;
 }
 
-// Submitted work in the teacher's courses that has no marks yet (oldest first).
-export function getWaitingSubmissions(teacherId: string): WaitingSubmission[] {
+// All submitted work in the teacher's courses, newest first, only from students who are still enrolled
+// (the others are not on the grading page). Used by the teacher dashboard.
+export function getTeacherSubmissions(teacherId: string): TeacherSubmission[] {
   const rows = db
     .prepare(
       `SELECT a.id AS assignmentId, a.course_id AS courseId, a.title, c.title AS courseTitle,
-         u.name AS studentName, s.submitted_at AS submittedAt, s.is_late AS isLate
+         u.name AS studentName, s.submitted_at AS submittedAt, s.is_late AS isLate, s.marks IS NOT NULL AS isGraded
        FROM submissions s
        JOIN assignments a ON a.id = s.assignment_id
        JOIN courses c ON c.id = a.course_id
        JOIN users u ON u.id = s.student_id
-       WHERE c.teacher_id = ? AND s.marks IS NULL
-       ORDER BY s.submitted_at LIMIT 10`,
+       JOIN enrollments e ON e.course_id = c.id AND e.user_id = s.student_id
+       WHERE c.teacher_id = ?
+       ORDER BY s.submitted_at DESC`,
     )
-    .all(teacherId) as (Omit<WaitingSubmission, "isLate"> & { isLate: number })[];
-  return rows.map((r) => ({ ...r, isLate: r.isLate === 1 }));
+    .all(teacherId) as (Omit<TeacherSubmission, "isLate" | "isGraded"> & { isLate: number; isGraded: number })[];
+  return rows.map((r) => ({ ...r, isLate: r.isLate === 1, isGraded: r.isGraded === 1 }));
 }

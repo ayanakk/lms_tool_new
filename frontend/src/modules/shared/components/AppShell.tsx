@@ -15,6 +15,7 @@ export default function AppShell({
   userName,
   roleLabel,
   avatar,
+  profileCard,
   greeting,
   nav,
   unread,
@@ -25,6 +26,7 @@ export default function AppShell({
   userName: string;
   roleLabel: string; // empty = no badge
   avatar: React.ReactNode; // the photo or initial next to the name
+  profileCard?: React.ReactNode; // above the menu (teacher)
   greeting?: { title: string; date: string }; // only students have one; shown on their dashboard
   nav: NavGroup[];
   unread: number; // unread announcements, shown on the bell
@@ -38,7 +40,7 @@ export default function AppShell({
   const matches = nav.flatMap((group) => group.items).filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"));
   const activeHref = matches.sort((a, b) => b.href.length - a.href.length)[0]?.href;
   const welcome = pathname === "/student" ? greeting : undefined;
-  const menuLink = "flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium";
+  const menuLink = "flex items-center gap-3 rounded-lg px-2 py-2.5 text-base font-medium";
 
   return (
     <div className="min-h-screen bg-gray-100 md:flex">
@@ -56,6 +58,7 @@ export default function AppShell({
             ×
           </button>
         </div>
+        {profileCard}
         <nav aria-label="Main menu" className="mt-6 space-y-5">
           {nav.map((group) => (
             <div key={group.heading ?? "menu"}>
@@ -80,7 +83,7 @@ export default function AppShell({
               </ul>
             </div>
           ))}
-          <form action={logout}>
+          <form action={logout} className={profileCard ? "border-t border-white/15 pt-4" : ""}>
             <button className={`${menuLink} w-full text-white/80 hover:bg-white/10`}>
               <Icon name="logout" className="h-5 w-5 shrink-0" />
               Log out
