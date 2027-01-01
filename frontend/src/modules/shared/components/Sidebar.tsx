@@ -19,17 +19,14 @@ export default function Sidebar({ nav, open, onClose }: { nav: NavGroup[]; open:
       {open && <div className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={onClose} />}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col overflow-y-auto border-r border-line bg-surface transition-transform md:visible md:sticky md:top-0 md:h-screen md:translate-x-0 md:rail:w-18 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col overflow-y-auto bg-navy text-white transition-transform md:visible md:sticky md:top-0 md:h-screen md:translate-x-0 md:rail:w-18 ${
           open ? "translate-x-0" : "invisible -translate-x-full"
         }`}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-5 md:rail:justify-center md:rail:px-0">
-          <span className="md:rail:hidden">
-            <Image src="/eclat-logo.png" alt="Éclat International" width={92} height={48} className="h-auto w-23 dark:hidden" />
-            <Image src="/eclat-logo-white.png" alt="Éclat International" width={92} height={48} className="hidden h-auto w-23 dark:block" />
-          </span>
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/15 px-5 md:rail:justify-center md:rail:px-0">
+          <Image src="/eclat-logo-white.png" alt="Éclat International" width={92} height={48} className="h-auto w-23 md:rail:hidden" />
           <Image src="/eclat-icon.png" alt="Éclat International" width={36} height={36} className="hidden rounded-lg md:rail:block" />
-          <button type="button" aria-label="Close menu" onClick={onClose} className="px-2 text-3xl leading-none text-muted hover:text-ink md:hidden">
+          <button type="button" aria-label="Close menu" onClick={onClose} className="px-2 text-3xl leading-none text-white/80 hover:text-white md:hidden">
             ×
           </button>
         </div>
@@ -37,7 +34,7 @@ export default function Sidebar({ nav, open, onClose }: { nav: NavGroup[]; open:
         <nav aria-label="Main menu" className="space-y-5 p-3">
           {nav.map((group) => (
             <div key={group.heading ?? "menu"}>
-              {group.heading && <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wider text-muted md:rail:sr-only">{group.heading}</p>}
+              {group.heading && <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wider text-white/50 md:rail:sr-only">{group.heading}</p>}
               <ul className="space-y-1">
                 {group.items.map((item) => {
                   const active = item.href === activeHref;
@@ -48,8 +45,8 @@ export default function Sidebar({ nav, open, onClose }: { nav: NavGroup[]; open:
                         onClick={onClose}
                         title={item.label}
                         aria-current={active ? "page" : undefined}
-                        className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium md:rail:justify-center md:rail:px-0 ${
-                          active ? "bg-subtle text-ink before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-accent" : "text-muted hover:bg-subtle hover:text-ink"
+                        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium md:rail:justify-center md:rail:px-0 ${
+                          active ? "bg-accent text-white" : "text-white/80 hover:bg-white/10"
                         }`}
                       >
                         <Icon name={item.icon} className="h-5 w-5 shrink-0" />

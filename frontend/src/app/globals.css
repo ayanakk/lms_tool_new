@@ -25,12 +25,12 @@
 
 :root {
   color-scheme: light;
-  --canvas: #f6f7f9;
+  --canvas: #f3f4f6;
   --surface: #ffffff;
   --subtle: #eef0f4;
-  --line: #e4e7ec;
+  --line: #e5e7eb;
   --ink: #0d1624;
-  --muted: #5b6472;
+  --muted: #6b7280;
   --danger: #a81e22;
   --primary: #0d1624;
   --on-primary: #ffffff;
