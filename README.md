@@ -19,6 +19,19 @@ Main flow: log in, open a course, submit an assignment, the teacher grades it, t
 
 No database server or Docker is needed.
 
+### Error: `No such built-in module: node:sqlite`
+
+The app is running on an older Node version, such as Node 20. Stop the server (Ctrl+C), then switch to Node 22 in the same terminal. With [nvm](https://github.com/nvm-sh/nvm):
+
+```bash
+nvm install 22     # only needed if Node 22 is not installed yet
+nvm use 22
+node -v            # should print v22.13 or newer
+npm run dev        # run this in frontend/
+```
+
+`nvm use` applies only to that terminal. To make new terminals use Node 22 too, run `nvm alias default 22` once. This changes the default for all your projects.
+
 ## Run it
 
 ```bash
