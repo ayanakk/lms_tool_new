@@ -78,7 +78,7 @@ export default function ProfilePage({
       <ProfileTabs viewer={viewer} studentId={student.id} active={tab} />
 
       {section && (
-        <section className="mt-4 rounded-2xl bg-surface p-5 shadow">
+        <section className="mt-4 rounded-xl border border-line bg-surface p-5 shadow-sm">
           <ProfileForm
             action={saveAction}
             studentId={student.id}

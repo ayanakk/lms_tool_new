@@ -3,6 +3,7 @@ import { getCoursesForUser } from "@/data/courses";
 import type { User } from "@/data/users";
 import SiteAdminFrame from "./SiteAdminFrame";
 import { buttonStyle } from "@/modules/shared/components/formStyles";
+import { tableBox, tableClass, theadClass } from "@/modules/shared/components/ui/table";
 
 // Site Administration > Courses: every course (also hidden ones) in a table.
 export default function CoursesAdminPage({ admin }: { admin: User }) {
@@ -10,14 +11,14 @@ export default function CoursesAdminPage({ admin }: { admin: User }) {
   return (
     <SiteAdminFrame active="courses" crumbs={[{ label: "Courses" }]}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-ink">Courses</h2>
+        <h2 className="font-bold text-ink">Courses</h2>
         <Link href="/admin/site-administration/courses/new" className={buttonStyle("key")}>
           Add course
         </Link>
       </div>
-      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-surface shadow">
-        <table className="w-full min-w-[40rem] text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
+      <div className={`mt-4 ${tableBox}`}>
+        <table className={`min-w-[40rem] ${tableClass}`}>
+          <thead className={theadClass}>
             <tr>
               <th className="px-4 py-3">Title</th>
               <th className="px-4 py-3">Category</th>

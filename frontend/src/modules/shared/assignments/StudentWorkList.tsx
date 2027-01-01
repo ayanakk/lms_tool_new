@@ -20,7 +20,7 @@ export default function StudentWorkList({
 
   return (
     <section className="mt-6">
-      <h2 className="text-lg font-bold text-ink">Students ({everyone.length})</h2>
+      <h2 className="font-bold text-ink">Students ({everyone.length})</h2>
       {note && <p className="text-sm text-muted">{note}</p>}
       {everyone.length === 0 && <p className="mt-2 text-sm text-muted">No students are enrolled in this course.</p>}
       <div className="mt-3 space-y-3">

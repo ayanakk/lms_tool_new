@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { AssignmentMark, ExamMark } from "@/data/marks";
 import { formatDateIST, formatPlainDate } from "@/modules/shared/lib/dates";
+import { tableClass, theadClass } from "@/modules/shared/components/ui/table";
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const pct = (marks: number, max: number) => `${round1((marks * 100) / max)}%`;
@@ -19,7 +20,7 @@ export default function MarksTab({
   rowActions?: (exam: ExamMark) => ReactNode; // teacher only: edit and delete buttons, passed in from the route file
 }) {
   const shown = courses.filter((c) => assignments.some((a) => a.courseId === c.id) || exams.some((e) => e.courseId === c.id));
-  if (shown.length === 0) return <p className="mt-4 rounded-2xl bg-surface p-5 text-sm text-muted shadow">No marks recorded yet.</p>;
+  if (shown.length === 0) return <p className="mt-4 rounded-xl border border-line bg-surface p-5 text-sm text-muted shadow-sm">No marks recorded yet.</p>;
 
   return (
     <div className="mt-4 space-y-4">
@@ -31,11 +32,11 @@ export default function MarksTab({
         const totalMarks = rows.reduce((n, r) => n + r.marks, 0);
         const totalMax = rows.reduce((n, r) => n + r.max, 0);
         return (
-          <section key={c.id} className="rounded-2xl bg-surface p-5 shadow">
-            <h2 className="text-lg font-bold text-ink">{c.title}</h2>
+          <section key={c.id} className="rounded-xl border border-line bg-surface p-5 shadow-sm">
+            <h2 className="font-bold text-ink">{c.title}</h2>
             <div className="relative mt-2 overflow-x-auto">
-              <table className="w-full min-w-[34rem] text-left text-sm">
-                <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
+              <table className={`min-w-[34rem] ${tableClass}`}>
+                <thead className={theadClass}>
                   <tr><th className="py-2 pr-3">Type</th><th className="py-2 pr-3">Name</th><th className="py-2 pr-3">Date</th><th className="py-2 pr-3">Marks</th><th className="py-2 pr-3">%</th>{rowActions && <th className="py-2"><span className="sr-only">Actions</span></th>}</tr>
                 </thead>
                 <tbody className="divide-y divide-line">

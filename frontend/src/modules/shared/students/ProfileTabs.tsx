@@ -22,13 +22,13 @@ function hrefFor(viewer: User, studentId: string, tab: TabKey): string {
 
 export default function ProfileTabs({ viewer, studentId, active }: { viewer: User; studentId: string; active: TabKey }) {
   return (
-    <nav aria-label="Student profile" className="mt-4 flex flex-wrap gap-1 border-b border-line">
+    <nav aria-label="Student profile" className="mt-4 mb-4 flex flex-wrap gap-1 shadow-[inset_0_-1px_0_var(--line)]">
       {tabsFor(viewer, active).map((tab) => (
         <Link
           key={tab}
           href={hrefFor(viewer, studentId, tab)}
           aria-current={tab === active ? "page" : undefined}
-          className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold ${tab === active ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`}
+          className={`border-b-2 px-4 py-2 text-sm font-semibold ${tab === active ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`}
         >
           {LABELS[tab]}
         </Link>

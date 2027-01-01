@@ -11,8 +11,8 @@ export default function AiSummary({ studentId, analysis, filters }: { studentId:
   const notEnough = analysis.result.status === "Not Enough Data";
 
   return (
-    <section className="mt-4 rounded-2xl bg-surface p-5 shadow">
-      <h2 className="text-lg font-bold text-ink">AI summary and revision suggestions</h2>
+    <section className="mt-4 rounded-xl border border-line bg-surface p-5 shadow-sm">
+      <h2 className="font-bold text-ink">AI summary and revision suggestions</h2>
       {!configured ? (
         <p className="mt-2 text-sm text-muted">AI summary is not available yet.</p>
       ) : notEnough ? (

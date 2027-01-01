@@ -18,7 +18,7 @@ export default function FilterBar({
 }) {
   const active = !!(filters.courseId || filters.batchId || filters.from || filters.to);
   return (
-    <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-surface p-4 shadow sm:grid-cols-2 lg:grid-cols-[1fr_1fr_10rem_10rem_auto]">
+    <form method="get" className="mt-4 grid gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-[1fr_1fr_10rem_10rem_auto]">
       <div>
         <label htmlFor="course" className="mb-1 block text-xs font-semibold text-muted">Course</label>
         <select id="course" name="course" defaultValue={filters.courseId ? String(filters.courseId) : ""} className={inputClass}>

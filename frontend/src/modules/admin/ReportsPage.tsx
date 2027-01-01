@@ -6,6 +6,7 @@ import { inputClass } from "@/modules/shared/components/formStyles";
 import { readReport, REPORT_TYPES, runReport } from "./reportQuery";
 import SiteAdminFrame from "./SiteAdminFrame";
 import { buttonClass, buttonStyle } from "@/modules/shared/components/formStyles";
+import { tableBox, tableClass, theadClass } from "@/modules/shared/components/ui/table";
 
 const SHOWN = 200;
 type Params = Record<string, string | string[] | undefined>;
@@ -25,9 +26,9 @@ export default function ReportsPage({ admin, params }: { admin: User; params: Pa
 
   return (
     <SiteAdminFrame active="reports" crumbs={[{ label: "Reports" }]}>
-      <h2 className="text-lg font-bold text-ink">Reports</h2>
+      <h2 className="font-bold text-ink">Reports</h2>
 
-      <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-surface p-4 shadow sm:grid-cols-2 lg:grid-cols-4">
+      <form method="get" className="mt-4 grid gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label htmlFor="type" className="mb-1 block text-xs font-semibold text-muted">Report</label>
           <select id="type" name="type" defaultValue={q.type} className={inputClass}>
@@ -85,9 +86,9 @@ export default function ReportsPage({ admin, params }: { admin: User; params: Pa
         {report.total === 0 ? "No rows." : `Showing ${Math.min(SHOWN, report.total)} of ${report.total} rows.`}
         {report.total > SHOWN && " The CSV export contains all of them."}
       </p>
-      <div className="mt-2 relative overflow-x-auto rounded-2xl bg-surface shadow">
-        <table className="w-full min-w-[40rem] text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
+      <div className={`mt-2 ${tableBox}`}>
+        <table className={`min-w-[40rem] ${tableClass}`}>
+          <thead className={theadClass}>
             <tr>{report.columns.map((c) => <th key={c} className="px-4 py-3">{c}</th>)}</tr>
           </thead>
           <tbody className="divide-y divide-line">

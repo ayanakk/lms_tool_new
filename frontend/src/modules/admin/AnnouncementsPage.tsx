@@ -11,12 +11,12 @@ export default function AnnouncementsPage({ admin }: { admin: User }) {
   return (
     <SiteAdminFrame active="announcements" crumbs={[{ label: "Announcements" }]}>
       <div className="space-y-4">
-        <section className="rounded-2xl bg-surface p-5 shadow">
-          <h2 className="mb-4 text-lg font-bold text-ink">New announcement</h2>
+        <section className="rounded-xl border border-line bg-surface p-5 shadow-sm">
+          <h2 className="mb-4 font-bold text-ink">New announcement</h2>
           <AnnouncementForm courses={courses} />
         </section>
-        <section className="rounded-2xl bg-surface p-5 shadow">
-          <h2 className="text-lg font-bold text-ink">Published announcements ({past.length})</h2>
+        <section className="rounded-xl border border-line bg-surface p-5 shadow-sm">
+          <h2 className="font-bold text-ink">Published announcements ({past.length})</h2>
           {past.length === 0 && <p className="mt-2 text-sm text-muted">Nothing published yet.</p>}
           <ul className="mt-3 divide-y divide-line">
             {past.map((a) => (

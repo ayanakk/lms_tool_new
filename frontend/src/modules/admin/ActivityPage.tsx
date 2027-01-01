@@ -5,6 +5,7 @@ import { formatIST } from "@/modules/shared/lib/dates";
 import { RoleBadge } from "./UserBadges";
 import SiteAdminFrame from "./SiteAdminFrame";
 import { buttonClass, buttonStyle } from "@/modules/shared/components/formStyles";
+import { tableBox, tableClass, theadClass } from "@/modules/shared/components/ui/table";
 
 const PAGE_SIZE = 25;
 type Params = Record<string, string | string[] | undefined>;
@@ -25,9 +26,9 @@ export default function ActivityPage({ params }: { params: Params }) {
 
   return (
     <SiteAdminFrame active="activity" crumbs={[{ label: "Activity log" }]}>
-      <h2 className="text-lg font-bold text-ink">Activity log</h2>
+      <h2 className="font-bold text-ink">Activity log</h2>
       <p className="text-sm text-muted">Logins and the main actions of admins, teachers and students. Newest first. Passwords are never recorded.</p>
-      <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-surface p-4 shadow sm:grid-cols-[1fr_10rem_auto]">
+      <form method="get" className="mt-4 grid gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm sm:grid-cols-[1fr_10rem_auto]">
         <div>
           <label htmlFor="q" className="mb-1 block text-xs font-semibold text-muted">Search who, action or details</label>
           <input id="q" name="q" defaultValue={search} maxLength={100} className={inputClass} />
@@ -44,9 +45,9 @@ export default function ActivityPage({ params }: { params: Params }) {
         </div>
       </form>
 
-      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-surface shadow">
-        <table className="w-full min-w-[40rem] text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
+      <div className={`mt-4 ${tableBox}`}>
+        <table className={`min-w-[40rem] ${tableClass}`}>
+          <thead className={theadClass}>
             <tr><th className="px-4 py-3">When</th><th className="px-4 py-3">Who</th><th className="px-4 py-3">Action</th><th className="px-4 py-3">Details</th></tr>
           </thead>
           <tbody className="divide-y divide-line">

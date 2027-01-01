@@ -5,6 +5,7 @@ import { buttonClass, buttonStyle, FormMessage, inputClass } from "@/modules/sha
 import { bulkStudentsAction } from "./bulkActions";
 import { fingerprint, type BulkState } from "./bulkShared";
 import { fileInputClass } from "@/modules/shared/components/formStyles";
+import { tableClass, theadClass } from "@/modules/shared/components/ui/table";
 
 export default function BulkUploadForm({ targets }: { targets: { value: string; label: string }[] }) {
   const [state, action, pending] = useActionState<BulkState, FormData>(bulkStudentsAction, {});
@@ -58,8 +59,8 @@ export default function BulkUploadForm({ targets }: { targets: { value: string; 
             {rows.length} row{rows.length === 1 ? "" : "s"} checked: {rows.length - errorCount} fine, {errorCount} with errors.
           </p>
           <div className="relative overflow-x-auto rounded-lg border border-line">
-            <table className="w-full min-w-[44rem] text-left text-sm">
-              <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
+            <table className={`min-w-[44rem] ${tableClass}`}>
+              <thead className={theadClass}>
                 <tr><th className="px-3 py-2">Line</th><th className="px-3 py-2">Name</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Phone</th><th className="px-3 py-2">Courses</th><th className="px-3 py-2">Check</th></tr>
               </thead>
               <tbody className="divide-y divide-line">

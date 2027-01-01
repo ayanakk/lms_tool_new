@@ -38,13 +38,13 @@ export default function BatchManagePage({ batch, search, created }: { batch: Bat
         </p>
       )}
       <div className="space-y-4">
-        <section className="rounded-2xl bg-surface p-5 shadow">
-          <h2 className="mb-4 text-lg font-bold text-ink">Batch details</h2>
+        <section className="rounded-xl border border-line bg-surface p-5 shadow-sm">
+          <h2 className="mb-4 font-bold text-ink">Batch details</h2>
           <BatchForm batch={batch} />
         </section>
 
-        <section className="rounded-2xl bg-surface p-5 shadow">
-          <h2 className="text-lg font-bold text-ink">Courses in this batch ({courses.length})</h2>
+        <section className="rounded-xl border border-line bg-surface p-5 shadow-sm">
+          <h2 className="font-bold text-ink">Courses in this batch ({courses.length})</h2>
           <div className="mt-3 space-y-5">
             <Picker action={removeBatchCoursesAction} hidden={hidden} field="courseId" items={courseItems(courses)}
               buttonLabel="Remove selected courses" confirmText="Remove the ticked courses from this batch? Students stay enrolled in them."
@@ -57,8 +57,8 @@ export default function BatchManagePage({ batch, search, created }: { batch: Bat
           </div>
         </section>
 
-        <section className="rounded-2xl bg-surface p-5 shadow">
-          <h2 className="text-lg font-bold text-ink">Students in this batch ({students.length})</h2>
+        <section className="rounded-xl border border-line bg-surface p-5 shadow-sm">
+          <h2 className="font-bold text-ink">Students in this batch ({students.length})</h2>
           <div className="mt-3 space-y-5">
             <Picker action={removeBatchStudentsAction} hidden={hidden} field="studentId" items={studentItems(students)}
               buttonLabel="Remove selected students" confirmText="Remove the ticked students from this batch? Their course enrollments are not changed."
@@ -80,8 +80,8 @@ export default function BatchManagePage({ batch, search, created }: { batch: Bat
           </div>
         </section>
 
-        <section className="rounded-2xl bg-surface p-5 shadow">
-          <h2 className="mb-1 text-lg font-bold text-ink">Enrol the whole batch</h2>
+        <section className="rounded-xl border border-line bg-surface p-5 shadow-sm">
+          <h2 className="mb-1 font-bold text-ink">Enrol the whole batch</h2>
           <p className="mb-3 text-sm text-muted">Enrols every student of this batch in every course of this batch.</p>
           {batch.status === "active" ? (
             <EnrolBatchForm batchId={batch.id} students={students.length} courses={courses.length} />

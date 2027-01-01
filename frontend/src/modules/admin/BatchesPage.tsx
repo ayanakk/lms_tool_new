@@ -3,20 +3,21 @@ import { listBatches } from "@/data/batches";
 import { formatDateIST } from "@/modules/shared/lib/dates";
 import SiteAdminFrame from "./SiteAdminFrame";
 import { buttonStyle } from "@/modules/shared/components/formStyles";
+import { tableBox, tableClass, theadClass } from "@/modules/shared/components/ui/table";
 
 export default function BatchesPage() {
   const batches = listBatches();
   return (
     <SiteAdminFrame active="batches" crumbs={[{ label: "Batches" }]}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-ink">Batches</h2>
+        <h2 className="font-bold text-ink">Batches</h2>
         <Link href="/admin/site-administration/batches/new" className={buttonStyle("key")}>
           Create batch
         </Link>
       </div>
-      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-surface shadow">
-        <table className="w-full min-w-[36rem] text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
+      <div className={`mt-4 ${tableBox}`}>
+        <table className={`min-w-[36rem] ${tableClass}`}>
+          <thead className={theadClass}>
             <tr>
               <th className="px-4 py-3">Name</th>
               <th className="px-4 py-3">Courses</th>

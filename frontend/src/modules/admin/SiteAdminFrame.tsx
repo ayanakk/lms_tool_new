@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
+import PageHeader from "@/modules/shared/components/ui/PageHeader";
 
 // Heading and tab bar for every Site Administration page. More tabs can be added to `tabs` later.
 const tabs = [
@@ -24,15 +24,15 @@ export default function SiteAdminFrame({
 }) {
   return (
     <>
-      <Breadcrumbs
-        items={[
+      <PageHeader
+        title="Site Administration"
+        crumbs={[
           { label: "Dashboard", href: "/admin" },
           { label: "Site Administration", href: "/admin/site-administration" },
           ...crumbs,
         ]}
       />
-      <h1 className="text-2xl font-bold text-ink">Site Administration</h1>
-      <nav aria-label="Site administration tabs" className="mt-3 flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--line)]">
+      <nav aria-label="Site administration tabs" className="flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--line)]">
         {tabs.map((tab) => (
           <Link
             key={tab.key}

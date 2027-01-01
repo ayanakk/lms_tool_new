@@ -45,7 +45,7 @@ export default function Spark({ className = "" }: { className?: string }) {
           <div
             role="dialog"
             aria-label="Spark, your Éclat study assistant"
-            className="fixed inset-x-0 bottom-0 z-50 flex h-[80dvh] flex-col border-t-4 border-accent bg-surface text-left shadow-2xl sm:absolute sm:inset-x-auto sm:bottom-full sm:right-0 sm:mb-3 sm:h-[min(32rem,calc(100dvh-6rem))] sm:w-96"
+            className="fixed inset-x-0 bottom-0 z-50 flex h-[80dvh] flex-col overflow-hidden rounded-t-xl border-t-4 border-accent bg-surface text-left shadow-2xl sm:absolute sm:inset-x-auto sm:bottom-full sm:right-0 sm:mb-3 sm:rounded-xl sm:h-[min(32rem,calc(100dvh-6rem))] sm:w-96"
           >
             <div className="flex items-center justify-between gap-3 bg-navy px-4 py-3 text-white">
               <h2 className="text-sm font-bold">Spark, your Éclat study assistant</h2>
@@ -59,7 +59,7 @@ export default function Spark({ className = "" }: { className?: string }) {
                 <p
                   key={i}
                   data-you={m.from === "you" ? true : undefined}
-                  className={`w-fit max-w-[85%] px-3 py-2 ${m.from === "you" ? "ml-auto bg-primary text-on-primary" : "bg-subtle text-ink"}`}
+                  className={`w-fit max-w-[85%] rounded-lg px-3 py-2 ${m.from === "you" ? "ml-auto bg-primary text-on-primary" : "bg-subtle text-ink"}`}
                 >
                   {m.text}
                 </p>
@@ -70,7 +70,7 @@ export default function Spark({ className = "" }: { className?: string }) {
                     key={t.question}
                     type="button"
                     onClick={() => ask(t.question)}
-                    className="border border-line px-3 py-1.5 text-left text-xs font-semibold text-ink hover:border-accent hover:text-accent"
+                    className="rounded-lg border border-line px-3 py-1.5 text-left text-xs font-semibold text-ink hover:border-accent hover:text-accent"
                   >
                     {t.question}
                   </button>
@@ -92,9 +92,9 @@ export default function Spark({ className = "" }: { className?: string }) {
                 aria-label="Type your question"
                 placeholder="Type your question"
                 maxLength={200}
-                className="min-w-0 flex-1 border border-line px-3 py-2 text-base text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 sm:text-sm"
+                className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-base text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 sm:text-sm"
               />
-              <button className="bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary/90">Send</button>
+              <button className="rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary/90">Send</button>
             </form>
           </div>
         )}

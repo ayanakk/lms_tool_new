@@ -13,8 +13,8 @@ export default function ExamMarkForm({ studentId, courses, exam }: { studentId: 
 
   if (!exam && courses.length === 0) return null;
   return (
-    <form action={action} key={key} className={exam ? "mt-2 space-y-3" : "mt-4 space-y-3 rounded-2xl bg-surface p-5 shadow"}>
-      {!exam && <h2 className="text-lg font-bold text-ink">Add a test or exam mark</h2>}
+    <form action={action} key={key} className={exam ? "mt-2 space-y-3" : "mt-4 space-y-3 rounded-xl border border-line bg-surface p-5 shadow-sm"}>
+      {!exam && <h2 className="font-bold text-ink">Add a test or exam mark</h2>}
       {exam ? <input type="hidden" name="examId" value={exam.id} /> : <input type="hidden" name="studentId" value={studentId} />}
       <div className="grid gap-3 sm:grid-cols-3">
         {!exam && (

@@ -3,13 +3,14 @@ import { listStudentsInCourses } from "@/data/analysis";
 import { listBatches } from "@/data/batches";
 import { getCoursesForUser } from "@/data/courses";
 import type { User } from "@/data/users";
-import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
+import PageHeader from "@/modules/shared/components/ui/PageHeader";
 import { dashboardPath } from "@/modules/shared/lib/session";
 import { analyse, type Filters } from "./access";
 import AnalysisStatusBadge from "./AnalysisStatusBadge";
 import FilterBar from "./FilterBar";
 import { STATUS_ORDER } from "./status";
 import { buttonStyle } from "@/modules/shared/components/formStyles";
+import { tableBox, tableClass, theadClass } from "@/modules/shared/components/ui/table";
 
 const pct = (v: number | null) => (v === null ? "–" : `${v}%`);
 
@@ -33,11 +34,11 @@ export default function AnalysisList({ viewer, filters }: { viewer: User; filter
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Dashboard", href: dashboardPath(viewer.role) }, { label: "Student analysis" }]} />
-      <h1 className="text-2xl font-bold text-ink">Student analysis</h1>
-      <p className="mt-1 text-sm text-muted">
-        {viewer.role === "teacher" ? "Students of your own courses." : "All students."} At Risk and Needs Attention come first.
-      </p>
+      <PageHeader
+        crumbs={[{ label: "Dashboard", href: dashboardPath(viewer.role) }, { label: "Student analysis" }]}
+        title="Student analysis"
+        note={`${viewer.role === "teacher" ? "Students of your own courses." : "All students."} At Risk and Needs Attention come first.`}
+      />
       <FilterBar
         filters={filters}
         courses={courses}
@@ -49,9 +50,9 @@ export default function AnalysisList({ viewer, filters }: { viewer: User; filter
         {rows.length} student{rows.length === 1 ? "" : "s"}
         {rows.length > 0 && ` · ${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(" · ")}`}
       </p>
-      <div className="mt-2 relative overflow-x-auto rounded-2xl bg-surface shadow">
-        <table className="w-full min-w-[44rem] text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
+      <div className={`mt-2 ${tableBox}`}>
+        <table className={`min-w-[44rem] ${tableClass}`}>
+          <thead className={theadClass}>
             <tr>
               <th className="px-4 py-3">Student</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Lessons</th>
               <th className="px-4 py-3">Submitted</th><th className="px-4 py-3">Average</th><th className="px-4 py-3">Late</th><th className="px-4 py-3">Missing</th>

@@ -75,7 +75,7 @@ export default function CoursesList({
               <div className="flex items-center gap-3">
                 <CourseBadge title={c.title} size={56} />
                 <div className="min-w-0 break-words">
-                  <h2 className="text-lg font-bold text-ink">{c.title}</h2>
+                  <h2 className="font-bold text-ink">{c.title}</h2>
                   <div className="mt-1 flex flex-wrap gap-2">
                     <span className="rounded-full bg-orange/15 px-3 py-0.5 text-xs font-semibold text-danger">{c.category}</span>
                     {c.status === "hidden" && <span className="rounded-full bg-subtle px-3 py-0.5 text-xs font-semibold text-ink">Hidden from students</span>}

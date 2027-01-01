@@ -1,6 +1,6 @@
 import { listAnnouncementsFor } from "@/data/announcements";
 import type { User } from "@/data/users";
-import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
+import PageHeader from "@/modules/shared/components/ui/PageHeader";
 import { formatIST } from "@/modules/shared/lib/dates";
 import { dashboardPath } from "@/modules/shared/lib/session";
 import { markAllReadAction } from "./actions";
@@ -13,21 +13,23 @@ export default function NotificationsPage({ user }: { user: User }) {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Dashboard", href: dashboardPath(user.role) }, { label: "Notifications" }]} />
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-ink">Notifications</h1>
-        {unread > 0 && (
-          <form action={markAllReadAction}>
-            <button className={buttonStyle("normal")}>Mark all as read ({unread})</button>
-          </form>
-        )}
-      </div>
+      <PageHeader
+        crumbs={[{ label: "Dashboard", href: dashboardPath(user.role) }, { label: "Notifications" }]}
+        title="Notifications"
+        actions={
+          unread > 0 && (
+            <form action={markAllReadAction}>
+              <button className={buttonStyle("normal")}>Mark all as read ({unread})</button>
+            </form>
+          )
+        }
+      />
       {items.length === 0 ? (
-        <p className="mt-6 rounded-2xl bg-surface p-6 text-muted shadow">There are no announcements for you yet.</p>
+        <p className="rounded-xl border border-line bg-surface p-6 text-muted shadow-sm">There are no announcements for you yet.</p>
       ) : (
-        <ul className="mt-6 space-y-3">
+        <ul className="space-y-3">
           {items.map((a) => (
-            <li key={a.id} className={`rounded-2xl bg-surface p-5 shadow ${a.read ? "" : "border-l-4 border-accent"}`}>
+            <li key={a.id} className={`rounded-xl border border-line bg-surface p-5 shadow-sm ${a.read ? "" : "border-l-4 border-accent"}`}>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="font-bold text-ink">{a.title}</h2>
                 {!a.read && <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-white">New</span>}

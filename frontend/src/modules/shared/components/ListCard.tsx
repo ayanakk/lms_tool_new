@@ -11,8 +11,8 @@ export default function ListCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl bg-surface p-5 shadow">
-      <h2 className="text-lg font-bold text-ink">{title}</h2>
+    <section className="rounded-xl border border-line bg-surface p-5 shadow-sm">
+      <h2 className="font-bold text-ink">{title}</h2>
       {isEmpty ? <p className="mt-2 text-sm text-muted">{empty}</p> : <ul className="mt-2 divide-y divide-line">{children}</ul>}
     </section>
   );

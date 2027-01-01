@@ -2,7 +2,7 @@
 import { getCoursesForUser } from "@/data/courses";
 import { listAssignmentMarks, listExamMarks } from "@/data/marks";
 import type { User } from "@/data/users";
-import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
+import PageHeader from "@/modules/shared/components/ui/PageHeader";
 import { dashboardPath } from "@/modules/shared/lib/session";
 import MarksTab from "./MarksTab";
 import ProfileTabs from "./ProfileTabs";
@@ -14,8 +14,7 @@ export default function MyMarks({ user }: { user: User }) {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Dashboard", href: dashboardPath(user.role) }, { label: "My progress" }]} />
-      <h1 className="text-2xl font-bold text-ink">My progress</h1>
+      <PageHeader crumbs={[{ label: "Dashboard", href: dashboardPath(user.role) }, { label: "My progress" }]} title="My progress" />
       <ProfileTabs viewer={user} studentId={user.id} active="marks" />
       <MarksTab courses={courses} assignments={listAssignmentMarks(user.id, ids)} exams={listExamMarks(user.id, ids)} />
     </>

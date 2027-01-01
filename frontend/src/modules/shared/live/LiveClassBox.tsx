@@ -23,7 +23,7 @@ export default function LiveClassBox({
 
   return (
     <section className="rounded-xl border-2 border-orange bg-surface p-5 shadow-sm">
-      <h2 className="text-lg font-bold text-ink">Live classes</h2>
+      <h2 className="font-bold text-ink">Live classes</h2>
       {shown.length === 0 ? (
         <p className="mt-2 rounded-lg border border-dashed border-line px-3 py-2 text-sm text-muted">No live classes scheduled.</p>
       ) : (

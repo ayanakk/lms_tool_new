@@ -5,6 +5,7 @@ import { inputClass } from "@/modules/shared/components/formStyles";
 import SiteAdminFrame from "./SiteAdminFrame";
 import { RoleBadge, UserStatusBadge } from "./UserBadges";
 import { buttonClass, buttonStyle } from "@/modules/shared/components/formStyles";
+import { tableBox, tableClass, theadClass } from "@/modules/shared/components/ui/table";
 
 const PAGE_SIZE = 10;
 type Params = Record<string, string | string[] | undefined>;
@@ -57,7 +58,7 @@ export default function UsersPage({ params }: { params: Params }) {
   return (
     <SiteAdminFrame crumbs={[{ label: "Users" }]}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-ink">Users</h2>
+        <h2 className="font-bold text-ink">Users</h2>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/admin/site-administration/bulk-upload"
@@ -81,7 +82,7 @@ export default function UsersPage({ params }: { params: Params }) {
       )}
 
       {/* Search and filters: a normal GET form, so it also works without JavaScript */}
-      <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-surface p-4 shadow sm:grid-cols-2 lg:grid-cols-[1fr_10rem_10rem_auto]">
+      <form method="get" className="mt-4 grid gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-[1fr_10rem_10rem_auto]">
         <input type="hidden" name="sort" value={query.sort} />
         <input type="hidden" name="dir" value={query.dir} />
         <div>
@@ -115,9 +116,9 @@ export default function UsersPage({ params }: { params: Params }) {
         </div>
       </form>
 
-      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-surface shadow">
-        <table className="w-full min-w-[40rem] text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
+      <div className={`mt-4 ${tableBox}`}>
+        <table className={`min-w-[40rem] ${tableClass}`}>
+          <thead className={theadClass}>
             <tr>
               {columns.map((c) => {
                 const active = query.sort === c.key;
