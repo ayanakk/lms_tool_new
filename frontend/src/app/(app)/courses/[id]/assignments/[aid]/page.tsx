@@ -18,8 +18,12 @@ export default async function Page({ params }: PageProps<"/courses/[id]/assignme
 
   return (
     <>
-      <AssignmentHeader user={user} course={course} assignment={assignment} />
-      {user.role === "student" && <MySubmission user={user} assignment={assignment} />}
+      <AssignmentHeader
+        user={user}
+        course={course}
+        assignment={assignment}
+        aside={user.role === "student" ? <MySubmission user={user} assignment={assignment} /> : null}
+      />
       {user.role === "teacher" && <TeacherGrading assignment={assignment} />}
       {user.role === "admin" && <AdminSubmissions assignment={assignment} />}
     </>

@@ -1,15 +1,11 @@
 import { Suspense } from "react";
 import Image from "next/image";
-import { Raleway } from "next/font/google";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getSettings } from "@/data/settings";
 import { dashboardPath, getCurrentUser } from "@/modules/shared/lib/session";
 import Spark from "@/modules/shared/spark/Spark";
 import LoginForm from "./LoginForm";
-
-// The font used on eclatinternational.com (only the login page uses it).
-const raleway = Raleway({ subsets: ["latin"] });
 
 // Already logged in? Go straight to your dashboard. (Reads the cookie, so it sits in its own Suspense.)
 async function RedirectIfLoggedIn() {
@@ -43,7 +39,7 @@ function Watermark() {
 
 export default function LoginPage() {
   return (
-    <main className={`${raleway.className} relative flex min-h-dvh flex-col items-center justify-center gap-6 bg-[#171717] px-5 py-6 lining-nums lg:px-16`}>
+    <main className="relative flex min-h-dvh flex-col items-center justify-center gap-6 bg-[#171717] px-5 py-6 lg:px-16">
       <Suspense>
         <RedirectIfLoggedIn />
       </Suspense>
@@ -67,7 +63,7 @@ export default function LoginPage() {
           <p className="mt-4 text-balance text-base text-white/85">Your classes, notes, assignments and progress in one place.</p>
         </section>
 
-        <section className="w-full max-w-md border-t-4 border-accent bg-surface px-6 py-6 shadow-2xl sm:px-10 lg:max-w-lg">
+        <section className="w-full max-w-md rounded-xl border-t-4 border-accent bg-surface px-6 py-8 shadow-2xl sm:px-10">
           <h2 className="text-2xl font-bold text-ink">Student portal</h2>
           <p className="mb-5 mt-1 text-muted">Sign in to continue learning.</p>
           <LoginForm />

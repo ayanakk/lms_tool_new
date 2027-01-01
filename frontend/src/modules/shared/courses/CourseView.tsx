@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getSubmission, listAssignments, statusOf } from "@/data/assignments";
 import { getCourseContent, type Course } from "@/data/courses";
-import type { LiveClass } from "@/data/liveClasses";
+import { listLiveClasses, type LiveClass } from "@/data/liveClasses";
 import { listMaterials } from "@/data/materials";
 import { listVideos, type Video } from "@/data/videos";
 import type { User } from "@/data/users";
@@ -11,6 +11,10 @@ import CourseBadge from "@/modules/shared/components/CourseBadge";
 import { AddLessonForm, AddSectionForm, LessonEditor, SectionEditor } from "./ContentForms";
 import Icon, { type IconName } from "@/modules/shared/components/icons";
 import StatusBadge from "@/modules/shared/components/StatusBadge";
+import Card from "@/modules/shared/components/ui/Card";
+import EmptyState from "@/modules/shared/components/ui/EmptyState";
+import Tabs from "@/modules/shared/components/ui/Tabs";
+import { classTimes, istDay } from "@/modules/shared/live/rules";
 import { formatIST } from "@/modules/shared/lib/dates";
 import LiveClassBox from "@/modules/shared/live/LiveClassBox";
 import { dashboardPath } from "@/modules/shared/lib/session";
@@ -50,6 +54,10 @@ export default function CourseView({
   const materials = listMaterials(course.id);
   const assignments = listAssignments(course.id);
   const videos = listVideos(course.id);
+  // For the "Live classes" tab: how many are still to come, and whether one is today.
+  const now = new Date().getTime();
+  const coming = listLiveClasses([course.id]).filter((c) => classTimes(c).endsAt > now);
+  const classToday = coming.some((c) => istDay(classTimes(c).start) === istDay(now));
 
   return (
     <>
@@ -62,152 +70,175 @@ export default function CourseView({
       />
 
       {/* Course header */}
-      <header className="rounded-2xl border-t-4 border-accent bg-surface p-6 shadow">
-        <span className="inline-block rounded-full bg-orange/15 px-3 py-0.5 text-xs font-semibold text-ink">{course.category}</span>
-        <div className="mt-3 flex items-center gap-3">
-          <CourseBadge title={course.title} size={56} />
-          <h1 className="min-w-0 break-words text-2xl font-bold text-ink">{course.title}</h1>
+      <header className="mb-5 flex flex-wrap items-start gap-4 rounded-xl border border-line border-t-4 border-t-accent bg-surface p-5 shadow-sm">
+        <CourseBadge title={course.title} size={64} />
+        <div className="min-w-0 flex-1 break-words">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl font-bold text-ink">{course.title}</h1>
+            <span className="rounded-full bg-orange/15 px-3 py-0.5 text-xs font-semibold text-ink">{course.category}</span>
+          </div>
+          <p className="mt-1 text-sm text-muted">{course.description}</p>
+          <p className="mt-2 text-sm text-muted">
+            Teacher: <span className="font-medium text-ink">{course.teacherName}</span> · {count(sections.length, "section")} ·{" "}
+            {count(course.lessonCount, "lesson")}
+          </p>
         </div>
-        <p className="mt-1 text-muted">{course.description}</p>
-        <p className="mt-3 text-sm text-muted">
-          Teacher: <span className="font-medium text-ink">{course.teacherName}</span> · {count(sections.length, "section")} ·{" "}
-          {count(course.lessonCount, "lesson")}
-        </p>
       </header>
 
-      <LiveClassBox courseId={course.id} showEnded={user.role !== "student"} addForm={classTools} editor={classEditor} />
-
-      {/* Assignments */}
-      <section className="mt-6 rounded-2xl bg-surface p-5 shadow">
-        <GroupHeading icon="assignments" title="Assignments" total={assignments.length} tint="bg-accent/10 text-accent" large />
-        {assignments.length === 0 ? (
-          <Empty>No assignments yet.</Empty>
-        ) : (
-          <ul className="mt-3 divide-y divide-line">
-            {assignments.map((a) => (
-              <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
-                <div>
-                  <Link href={`/courses/${course.id}/assignments/${a.id}`} className="font-semibold text-ink hover:text-accent hover:underline">
-                    {a.title}
-                  </Link>
-                  <p className="text-sm text-muted">
-                    Due {formatIST(a.dueAt)} · {a.maxMarks} marks
-                  </p>
-                </div>
-                {user.role === "student" && <StatusBadge status={statusOf(getSubmission(a.id, user.id))} />}
-              </li>
-            ))}
-          </ul>
-        )}
-        {assignmentTools}
-      </section>
-
-      {/* Course content: one collapsible card per section (the first one is open) */}
-      <h2 className="mt-8 mb-3 text-lg font-bold text-ink">Course content</h2>
-      {sections.length === 0 && <Empty>This course has no sections yet.{canEditContent && " Use \"Add section\" below to start."}</Empty>}
-      <div className="space-y-4">
-        {sections.map((s, i) => {
-          const sectionNotes = materials.filter((m) => m.sectionId === s.id);
-          const sectionVideos = videos.filter((v) => v.sectionId === s.id);
-          return (
-            <details key={s.id} open={i === 0} className="group overflow-hidden rounded-2xl bg-surface shadow">
-              <summary className="flex cursor-pointer list-none items-center gap-4 p-5 transition hover:bg-subtle [&::-webkit-details-marker]:hidden">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-bold text-on-primary">{i + 1}</span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-bold text-ink">{withoutNumber(s.title)}</h3>
-                  <p className="mt-0.5 text-xs text-muted">
-                    {count(s.lessons.length, "lesson")} · {count(sectionNotes.length, "note")} · {count(sectionVideos.length, "video")}
-                  </p>
-                </div>
-                <Icon name="chevron" className="h-5 w-5 shrink-0 text-muted transition group-open:rotate-180" />
-              </summary>
-
-              <div className="space-y-6 border-t border-line p-5">
-                {/* Lessons */}
-                <div>
-                  <GroupHeading icon="lessons" title="Lessons" total={s.lessons.length} tint="bg-ink/5 text-ink" />
-                  {s.lessons.length === 0 ? (
-                    <Empty>No lessons in this section yet.</Empty>
-                  ) : (
-                    <ol className="mt-2 divide-y divide-line">
-                      {s.lessons.map((l, j) => (
-                        <li key={l.id} className="flex flex-wrap items-start gap-x-3 py-2.5">
-                          <span className="mt-0.5 w-10 shrink-0 rounded-md bg-subtle py-0.5 text-center text-xs font-semibold text-muted">
-                            {i + 1}.{j + 1}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <p className="font-medium text-ink">{l.title}</p>
-                            {l.description && <p className="line-clamp-2 text-sm text-muted">{l.description}</p>}
-                          </div>
-                          {lessonTools && <div className="shrink-0">{lessonTools(l.id)}</div>}
-                          {canEditContent && (
-                            <div className="basis-full pl-[52px]">
-                              <LessonEditor lessonId={l.id} title={l.title} description={l.description} />
-                            </div>
-                          )}
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                  {canEditContent && <AddLessonForm sectionId={s.id} />}
-                </div>
-
-                {/* Notes */}
-                <div>
-                  <GroupHeading icon="notes" title="Notes (PDF)" total={sectionNotes.length} tint="bg-orange/15 text-orange" />
-                  {sectionNotes.length === 0 ? (
-                    <Empty>No notes uploaded yet.</Empty>
-                  ) : (
-                    <ul className="mt-2 divide-y divide-line">
-                      {sectionNotes.map((m) => (
-                        <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                          <div className="min-w-0">
-                            <p className="font-medium text-ink">{m.title}</p>
-                            <p className="text-xs text-muted">
-                              {m.fileName} · uploaded {formatIST(m.uploadedAt)}
-                            </p>
-                          </div>
-                          <div className="flex gap-2">
-                            <a href={`/files/material/${m.id}`} target="_blank" className={smallButton}>
-                              View
-                            </a>
-                            <a href={`/files/material/${m.id}?download=1`} className={smallButton}>
-                              Download
-                            </a>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {sectionTools?.(s.id)}
-                </div>
-
-                {/* Videos */}
-                <div>
-                  <GroupHeading icon="videos" title="Videos" total={sectionVideos.length} tint="bg-accent/10 text-accent" />
-                  {sectionVideos.length === 0 ? (
-                    <Empty>No videos yet.</Empty>
-                  ) : (
-                    <div className="mt-2 space-y-3">
-                      {sectionVideos.map((v) => (
-                        <div key={v.id}>{videoView(v)}</div>
-                      ))}
+      <Tabs
+        label="Course"
+        tabs={[
+          {
+            key: "content",
+            label: "Course content",
+            content: (
+              <>
+          {/* Course content: one collapsible card per section (the first one is open) */}
+          {sections.length === 0 && <EmptyState>This course has no sections yet.{canEditContent && " Use \"Add section\" below to start."}</EmptyState>}
+          <div className="space-y-4">
+            {sections.map((s, i) => {
+              const sectionNotes = materials.filter((m) => m.sectionId === s.id);
+              const sectionVideos = videos.filter((v) => v.sectionId === s.id);
+              return (
+                <details key={s.id} open={i === 0} className="group overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
+                  <summary className="flex cursor-pointer list-none items-center gap-4 p-5 transition hover:bg-subtle [&::-webkit-details-marker]:hidden">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-bold text-on-primary">{i + 1}</span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-bold text-ink">{withoutNumber(s.title)}</h3>
+                      <p className="mt-0.5 text-xs text-muted">
+                        {count(s.lessons.length, "lesson")} · {count(sectionNotes.length, "note")} · {count(sectionVideos.length, "video")}
+                      </p>
                     </div>
-                  )}
-                  {videoTools?.(s.id)}
-                </div>
+                    <Icon name="chevron" className="h-5 w-5 shrink-0 text-muted transition group-open:rotate-180" />
+                  </summary>
 
-                {canEditContent && (
-                  <div className="border-t border-line pt-4">
-                    <SectionEditor sectionId={s.id} title={s.title} />
+                  <div className="space-y-6 border-t border-line p-5">
+                    {/* Lessons */}
+                    <div>
+                      <GroupHeading icon="lessons" title="Lessons" total={s.lessons.length} tint="bg-ink/5 text-ink" />
+                      {s.lessons.length === 0 ? (
+                        <EmptyState>No lessons in this section yet.</EmptyState>
+                      ) : (
+                        <ol className="mt-2 divide-y divide-line">
+                          {s.lessons.map((l, j) => (
+                            <li key={l.id} className="flex flex-wrap items-start gap-x-3 py-2.5">
+                              <span className="mt-0.5 w-10 shrink-0 rounded-md bg-subtle py-0.5 text-center text-xs font-semibold text-muted">
+                                {i + 1}.{j + 1}
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <p className="font-medium text-ink">{l.title}</p>
+                                {l.description && <p className="line-clamp-2 text-sm text-muted">{l.description}</p>}
+                              </div>
+                              {lessonTools && <div className="shrink-0">{lessonTools(l.id)}</div>}
+                              {canEditContent && (
+                                <div className="basis-full pl-[52px]">
+                                  <LessonEditor lessonId={l.id} title={l.title} description={l.description} />
+                                </div>
+                              )}
+                            </li>
+                          ))}
+                        </ol>
+                      )}
+                      {canEditContent && <AddLessonForm sectionId={s.id} />}
+                    </div>
+
+                    {/* Notes */}
+                    <div>
+                      <GroupHeading icon="notes" title="Notes (PDF)" total={sectionNotes.length} tint="bg-orange/15 text-orange" />
+                      {sectionNotes.length === 0 ? (
+                        <EmptyState>No notes uploaded yet.</EmptyState>
+                      ) : (
+                        <ul className="mt-2 divide-y divide-line">
+                          {sectionNotes.map((m) => (
+                            <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+                              <div className="min-w-0">
+                                <p className="font-medium text-ink">{m.title}</p>
+                                <p className="text-xs text-muted">
+                                  {m.fileName} · uploaded {formatIST(m.uploadedAt)}
+                                </p>
+                              </div>
+                              <div className="flex gap-2">
+                                <a href={`/files/material/${m.id}`} target="_blank" className={smallButton}>
+                                  View
+                                </a>
+                                <a href={`/files/material/${m.id}?download=1`} className={smallButton}>
+                                  Download
+                                </a>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {sectionTools?.(s.id)}
+                    </div>
+
+                    {/* Videos */}
+                    <div>
+                      <GroupHeading icon="videos" title="Videos" total={sectionVideos.length} tint="bg-accent/10 text-accent" />
+                      {sectionVideos.length === 0 ? (
+                        <EmptyState>No videos yet.</EmptyState>
+                      ) : (
+                        <div className="mt-2 space-y-3">
+                          {sectionVideos.map((v) => (
+                            <div key={v.id}>{videoView(v)}</div>
+                          ))}
+                        </div>
+                      )}
+                      {videoTools?.(s.id)}
+                    </div>
+
+                    {canEditContent && (
+                      <div className="border-t border-line pt-4">
+                        <SectionEditor sectionId={s.id} title={s.title} />
+                      </div>
+                    )}
                   </div>
+                </details>
+              );
+            })}
+          </div>
+                {canEditContent && <AddSectionForm courseId={course.id} />}
+              </>
+            ),
+          },
+          {
+            key: "assignments",
+            label: "Assignments",
+            note: String(assignments.length),
+            content: (
+              <Card title="Assignments">
+                {assignments.length === 0 ? (
+                  <EmptyState>No assignments yet.</EmptyState>
+                ) : (
+                  <ul className="divide-y divide-line">
+                    {assignments.map((a) => (
+                      <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                        <div>
+                          <Link href={`/courses/${course.id}/assignments/${a.id}`} className="font-semibold text-ink hover:text-accent hover:underline">
+                            {a.title}
+                          </Link>
+                          <p className="text-sm text-muted">
+                            Due {formatIST(a.dueAt)} · {a.maxMarks} marks
+                          </p>
+                        </div>
+                        {user.role === "student" && <StatusBadge status={statusOf(getSubmission(a.id, user.id))} />}
+                      </li>
+                    ))}
+                  </ul>
                 )}
-              </div>
-            </details>
-          );
-        })}
-      </div>
-      {canEditContent && <AddSectionForm courseId={course.id} />}
+                {assignmentTools}
+                {assignmentTools}
+              </Card>
+            ),
+          },
+          {
+            key: "live",
+            label: "Live classes",
+            note: classToday ? "Today" : String(coming.length),
+            content: <LiveClassBox courseId={course.id} showEnded={user.role !== "student"} addForm={classTools} editor={classEditor} />,
+          },
+        ]}
+      />
     </>
   );
 }
@@ -225,18 +256,14 @@ function withoutNumber(title: string) {
 }
 
 // Small icon + title + count above each group.
-function GroupHeading({ icon, title, total, tint, large }: { icon: IconName; title: string; total: number; tint: string; large?: boolean }) {
+function GroupHeading({ icon, title, total, tint }: { icon: IconName; title: string; total: number; tint: string }) {
   return (
     <div className="flex items-center gap-2">
       <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${tint}`}>
         <Icon name={icon} />
       </span>
-      <h3 className={large ? "text-lg font-bold text-ink" : "text-sm font-bold uppercase tracking-wide text-ink"}>{title}</h3>
+      <h3 className="text-sm font-bold uppercase tracking-wide text-ink">{title}</h3>
       <span className="rounded-full bg-subtle px-2 text-xs font-semibold text-muted">{total}</span>
     </div>
   );
-}
-
-function Empty({ children }: { children: ReactNode }) {
-  return <p className="mt-2 rounded-lg border border-dashed border-line px-3 py-2 text-sm text-muted">{children}</p>;
 }

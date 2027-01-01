@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { getStudentFacts } from "@/data/analysis";
 import { listAnnouncementsFor } from "@/data/announcements";
 import { getLatestFeedback } from "@/data/assignments";
@@ -9,13 +8,16 @@ import { completedLessonIds } from "@/data/progress";
 import type { User } from "@/data/users";
 import { analyse } from "@/modules/shared/analysis/access";
 import CourseBadge from "@/modules/shared/components/CourseBadge";
-import Icon, { type IconName } from "@/modules/shared/components/icons";
+import Icon from "@/modules/shared/components/icons";
+import Card from "@/modules/shared/components/ui/Card";
+import EmptyState from "@/modules/shared/components/ui/EmptyState";
+import PageHeader from "@/modules/shared/components/ui/PageHeader";
+import StatCard from "@/modules/shared/components/ui/StatCard";
 import { formatDateIST, greetingFor, todayIST } from "@/modules/shared/lib/dates";
 import JoinButton from "@/modules/shared/live/JoinButton";
 import { classTimes, istDay, istTime } from "@/modules/shared/live/rules";
 import DueCalendar from "./DueCalendar";
 
-const card = "rounded-2xl bg-surface p-5 shadow-sm";
 // The status is also written out, so the colour is never the only clue.
 const statusTint = {
   "On Track": "bg-green-100 text-green-800",
@@ -78,10 +80,10 @@ export default function StudentDashboard({ user }: { user: User }) {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="break-words text-2xl font-bold text-ink">{greetingFor(user.name, now)}</h1>
-        <p className="text-sm text-muted">{now.toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long" })}</p>
-      </div>
+      <PageHeader
+        title={greetingFor(user.name, now)}
+        note={now.toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long" })}
+      />
 
       {liveNow && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-orange bg-surface px-4 py-2">
@@ -96,7 +98,7 @@ export default function StudentDashboard({ user }: { user: User }) {
       )}
 
       {/* Continue learning */}
-      <section className="relative overflow-hidden rounded-2xl bg-navy p-6 text-white">
+      <section className="relative overflow-hidden rounded-xl bg-navy p-6 text-white">
         <span aria-hidden="true" className="absolute -top-16 right-10 h-44 w-44 rounded-full bg-accent sm:right-24" />
         <span aria-hidden="true" className="absolute -bottom-20 -right-12 h-40 w-40 rounded-full bg-orange" />
         <div className="relative">
@@ -128,13 +130,13 @@ export default function StudentDashboard({ user }: { user: User }) {
 
       {/* Four figures */}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Figure icon="lessons" tint="bg-accent/10 text-accent" value={m.lessonsTotal ? `${m.lessonsDone}/${m.lessonsTotal}` : "No data"}
+        <StatCard icon="lessons" tint="bg-accent/10 text-accent" value={m.lessonsTotal ? `${m.lessonsDone}/${m.lessonsTotal}` : "No data"}
           label="Lessons done" note={m.completionPct === null ? "No lessons yet" : `${m.completionPct}% complete`} />
-        <Figure icon="progress" tint="bg-ink/5 text-ink" value={m.averageScorePct === null ? "No data" : `${m.averageScorePct}%`}
+        <StatCard icon="progress" tint="bg-ink/5 text-ink" value={m.averageScorePct === null ? "No data" : `${m.averageScorePct}%`}
           label="Average score" note={m.averageScorePct === null ? "Nothing graded yet" : `Pass mark ${passMark}%`} />
-        <Figure icon="assignments" tint="bg-orange/15 text-orange" value={String(open.length)} label="Assignments due"
+        <StatCard icon="assignments" tint="bg-orange/15 text-orange" value={String(open.length)} label="Assignments due"
           note={overdue.length ? `${overdue.length} overdue` : upcoming.length ? `Next: ${dueText(upcoming[0].dueAt).toLowerCase()}` : "Nothing to submit"} />
-        <Figure icon={result.status === "On Track" ? "check" : "progress"} tint={statusTint[result.status]} value={result.status} label="Your status"
+        <StatCard icon={result.status === "On Track" ? "check" : "progress"} tint={statusTint[result.status]} value={result.status} label="Your status"
           note={<Link href="/analysis" className="font-semibold text-accent hover:underline">See why</Link>} />
       </div>
 
@@ -142,13 +144,13 @@ export default function StudentDashboard({ user }: { user: User }) {
         <div className="min-w-0 space-y-4">
           {/* Courses */}
           {courses.length === 0 ? (
-            <Panel title="My courses">
-              <Empty>You have no courses yet. They appear here once your admin enrols you.</Empty>
-            </Panel>
+            <Card title="My courses">
+              <EmptyState>You have no courses yet. They appear here once your admin enrols you.</EmptyState>
+            </Card>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
               {courses.map((c, i) => (
-                <Link key={c.course.id} href={`/courses/${c.course.id}`} className="overflow-hidden rounded-2xl bg-surface shadow-sm transition hover:shadow-md">
+                <Link key={c.course.id} href={`/courses/${c.course.id}`} className="overflow-hidden rounded-xl border border-line bg-surface shadow-sm transition hover:shadow-md">
                   <div className={`break-words p-4 text-white ${i % 2 ? "bg-navy/90" : "bg-accent-dark"}`}>
                     <div className="flex items-center gap-3">
                       <CourseBadge title={c.course.title} />
@@ -174,9 +176,9 @@ export default function StudentDashboard({ user }: { user: User }) {
             </div>
           )}
 
-          <Panel title="Score trend">
+          <Card title="Score trend">
             {scores.length === 0 ? (
-              <Empty>No graded work yet. Your scores will show here after your teacher grades them.</Empty>
+              <EmptyState>No graded work yet. Your scores will show here after your teacher grades them.</EmptyState>
             ) : (
               <>
                 <ol className="mt-3 flex items-end justify-around gap-2">
@@ -200,11 +202,11 @@ export default function StudentDashboard({ user }: { user: User }) {
                 </p>
               </>
             )}
-          </Panel>
+          </Card>
 
-          <Panel title="Latest teacher feedback">
+          <Card title="Latest teacher feedback">
             {!feedback ? (
-              <Empty>No feedback yet. It appears here when your teacher writes some.</Empty>
+              <EmptyState>No feedback yet. It appears here when your teacher writes some.</EmptyState>
             ) : (
               <div className="mt-3 flex gap-3">
                 <Icon name="message" className="h-5 w-5 shrink-0 text-accent" />
@@ -217,16 +219,15 @@ export default function StudentDashboard({ user }: { user: User }) {
                 </div>
               </div>
             )}
-          </Panel>
+          </Card>
         </div>
 
         {/* Right column */}
         <div className="min-w-0 space-y-4">
-          <div id="due-work" className={`${card} scroll-mt-4`}>
-            <h2 className="mb-3 font-bold text-ink">Calendar</h2>
+          <Card id="due-work" title="Calendar" className="scroll-mt-20">
             <DueCalendar today={today} dueDates={assignments.map((a) => istDay(Date.parse(a.dueAt)))} classDates={classes.map((c) => istDay(Date.parse(c.startsAt)))} />
             {toDo.length === 0 ? (
-              <Empty>Nothing to submit right now.</Empty>
+              <EmptyState>Nothing to submit right now.</EmptyState>
             ) : (
               <ul className="mt-3 divide-y divide-line border-t border-line">
                 {toDo.slice(0, 5).map((a) => (
@@ -245,11 +246,11 @@ export default function StudentDashboard({ user }: { user: User }) {
               </ul>
             )}
             {toDo.length > 5 && <p className="text-xs text-muted">And {toDo.length - 5} more. Open a course to see them all.</p>}
-          </div>
+          </Card>
 
-          <Panel title="Announcements">
+          <Card title="Announcements">
             {announcements.length === 0 ? (
-              <Empty>No announcements yet.</Empty>
+              <EmptyState>No announcements yet.</EmptyState>
             ) : (
               <>
                 <ul className="mt-2 divide-y divide-line">
@@ -264,38 +265,10 @@ export default function StudentDashboard({ user }: { user: User }) {
                 <Link href="/notifications" className="text-sm font-semibold text-accent hover:underline">All announcements</Link>
               </>
             )}
-          </Panel>
+          </Card>
         </div>
       </div>
       <p className="text-xs text-muted">Demo data.</p>
     </div>
   );
-}
-
-function Figure({ icon, tint, value, label, note }: { icon: IconName; tint: string; value: string; label: string; note: ReactNode }) {
-  return (
-    <div className="flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-sm">
-      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tint}`}>
-        <Icon name={icon} className="h-5 w-5" />
-      </span>
-      <div className="min-w-0">
-        <p className="text-xl font-bold leading-tight text-ink">{value}</p>
-        <p className="text-sm text-ink">{label}</p>
-        <p className="text-xs text-muted">{note}</p>
-      </div>
-    </div>
-  );
-}
-
-function Panel({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className={card}>
-      <h2 className="font-bold text-ink">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
-function Empty({ children }: { children: ReactNode }) {
-  return <p className="mt-3 rounded-lg border border-dashed border-line px-3 py-2 text-sm text-muted">{children}</p>;
 }

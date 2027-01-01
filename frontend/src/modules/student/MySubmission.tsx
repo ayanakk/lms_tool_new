@@ -12,7 +12,7 @@ export default function MySubmission({ user, assignment }: { user: User; assignm
   const mine = getSubmission(assignment.id, user.id); // only this student's own submission is ever loaded
 
   return (
-    <div className="mt-4 rounded-2xl bg-surface p-5 shadow">
+    <div className="min-w-0 break-words rounded-xl border border-line bg-surface p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-bold text-ink">Your submission</h2>
         <StatusBadge status={statusOf(mine)} />

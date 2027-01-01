@@ -14,7 +14,7 @@ async function Content() {
   if (!user.forcePasswordChange) redirect(dashboardPath(user.role)); // nothing to do here
 
   return (
-    <div className="w-full max-w-md rounded-2xl bg-surface p-8 shadow-lg">
+    <div className="w-full max-w-md rounded-xl border border-line bg-surface p-8 shadow-sm">
       <h1 className="text-2xl font-bold text-ink">Choose a new password</h1>
       <p className="mb-6 mt-1 text-sm text-muted">
         Hello {user.name}. Your administrator asked you to change your password before you continue.

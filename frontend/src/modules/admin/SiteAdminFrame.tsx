@@ -32,13 +32,13 @@ export default function SiteAdminFrame({
         ]}
       />
       <h1 className="text-2xl font-bold text-ink">Site Administration</h1>
-      <nav aria-label="Site administration tabs" className="mt-3 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line">
+      <nav aria-label="Site administration tabs" className="mt-3 flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--line)]">
         {tabs.map((tab) => (
           <Link
             key={tab.key}
             href={tab.href}
             aria-current={tab.key === active ? "page" : undefined}
-            className={`-mb-px whitespace-nowrap border-b-2 px-4 py-2 text-sm font-semibold ${
+            className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-semibold ${
               tab.key === active ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"
             }`}
           >

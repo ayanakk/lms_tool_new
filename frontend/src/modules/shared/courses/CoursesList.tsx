@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { getCoursesForUser, listCategories } from "@/data/courses";
 import type { User } from "@/data/users";
-import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
 import CourseBadge from "@/modules/shared/components/CourseBadge";
 import { buttonClass, buttonStyle, inputClass } from "@/modules/shared/components/formStyles";
+import EmptyState from "@/modules/shared/components/ui/EmptyState";
+import PageHeader from "@/modules/shared/components/ui/PageHeader";
 import { dashboardPath } from "@/modules/shared/lib/session";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -30,12 +31,11 @@ export default function CoursesList({
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Dashboard", href: dashboardPath(user.role) }, { label: title }]} />
-      <h1 className="text-2xl font-bold text-ink">{title}</h1>
+      <PageHeader crumbs={[{ label: "Dashboard", href: dashboardPath(user.role) }, { label: title }]} title={title} />
 
       {showFilter && (
         // A normal GET form, so it also works without JavaScript
-        <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-surface p-4 shadow sm:grid-cols-[1fr_12rem_auto]">
+        <form method="get" className="mb-4 grid gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm sm:grid-cols-[1fr_12rem_auto]">
           <div>
             <label htmlFor="q" className="mb-1 block text-xs font-semibold text-muted">
               {user.role === "admin" ? "Search title or teacher" : "Search course title"}
@@ -61,32 +61,28 @@ export default function CoursesList({
       )}
 
       {courses.length === 0 ? (
-        <p className="mt-6 rounded-2xl bg-surface p-6 text-muted shadow">
+        <EmptyState>
           {filtering
             ? "No courses match your search or filter."
             : user.role === "student"
               ? "You are not enrolled in any course yet."
               : "No courses to show."}
-        </p>
+        </EmptyState>
       ) : (
-        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {courses.map((c) => (
-            <div key={c.id} className="flex flex-col rounded-2xl border-t-4 border-accent bg-surface p-5 shadow">
-              <div className="flex flex-wrap gap-2">
-                <span className="w-fit rounded-full bg-orange/15 px-3 py-0.5 text-xs font-semibold text-danger">
-                  {c.category}
-                </span>
-                {c.status === "hidden" && (
-                  <span className="w-fit rounded-full bg-subtle px-3 py-0.5 text-xs font-semibold text-ink">
-                    Hidden from students
-                  </span>
-                )}
-              </div>
-              <div className="mt-3 flex items-center gap-3">
+            <div key={c.id} className="flex flex-col rounded-xl border border-line border-t-4 border-t-accent bg-surface p-5 shadow-sm transition hover:shadow-md">
+              <div className="flex items-center gap-3">
                 <CourseBadge title={c.title} size={56} />
-                <h2 className="min-w-0 break-words text-xl font-bold text-ink">{c.title}</h2>
+                <div className="min-w-0 break-words">
+                  <h2 className="text-lg font-bold text-ink">{c.title}</h2>
+                  <div className="mt-1 flex flex-wrap gap-2">
+                    <span className="rounded-full bg-orange/15 px-3 py-0.5 text-xs font-semibold text-danger">{c.category}</span>
+                    {c.status === "hidden" && <span className="rounded-full bg-subtle px-3 py-0.5 text-xs font-semibold text-ink">Hidden from students</span>}
+                  </div>
+                </div>
               </div>
-              <p className="mt-1 flex-1 text-sm text-muted">{c.description}</p>
+              <p className="mt-3 flex-1 text-sm text-muted">{c.description}</p>
               <p className="mt-4 text-sm text-muted">
                 {c.sectionCount} sections · {c.lessonCount} lessons
                 {user.role !== "student" && ` · ${c.studentCount} students`}

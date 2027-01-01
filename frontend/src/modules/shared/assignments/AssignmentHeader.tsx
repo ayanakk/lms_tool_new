@@ -1,29 +1,41 @@
 import type { Assignment } from "@/data/assignments";
 import type { Course } from "@/data/courses";
 import type { User } from "@/data/users";
-import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
+import Card from "@/modules/shared/components/ui/Card";
+import PageHeader from "@/modules/shared/components/ui/PageHeader";
 import { formatIST } from "@/modules/shared/lib/dates";
 import { dashboardPath } from "@/modules/shared/lib/session";
 
 // Breadcrumbs, title, due date and instructions. The same for every role.
-export default function AssignmentHeader({ user, course, assignment }: { user: User; course: Course; assignment: Assignment }) {
+// `aside` sits beside the instructions on wide screens (the student's own submission).
+export default function AssignmentHeader({
+  user,
+  course,
+  assignment,
+  aside,
+}: {
+  user: User;
+  course: Course;
+  assignment: Assignment;
+  aside?: React.ReactNode;
+}) {
   return (
     <>
-      <Breadcrumbs
-        items={[
+      <PageHeader
+        crumbs={[
           { label: "Dashboard", href: dashboardPath(user.role) },
           { label: user.role === "admin" ? "All Courses" : "My Courses", href: "/courses" },
           { label: course.title, href: `/courses/${course.id}` },
           { label: assignment.title },
         ]}
+        title={assignment.title}
+        note={`Due ${formatIST(assignment.dueAt)} · Maximum marks: ${assignment.maxMarks}`}
       />
-      <h1 className="text-2xl font-bold text-ink">{assignment.title}</h1>
-      <p className="mt-1 text-sm text-muted">
-        Due {formatIST(assignment.dueAt)} · Maximum marks: {assignment.maxMarks}
-      </p>
-      <div className="mt-4 rounded-2xl bg-surface p-5 shadow">
-        <h2 className="text-sm font-bold uppercase tracking-wide text-muted">Instructions</h2>
-        <p className="mt-2 whitespace-pre-wrap text-ink">{assignment.instructions}</p>
+      <div className={`grid items-start gap-4 ${aside ? "lg:grid-cols-[minmax(0,1fr)_24rem]" : ""}`}>
+        <Card title="Instructions" className="min-w-0">
+          <p className="whitespace-pre-wrap break-words text-ink">{assignment.instructions}</p>
+        </Card>
+        {aside}
       </div>
     </>
   );

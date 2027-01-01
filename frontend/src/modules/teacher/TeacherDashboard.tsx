@@ -5,11 +5,12 @@ import { getCoursesForUser, listCourseStudents } from "@/data/courses";
 import type { User } from "@/data/users";
 import CourseBadge from "@/modules/shared/components/CourseBadge";
 import Icon, { type IconName } from "@/modules/shared/components/icons";
-import Initials from "@/modules/shared/components/Initials";
+import Card from "@/modules/shared/components/ui/Card";
+import EmptyState from "@/modules/shared/components/ui/EmptyState";
+import PageHeader from "@/modules/shared/components/ui/PageHeader";
+import StatCard from "@/modules/shared/components/ui/StatCard";
 import { formatIST, greetingFor } from "@/modules/shared/lib/dates";
 
-const card = "rounded-xl border border-line bg-surface px-4 py-3 shadow-sm";
-const heading = "text-[17px] font-bold text-ink";
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 const blue = "bg-blue-100 text-blue-700";
 const green = "bg-green-100 text-green-700";
@@ -46,48 +47,57 @@ export default function TeacherDashboard({ user }: { user: User }) {
   const actions: { label: string; href: string; icon: IconName; tint: string }[] = [];
   if (courses.length > 0) {
     actions.push({ label: "Upload Material", href: coursePage, icon: "upload", tint: blue });
-    actions.push({ label: "Create Assignment", href: coursePage, icon: "assignments", tint: green });
+    actions.push({ label: "Create Assignment", href: courses.length === 1 ? `${coursePage}#assignments` : coursePage, icon: "assignments", tint: green });
   }
   if (waiting.length > 0) actions.push({ label: "View Submissions", href: submissionItem(waiting[0]).href, icon: "layers", tint: amber });
   actions.push({ label: "Student Performance", href: "/analysis", icon: "progress", tint: purple });
 
   return (
-    <div className="space-y-3">
-      {/* Banner */}
-      <section className="flex min-h-[120px] items-center gap-4 overflow-hidden rounded-xl border border-line bg-linear-to-r from-white via-white to-blue-100 px-5 py-3 shadow-sm">
-        <span className="hidden sm:block">
-          <Initials name={user.name} size={72} />
-        </span>
-        <div className="min-w-0 flex-1 break-words sm:border-l sm:border-line sm:pl-4">
-          <h1 className="text-[26px] font-bold leading-tight text-ink">{greetingFor(user.name, now)}!</h1>
-          <p className="mt-0.5 text-sm text-muted">Welcome back to your teaching workspace.</p>
-          <p className="text-xs text-ink">
-            {now.toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", year: "numeric" })} · Demo data
-          </p>
-        </div>
-      </section>
+    <div className="space-y-4">
+      <PageHeader
+        title={greetingFor(user.name, now)}
+        note={`${now.toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long" })} · Demo data`}
+      />
 
       {/* Four figures */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Figure icon="lessons" tint={blue} line="border-t-blue-700" value={courses.length} label="Assigned Courses" />
-        <Figure icon="students" tint={green} line="border-t-green-700" value={students.size} label="Total Students" />
-        <Figure icon="assignments" tint={amber} line="border-t-amber-700" value={waiting.length} label="Pending Reviews" />
-        <Figure icon="layers" tint={purple} line="border-t-purple-700" value={assignments.length} label="Assignments Created" />
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard icon="lessons" tint={blue} value={courses.length} label="Assigned courses" />
+        <StatCard icon="students" tint={green} value={students.size} label="Total students" />
+        <StatCard icon="assignments" tint={amber} value={waiting.length} label="Pending reviews" />
+        <StatCard icon="layers" tint={purple} value={assignments.length} label="Assignments created" />
       </div>
 
-      <div className="grid items-start gap-3 lg:grid-cols-2">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 space-y-4">
+          <Card title="Needs your attention">
+            <div className="divide-y divide-line">
+              <Attention icon="assignments" tint={red} title="Assignment submissions" note="Awaiting evaluation" badge="Pending" items={waiting.map(submissionItem)} empty="Nothing to grade." />
+              <Attention icon="students" tint={green} title="Recent student submissions" note="Received in the last 7 days" badge="New" items={recent.map(submissionItem)} empty="No new submissions." />
+              <Attention
+                icon="progress"
+                tint={amber}
+                title="Upcoming deadlines"
+                note="Assignments due in the next 7 days"
+                badge="Upcoming"
+                items={upcoming.map((a) => ({ key: String(a.id), href: `/courses/${a.courseId}/assignments/${a.id}`, title: a.title, note: `${a.courseTitle} · Due ${formatIST(a.dueAt)}` }))}
+                empty="No deadlines this week."
+              />
+            </div>
+          </Card>
+
         {/* Courses */}
-        <section className={`${card} min-w-0`}>
-          <div className="flex items-center justify-between gap-2 border-b border-line pb-2">
-            <h2 className={heading}>My Assigned Courses</h2>
-            {courses.length > 0 && (
-              <Link href="/courses" className="shrink-0 text-sm font-semibold text-blue-700 hover:underline">
-                View All →
+        <Card
+          title="My assigned courses"
+          action={
+            courses.length > 0 && (
+              <Link href="/courses" className="shrink-0 text-sm font-semibold text-accent hover:underline">
+                View all →
               </Link>
-            )}
-          </div>
+            )
+          }
+        >
           {courses.length === 0 ? (
-            <Empty>No courses are assigned to you yet. Please contact your admin.</Empty>
+            <EmptyState>No courses are assigned to you yet. Please contact your admin.</EmptyState>
           ) : (
             <ul className="divide-y divide-line">
               {courses.map((c) => (
@@ -109,52 +119,19 @@ export default function TeacherDashboard({ user }: { user: User }) {
               ))}
             </ul>
           )}
-        </section>
-
-        <div className="min-w-0 space-y-3">
-          <section className={card}>
-            <h2 className={`${heading} border-b border-line pb-2`}>Needs your attention</h2>
-            <div className="divide-y divide-line">
-              <Attention icon="assignments" tint={red} title="Assignment submissions" note="Awaiting evaluation" badge="Pending" items={waiting.map(submissionItem)} empty="Nothing to grade." />
-              <Attention icon="students" tint={green} title="Recent student submissions" note="Received in the last 7 days" badge="New" items={recent.map(submissionItem)} empty="No new submissions." />
-              <Attention
-                icon="progress"
-                tint={amber}
-                title="Upcoming deadlines"
-                note="Assignments due in the next 7 days"
-                badge="Upcoming"
-                items={upcoming.map((a) => ({ key: String(a.id), href: `/courses/${a.courseId}/assignments/${a.id}`, title: a.title, note: `${a.courseTitle} · Due ${formatIST(a.dueAt)}` }))}
-                empty="No deadlines this week."
-              />
-            </div>
-          </section>
-
-          <section className={card}>
-            <h2 className={heading}>Quick Actions</h2>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {actions.map((a) => (
-                <Link key={a.label} href={a.href} className={`flex flex-col items-center gap-1 rounded-lg p-2 text-center hover:brightness-95 ${a.tint}`}>
-                  <Icon name={a.icon} className="h-5 w-5" />
-                  <span className="text-xs font-semibold text-ink">{a.label}</span>
-                </Link>
-              ))}
-            </div>
-          </section>
+        </Card>
         </div>
-      </div>
-    </div>
-  );
-}
 
-function Figure({ icon, tint, line, value, label }: { icon: IconName; tint: string; line: string; value: number; label: string }) {
-  return (
-    <div className={`flex min-h-[90px] items-center gap-3 rounded-xl border-t-4 bg-surface px-4 py-2 shadow-sm ${line}`}>
-      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tint}`}>
-        <Icon name={icon} className="h-6 w-6" />
-      </span>
-      <div className="min-w-0">
-        <p className="text-[24px] font-bold leading-tight text-ink">{value}</p>
-        <p className="text-sm text-muted">{label}</p>
+        <Card title="Quick actions">
+          <div className="grid grid-cols-2 gap-2">
+            {actions.map((a) => (
+              <Link key={a.label} href={a.href} className={`flex flex-col items-center gap-1 rounded-lg p-3 text-center hover:brightness-95 ${a.tint}`}>
+                <Icon name={a.icon} className="h-5 w-5" />
+                <span className="text-xs font-semibold text-ink">{a.label}</span>
+              </Link>
+            ))}
+          </div>
+        </Card>
       </div>
     </div>
   );
@@ -207,8 +184,4 @@ function Attention({ icon, tint, title, note, badge, items, empty }: { icon: Ico
 // The "›" at the end of a row (the down arrow turned sideways).
 function Chevron({ className = "" }: { className?: string }) {
   return <Icon name="chevron" className={`h-4 w-4 shrink-0 -rotate-90 text-muted ${className}`} />;
-}
-
-function Empty({ children }: { children: ReactNode }) {
-  return <p className="mt-3 rounded-lg border border-dashed border-line px-3 py-2 text-sm text-muted">{children}</p>;
 }
