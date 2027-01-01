@@ -14,7 +14,7 @@ export default function UploadMaterialForm({ sectionId }: { sectionId: number })
     <ActionPanel label="Upload notes">
       <form ref={form} action={action} className="space-y-3">
         <input type="hidden" name="sectionId" value={sectionId} />
-        <input name="title" placeholder="Title, for example: Chapter 1 notes" required maxLength={120} className={inputClass} />
+        <input name="title" aria-label="Notes title" placeholder="Title, for example: Chapter 1 notes" required maxLength={120} className={inputClass} />
         <PdfInput />
         <FormMessage state={state} />
         <button disabled={pending} className={buttonClass}>

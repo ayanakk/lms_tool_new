@@ -77,6 +77,7 @@ export function PdfInput({ name = "file" }: { name?: string }) {
       <input
         name={name}
         type="file"
+        aria-label="PDF file"
         accept="application/pdf,.pdf"
         required
         onChange={(e) => {

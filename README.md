@@ -12,6 +12,8 @@ Main flow: log in, open a course, submit an assignment, the teacher grades it, t
 | Teacher | Upload PDF notes and YouTube videos, create and grade assignments, schedule live classes (Zoom / Google Meet), record exam marks, follow their students' progress |
 | Student | Open enrolled courses, download notes, watch videos, submit assignments, mark lessons complete, see marks, feedback and their own analysis |
 
+Everyone can jump to their courses from the top bar, change their password and switch to dark mode from the menu under their name.
+
 ## Requirements
 
 - **Node.js 22.13 or newer.** The database uses Node's built-in `node:sqlite`, which Node 20 does not have.

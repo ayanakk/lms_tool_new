@@ -19,32 +19,44 @@ export default function ExamMarkForm({ studentId, courses, exam }: { studentId: 
       <div className="grid gap-3 sm:grid-cols-3">
         {!exam && (
           <div>
-            <label className="mb-1 block text-sm font-medium text-ink">Course</label>
+            <label className="block text-sm font-medium text-ink">
+            <span className="mb-1 block">Course</span>
             <select name="courseId" required defaultValue={value("courseId", "")} className={inputClass}>
               <option value="" disabled>Choose a course...</option>
               {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
             </select>
+            </label>
           </div>
         )}
         <div>
-          <label className="mb-1 block text-sm font-medium text-ink">Subject</label>
+          <label className="block text-sm font-medium text-ink">
+          <span className="mb-1 block">Subject</span>
           <input name="subject" required maxLength={80} defaultValue={value("subject", exam?.subject ?? "")} className={inputClass} />
+          </label>
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-ink">Exam name</label>
+          <label className="block text-sm font-medium text-ink">
+          <span className="mb-1 block">Exam name</span>
           <input name="examName" required maxLength={80} defaultValue={value("examName", exam?.examName ?? "")} className={inputClass} />
+          </label>
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-ink">Marks</label>
+          <label className="block text-sm font-medium text-ink">
+          <span className="mb-1 block">Marks</span>
           <input name="marks" type="number" min={0} step="any" required defaultValue={value("marks", exam ? String(exam.marks) : "")} className={inputClass} />
+          </label>
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-ink">Maximum marks</label>
+          <label className="block text-sm font-medium text-ink">
+          <span className="mb-1 block">Maximum marks</span>
           <input name="maxMarks" type="number" min={1} max={1000} step="any" required defaultValue={value("maxMarks", exam ? String(exam.maxMarks) : "")} className={inputClass} />
+          </label>
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-ink">Exam date</label>
+          <label className="block text-sm font-medium text-ink">
+          <span className="mb-1 block">Exam date</span>
           <input name="examDate" type="date" required defaultValue={value("examDate", exam?.examDate ?? "")} className={inputClass} />
+          </label>
         </div>
       </div>
       <FormMessage state={state} />

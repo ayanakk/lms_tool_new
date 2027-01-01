@@ -44,7 +44,7 @@ export default function MarksTab({
                     <tr key={r.key} className="align-top">
                       <td className="py-2 pr-3 text-muted">{r.type}</td>
                       <td className="py-2 pr-3 text-ink">{r.name}</td>
-                      <td className="py-2 pr-3 text-ink">{r.date}</td>
+                      <td className="whitespace-nowrap py-2 pr-3 text-ink">{r.date}</td>
                       <td className="py-2 pr-3 text-ink">{r.marks} / {r.max}</td>
                       <td className="py-2 pr-3 text-ink">{pct(r.marks, r.max)}</td>
                       {rowActions && <td className="py-2">{r.exam && rowActions(r.exam)}</td>}

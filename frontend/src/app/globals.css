@@ -30,10 +30,14 @@
   --subtle: #eef0f4;
   --line: #e5e7eb;
   --ink: #0d1624;
-  --muted: #6b7280;
+  --muted: #626a77; /* gray-500, a touch darker so small text is readable on the grey page */
   --danger: #a81e22;
   --primary: #0d1624;
   --on-primary: #ffffff;
+
+  /* Small coloured text on a tinted background needs to be a little darker than Tailwind's. */
+  --color-amber-700: #a34400;
+  --color-green-700: #00752f;
 }
 
 :root[data-theme="dark"] {
@@ -62,6 +66,17 @@
   --color-purple-100: #2d1d47;
   --color-purple-700: #c9a3ff;
   --color-orange-900: #ffbd8a;
+}
+
+/* Red links and text are lighter on dark backgrounds. Solid red buttons and markers keep the brand red. */
+:root[data-theme="dark"] :is(.text-accent, .hover\:text-accent:hover) {
+  color: var(--danger);
+}
+
+/* One clear outline for whatever the keyboard is on, also on the navy sidebar. */
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
 }
 
 body {

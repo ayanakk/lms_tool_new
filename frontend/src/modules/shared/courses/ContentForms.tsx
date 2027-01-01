@@ -41,7 +41,7 @@ export function AddSectionForm({ courseId }: { courseId: number }) {
     <ActionPanel label="Add section">
       <form ref={form} action={action} className="space-y-3">
         <input type="hidden" name="courseId" value={courseId} />
-        <input name="title" placeholder="Section title, for example: Cost Management" required maxLength={120} className={inputClass} />
+        <input name="title" aria-label="Section title" placeholder="Section title, for example: Cost Management" required maxLength={120} className={inputClass} />
         <FormMessage state={state} />
         <button disabled={pending} className={buttonClass}>{pending ? "Adding..." : "Add section"}</button>
       </form>
@@ -77,8 +77,8 @@ export function AddLessonForm({ sectionId }: { sectionId: number }) {
     <ActionPanel label="Add lesson">
       <form ref={form} action={action} className="space-y-3">
         <input type="hidden" name="sectionId" value={sectionId} />
-        <input name="title" placeholder="Lesson title" required maxLength={120} className={inputClass} />
-        <textarea name="description" placeholder="Short description (optional)" maxLength={500} rows={2} className={inputClass} />
+        <input name="title" aria-label="Lesson title" placeholder="Lesson title" required maxLength={120} className={inputClass} />
+        <textarea name="description" aria-label="Lesson description" placeholder="Short description (optional)" maxLength={500} rows={2} className={inputClass} />
         <FormMessage state={state} />
         <button disabled={pending} className={buttonClass}>{pending ? "Adding..." : "Add lesson"}</button>
       </form>

@@ -17,6 +17,17 @@ Open http://localhost:3000. In `.env.local`, set `SESSION_SECRET` to a long rand
 | Teacher | teacher@eclat-demo.com | Teacher@123  |
 | Student | student@eclat-demo.com | Student@123  |
 
+## Screens and navigation
+- **Menu** (left): the pages for your role. The ☰ button narrows it to icons; on phones it slides in.
+- **Find a course** (top bar): jumps to one of your own courses.
+- **Bell**: announcements.
+- **Your name** (top right): My profile (students), **Change password**, **Dark mode** and **Log out**. The dark mode and menu width choices are remembered in the browser.
+- **Change password** (`/account/password`): any user, after entering the current password.
+- **Course page**: three tabs, Course content, Assignments and Live classes (the last one says "Today" when there is a class today).
+  The address keeps the open tab, for example `/courses/1#assignments`.
+- Colours are named once in `src/app/globals.css`, with a light and a dark value. Shared cards, headers, badges, tabs and table styles are in
+  `src/modules/shared/components/ui`.
+
 ## Where things are
 See "Code structure" in `CLAUDE.md` at the project root. In short:
 - `src/app` - thin route files (check access, then load a module)
@@ -106,7 +117,7 @@ See "Code structure" in `CLAUDE.md` at the project root. In short:
 - The server refuses a teacher replacement or a student removal that was not confirmed, even if the form is bypassed.
 
 ## Live classes
-- The course's teacher adds, edits and removes classes on the course page (title, date, time in India time, length, https Zoom or Google Meet link).
+- The course's teacher adds, edits and removes classes on the course page's **Live classes** tab (title, date, time in India time, length, https Zoom or Google Meet link).
 - **Join** works from 10 minutes before until the class ends. It opens `/live/<id>`, which checks login, course access and time on the server
   before forwarding to the meeting link. Only enrolled students, the course teacher and admin pass.
 - Students also see a strip on the dashboard for a class today, and class days marked on the calendar.

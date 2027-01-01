@@ -14,8 +14,8 @@ export default function AddVideoForm({ sectionId }: { sectionId: number }) {
     <ActionPanel label="Add video">
       <form ref={form} action={action} className="space-y-3">
         <input type="hidden" name="sectionId" value={sectionId} />
-        <input name="title" placeholder="Title, for example: Lecture 1" required maxLength={120} className={inputClass} />
-        <input name="link" placeholder="YouTube link, for example: https://www.youtube.com/watch?v=..." required className={inputClass} />
+        <input name="title" aria-label="Video title" placeholder="Title, for example: Lecture 1" required maxLength={120} className={inputClass} />
+        <input name="link" aria-label="YouTube link" placeholder="YouTube link, for example: https://www.youtube.com/watch?v=..." required className={inputClass} />
         <p className="text-xs text-muted">The video must be public or unlisted, and the owner must allow embedding.</p>
         <FormMessage state={state} />
         <button disabled={pending} className={buttonClass}>

@@ -227,7 +227,6 @@ export default function CourseView({
                   </ul>
                 )}
                 {assignmentTools}
-                {assignmentTools}
               </Card>
             ),
           },
