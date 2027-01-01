@@ -34,8 +34,8 @@ export default function AnalysisList({ viewer, filters }: { viewer: User; filter
   return (
     <>
       <Breadcrumbs items={[{ label: "Dashboard", href: dashboardPath(viewer.role) }, { label: "Student analysis" }]} />
-      <h1 className="text-2xl font-bold text-navy">Student analysis</h1>
-      <p className="mt-1 text-sm text-gray-600">
+      <h1 className="text-2xl font-bold text-ink">Student analysis</h1>
+      <p className="mt-1 text-sm text-muted">
         {viewer.role === "teacher" ? "Students of your own courses." : "All students."} At Risk and Needs Attention come first.
       </p>
       <FilterBar
@@ -45,37 +45,37 @@ export default function AnalysisList({ viewer, filters }: { viewer: User; filter
         clearHref="/analysis"
       />
 
-      <p className="mt-4 text-sm text-gray-600">
+      <p className="mt-4 text-sm text-muted">
         {rows.length} student{rows.length === 1 ? "" : "s"}
         {rows.length > 0 && ` · ${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(" · ")}`}
       </p>
-      <div className="mt-2 relative overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="mt-2 relative overflow-x-auto rounded-2xl bg-surface shadow">
         <table className="w-full min-w-[44rem] text-left text-sm">
-          <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
+          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3">Student</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Lessons</th>
               <th className="px-4 py-3">Submitted</th><th className="px-4 py-3">Average</th><th className="px-4 py-3">Late</th><th className="px-4 py-3">Missing</th>
               <th className="px-4 py-3"><span className="sr-only">Open</span></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-line">
             {rows.map(({ s, a }) => (
               <tr key={s.id}>
-                <td className="px-4 py-3 font-medium text-navy">
+                <td className="px-4 py-3 font-medium text-ink">
                   <Link href={`/analysis/${s.id}${suffix}`} className="hover:text-accent hover:underline">{s.name}</Link>
                 </td>
                 <td className="px-4 py-3"><AnalysisStatusBadge status={a.result.status} /></td>
-                <td className="px-4 py-3 text-gray-700">{pct(a.metrics.completionPct)}</td>
-                <td className="px-4 py-3 text-gray-700">{pct(a.metrics.submissionRatePct)}</td>
-                <td className="px-4 py-3 text-gray-700">{pct(a.metrics.averageScorePct)}</td>
-                <td className="px-4 py-3 text-gray-700">{a.metrics.lateCount}</td>
-                <td className="px-4 py-3 text-gray-700">{a.metrics.missingCount}</td>
+                <td className="px-4 py-3 text-ink">{pct(a.metrics.completionPct)}</td>
+                <td className="px-4 py-3 text-ink">{pct(a.metrics.submissionRatePct)}</td>
+                <td className="px-4 py-3 text-ink">{pct(a.metrics.averageScorePct)}</td>
+                <td className="px-4 py-3 text-ink">{a.metrics.lateCount}</td>
+                <td className="px-4 py-3 text-ink">{a.metrics.missingCount}</td>
                 <td className="px-4 py-3 text-right">
                   <Link href={`/analysis/${s.id}${suffix}`} className={buttonStyle("normal", true)}>Open</Link>
                 </td>
               </tr>
             ))}
-            {rows.length === 0 && <tr><td colSpan={8} className="px-4 py-8 text-center text-gray-500">No students match.</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={8} className="px-4 py-8 text-center text-muted">No students match.</td></tr>}
           </tbody>
         </table>
       </div>

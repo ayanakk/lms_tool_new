@@ -29,7 +29,7 @@ function RemoveButton({ action, idName, id, label, confirmText }: { action: type
       <button disabled={pending} className={buttonStyle("remove")}>
         {pending ? "Removing..." : label}
       </button>
-      {state.error && <span role="alert" className="text-sm text-accent-dark">{state.error}</span>}
+      {state.error && <span role="alert" className="text-sm text-danger">{state.error}</span>}
     </form>
   );
 }

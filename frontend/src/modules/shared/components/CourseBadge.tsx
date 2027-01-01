@@ -9,11 +9,11 @@ export default function CourseBadge({ title, size = 48 }: { title: string; size?
 
   return (
     <svg aria-hidden="true" viewBox="0 0 48 48" width={size} height={size} className="shrink-0 font-bold">
-      <rect x="0.5" y="0.5" width="47" height="47" rx="11" className="fill-white stroke-gray-200" />
+      <rect x="0.5" y="0.5" width="47" height="47" rx="11" className="fill-surface stroke-line" />
       <path d="M13 8h6l-2 4h-6z" className="fill-orange" />
       <path d="M22 8h6l-2 4h-6z" className="fill-accent" />
       <path d="M31 8h6l-2 4h-6z" className="fill-accent-dark" />
-      <text x="24" y={label ? 27 : 32} textAnchor="middle" fontSize="14" className="fill-navy">
+      <text x="24" y={label ? 27 : 32} textAnchor="middle" fontSize="14" className="fill-ink">
         {main}
       </text>
       {label && (

@@ -14,9 +14,9 @@ async function Content() {
   if (!user.forcePasswordChange) redirect(dashboardPath(user.role)); // nothing to do here
 
   return (
-    <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-      <h1 className="text-2xl font-bold text-navy">Choose a new password</h1>
-      <p className="mb-6 mt-1 text-sm text-gray-500">
+    <div className="w-full max-w-md rounded-2xl bg-surface p-8 shadow-lg">
+      <h1 className="text-2xl font-bold text-ink">Choose a new password</h1>
+      <p className="mb-6 mt-1 text-sm text-muted">
         Hello {user.name}. Your administrator asked you to change your password before you continue.
       </p>
       <ChangePasswordForm />
@@ -29,14 +29,14 @@ async function Content() {
 
 export default function ChangePasswordPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-gray-100 px-6 py-12">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-canvas px-6 py-12">
       <div className="rounded-xl bg-navy p-4">
         <Image src="/eclat-logo-white.png" alt="Éclat International" width={130} height={68} />
       </div>
-      <Suspense fallback={<p className="text-gray-500">Loading...</p>}>
+      <Suspense fallback={<p className="text-muted">Loading...</p>}>
         <Content />
       </Suspense>
-      <Spark className="sticky bottom-0 flex w-full justify-end bg-gray-100 py-1" />
+      <Spark className="sticky bottom-0 flex w-full justify-end bg-subtle py-1" />
     </main>
   );
 }

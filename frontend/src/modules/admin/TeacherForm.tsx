@@ -18,7 +18,7 @@ export default function TeacherForm({
     <form action={action} className="space-y-3">
       <input type="hidden" name="courseId" value={courseId} />
       <div className="sm:w-1/2">
-        <label htmlFor="teacherId" className="mb-1 block text-sm font-medium text-navy">Teacher</label>
+        <label htmlFor="teacherId" className="mb-1 block text-sm font-medium text-ink">Teacher</label>
         <select id="teacherId" name="teacherId" defaultValue={teacherId} className={inputClass}>
           {!teachers.some((t) => t.id === teacherId) && <option value={teacherId}>(current teacher is suspended)</option>}
           {teachers.map((t) => (

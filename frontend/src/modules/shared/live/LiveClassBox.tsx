@@ -22,21 +22,21 @@ export default function LiveClassBox({
   const shown = showEnded ? [...current, ...ended] : current;
 
   return (
-    <section className="mt-6 rounded-2xl border-2 border-orange bg-white p-5 shadow">
-      <h2 className="text-lg font-bold text-navy">Live classes</h2>
+    <section className="mt-6 rounded-2xl border-2 border-orange bg-surface p-5 shadow">
+      <h2 className="text-lg font-bold text-ink">Live classes</h2>
       {shown.length === 0 ? (
-        <p className="mt-2 rounded-lg border border-dashed border-gray-200 px-3 py-2 text-sm text-gray-500">No live classes scheduled.</p>
+        <p className="mt-2 rounded-lg border border-dashed border-line px-3 py-2 text-sm text-muted">No live classes scheduled.</p>
       ) : (
         <ul className="mt-3 space-y-3">
           {shown.map((c) => {
             const { start, opensAt, endsAt } = classTimes(c);
             const today = istDay(start) === istDay(now) && endsAt > now;
             return (
-              <li key={c.id} className={`rounded-xl p-4 ${today ? "bg-accent/10" : "bg-gray-100"}`}>
+              <li key={c.id} className={`rounded-xl p-4 ${today ? "bg-accent/10" : "bg-subtle"}`}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0 break-words">
-                    <p className="font-semibold text-navy">{c.title}</p>
-                    <p className="text-sm text-gray-600">
+                    <p className="font-semibold text-ink">{c.title}</p>
+                    <p className="text-sm text-muted">
                       {dayLabel(start, now)} · {istTime(start)} · {c.minutes} min · {providerName(c.link)}
                     </p>
                   </div>

@@ -15,15 +15,15 @@ export default function NewAssignmentForm({ courseId, sections }: { courseId: nu
       <form ref={form} action={action} className="space-y-3">
         <input type="hidden" name="courseId" value={courseId} />
         <div>
-          <label htmlFor="title" className="mb-1 block text-sm font-medium text-navy">Title</label>
+          <label htmlFor="title" className="mb-1 block text-sm font-medium text-ink">Title</label>
           <input id="title" name="title" required maxLength={120} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="instructions" className="mb-1 block text-sm font-medium text-navy">Instructions</label>
+          <label htmlFor="instructions" className="mb-1 block text-sm font-medium text-ink">Instructions</label>
           <textarea id="instructions" name="instructions" required rows={4} maxLength={5000} className={inputClass} />
         </div>
         <div className="sm:w-1/2">
-          <label htmlFor="sectionId" className="mb-1 block text-sm font-medium text-navy">Section (optional, used for section-wise performance)</label>
+          <label htmlFor="sectionId" className="mb-1 block text-sm font-medium text-ink">Section (optional, used for section-wise performance)</label>
           <select id="sectionId" name="sectionId" defaultValue="" className={inputClass}>
             <option value="">Not linked to a section</option>
             {sections.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
@@ -31,11 +31,11 @@ export default function NewAssignmentForm({ courseId, sections }: { courseId: nu
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="dueAt" className="mb-1 block text-sm font-medium text-navy">Due date and time (India time, IST)</label>
+            <label htmlFor="dueAt" className="mb-1 block text-sm font-medium text-ink">Due date and time (India time, IST)</label>
             <input id="dueAt" name="dueAt" type="datetime-local" required className={inputClass} />
           </div>
           <div>
-            <label htmlFor="maxMarks" className="mb-1 block text-sm font-medium text-navy">Maximum marks</label>
+            <label htmlFor="maxMarks" className="mb-1 block text-sm font-medium text-ink">Maximum marks</label>
             <input id="maxMarks" name="maxMarks" type="number" min={1} max={1000} step={1} required className={inputClass} />
           </div>
         </div>

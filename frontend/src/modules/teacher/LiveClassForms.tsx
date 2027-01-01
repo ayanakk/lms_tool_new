@@ -7,7 +7,7 @@ import { addClassAction, removeClassAction, updateClassAction } from "./liveActi
 type Values = Record<string, string>; // title, date, time (India time), minutes, link
 
 function Fields({ values }: { values: Values }) {
-  const label = "block text-sm font-medium text-navy";
+  const label = "block text-sm font-medium text-ink";
   return (
     <>
       <label className={label}>
@@ -69,7 +69,7 @@ export function ClassEditor({ classId, values }: { classId: number; values: Valu
       <form action={remove} onSubmit={(e) => { if (!confirm("Remove this class? Students will no longer see it.")) e.preventDefault(); }} className="mt-3">
         <input type="hidden" name="classId" value={classId} />
         <button disabled={removing} className={buttonStyle("remove")}>{removing ? "Removing..." : "Remove"}</button>
-        {removal.error && <span role="alert" className="ml-2 text-sm text-accent-dark">{removal.error}</span>}
+        {removal.error && <span role="alert" className="ml-2 text-sm text-danger">{removal.error}</span>}
       </form>
     </div>
   );

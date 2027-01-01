@@ -59,7 +59,8 @@ export async function changePassword(_prev: ActionState, formData: FormData): Pr
 
   setUserPassword(user.id, await hashPassword(next), false);
   logActivity(user, "Changed own password");
-  redirect(dashboardPath(user.role));
+  // A forced change goes on to the dashboard. A voluntary one stays on its page and says it worked.
+  redirect(session.forcePasswordChange ? dashboardPath(user.role) : "/account/password?changed=1");
 }
 
 export async function logout() {

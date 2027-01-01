@@ -10,9 +10,9 @@ export default function ErrorMessage({ error, retry }: { error: unknown; retry: 
   }, [error]);
 
   return (
-    <div role="alert" className="rounded-2xl bg-white p-6 shadow">
-      <h1 className="text-xl font-bold text-navy">Something went wrong</h1>
-      <p className="mt-2 text-gray-600">This page could not be shown. You can try again, or use the menu to go somewhere else.</p>
+    <div role="alert" className="rounded-2xl bg-surface p-6 shadow">
+      <h1 className="text-xl font-bold text-ink">Something went wrong</h1>
+      <p className="mt-2 text-muted">This page could not be shown. You can try again, or use the menu to go somewhere else.</p>
       <div className="mt-4 flex flex-wrap items-center gap-4">
         <button
           type="button"

@@ -8,13 +8,13 @@ import Icon, { type IconName } from "@/modules/shared/components/icons";
 import Initials from "@/modules/shared/components/Initials";
 import { formatIST, greetingFor } from "@/modules/shared/lib/dates";
 
-const card = "rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm";
-const heading = "text-[17px] font-bold text-navy";
+const card = "rounded-xl border border-line bg-surface px-4 py-3 shadow-sm";
+const heading = "text-[17px] font-bold text-ink";
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 const blue = "bg-blue-100 text-blue-700";
 const green = "bg-green-100 text-green-700";
 const amber = "bg-orange/15 text-amber-700";
-const red = "bg-accent/10 text-accent-dark";
+const red = "bg-accent/10 text-danger";
 const purple = "bg-purple-100 text-purple-700";
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
@@ -54,14 +54,14 @@ export default function TeacherDashboard({ user }: { user: User }) {
   return (
     <div className="space-y-3">
       {/* Banner */}
-      <section className="flex min-h-[120px] items-center gap-4 overflow-hidden rounded-xl border border-gray-200 bg-linear-to-r from-white via-white to-blue-100 px-5 py-3 shadow-sm">
+      <section className="flex min-h-[120px] items-center gap-4 overflow-hidden rounded-xl border border-line bg-linear-to-r from-white via-white to-blue-100 px-5 py-3 shadow-sm">
         <span className="hidden sm:block">
           <Initials name={user.name} size={72} />
         </span>
-        <div className="min-w-0 flex-1 break-words sm:border-l sm:border-gray-200 sm:pl-4">
-          <h1 className="text-[26px] font-bold leading-tight text-navy">{greetingFor(user.name, now)}!</h1>
-          <p className="mt-0.5 text-sm text-gray-600">Welcome back to your teaching workspace.</p>
-          <p className="text-xs text-navy">
+        <div className="min-w-0 flex-1 break-words sm:border-l sm:border-line sm:pl-4">
+          <h1 className="text-[26px] font-bold leading-tight text-ink">{greetingFor(user.name, now)}!</h1>
+          <p className="mt-0.5 text-sm text-muted">Welcome back to your teaching workspace.</p>
+          <p className="text-xs text-ink">
             {now.toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", year: "numeric" })} · Demo data
           </p>
         </div>
@@ -78,7 +78,7 @@ export default function TeacherDashboard({ user }: { user: User }) {
       <div className="grid items-start gap-3 lg:grid-cols-2">
         {/* Courses */}
         <section className={`${card} min-w-0`}>
-          <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-2">
+          <div className="flex items-center justify-between gap-2 border-b border-line pb-2">
             <h2 className={heading}>My Assigned Courses</h2>
             {courses.length > 0 && (
               <Link href="/courses" className="shrink-0 text-sm font-semibold text-blue-700 hover:underline">
@@ -89,18 +89,18 @@ export default function TeacherDashboard({ user }: { user: User }) {
           {courses.length === 0 ? (
             <Empty>No courses are assigned to you yet. Please contact your admin.</Empty>
           ) : (
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y divide-line">
               {courses.map((c) => (
                 <li key={c.id}>
-                  <Link href={`/courses/${c.id}`} className="flex items-center gap-3 py-2 hover:bg-gray-50">
+                  <Link href={`/courses/${c.id}`} className="flex items-center gap-3 py-2 hover:bg-subtle">
                     <CourseBadge title={c.title} size={44} />
                     <span className="min-w-0 flex-1 break-words">
-                      <span className="block text-sm font-semibold text-navy">{c.title}</span>
-                      <span className="block text-xs text-gray-500">
+                      <span className="block text-sm font-semibold text-ink">{c.title}</span>
+                      <span className="block text-xs text-muted">
                         {plural(c.studentCount, "Student")} · {plural(c.lessonCount, "Lesson")}
                       </span>
                     </span>
-                    <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${c.status === "active" ? green : "bg-gray-200 text-gray-800"}`}>
+                    <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${c.status === "active" ? green : "bg-subtle text-ink"}`}>
                       {c.status === "active" ? "● Active" : "Hidden"}
                     </span>
                     <Chevron />
@@ -113,8 +113,8 @@ export default function TeacherDashboard({ user }: { user: User }) {
 
         <div className="min-w-0 space-y-3">
           <section className={card}>
-            <h2 className={`${heading} border-b border-gray-100 pb-2`}>Needs your attention</h2>
-            <div className="divide-y divide-gray-100">
+            <h2 className={`${heading} border-b border-line pb-2`}>Needs your attention</h2>
+            <div className="divide-y divide-line">
               <Attention icon="assignments" tint={red} title="Assignment submissions" note="Awaiting evaluation" badge="Pending" items={waiting.map(submissionItem)} empty="Nothing to grade." />
               <Attention icon="students" tint={green} title="Recent student submissions" note="Received in the last 7 days" badge="New" items={recent.map(submissionItem)} empty="No new submissions." />
               <Attention
@@ -135,7 +135,7 @@ export default function TeacherDashboard({ user }: { user: User }) {
               {actions.map((a) => (
                 <Link key={a.label} href={a.href} className={`flex flex-col items-center gap-1 rounded-lg p-2 text-center hover:brightness-95 ${a.tint}`}>
                   <Icon name={a.icon} className="h-5 w-5" />
-                  <span className="text-xs font-semibold text-navy">{a.label}</span>
+                  <span className="text-xs font-semibold text-ink">{a.label}</span>
                 </Link>
               ))}
             </div>
@@ -148,13 +148,13 @@ export default function TeacherDashboard({ user }: { user: User }) {
 
 function Figure({ icon, tint, line, value, label }: { icon: IconName; tint: string; line: string; value: number; label: string }) {
   return (
-    <div className={`flex min-h-[90px] items-center gap-3 rounded-xl border-t-4 bg-white px-4 py-2 shadow-sm ${line}`}>
+    <div className={`flex min-h-[90px] items-center gap-3 rounded-xl border-t-4 bg-surface px-4 py-2 shadow-sm ${line}`}>
       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tint}`}>
         <Icon name={icon} className="h-6 w-6" />
       </span>
       <div className="min-w-0">
-        <p className="text-[24px] font-bold leading-tight text-navy">{value}</p>
-        <p className="text-sm text-gray-600">{label}</p>
+        <p className="text-[24px] font-bold leading-tight text-ink">{value}</p>
+        <p className="text-sm text-muted">{label}</p>
       </div>
     </div>
   );
@@ -168,18 +168,18 @@ function Attention({ icon, tint, title, note, badge, items, empty }: { icon: Ico
         <Icon name={icon} className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1 break-words">
-        <span className="block text-sm font-semibold text-navy">{title}</span>
-        <span className="block text-xs text-gray-500">{note}</span>
+        <span className="block text-sm font-semibold text-ink">{title}</span>
+        <span className="block text-xs text-muted">{note}</span>
       </span>
       {badgeArea}
     </>
   );
   if (items.length === 0) {
-    return <div className="flex items-center gap-3 py-2">{row(<span className="shrink-0 text-right text-xs text-gray-500">{empty}</span>)}</div>;
+    return <div className="flex items-center gap-3 py-2">{row(<span className="shrink-0 text-right text-xs text-muted">{empty}</span>)}</div>;
   }
   return (
     <details className="group">
-      <summary className="flex cursor-pointer list-none items-center gap-3 py-2 hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center gap-3 py-2 hover:bg-subtle [&::-webkit-details-marker]:hidden">
         {row(
           <>
             <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${tint}`}>
@@ -192,13 +192,13 @@ function Attention({ icon, tint, title, note, badge, items, empty }: { icon: Ico
       <ul className="mb-2 space-y-1.5 sm:pl-12">
         {items.slice(0, 5).map((item) => (
           <li key={item.key} className="break-words">
-            <Link href={item.href} className="text-sm font-semibold text-navy hover:text-accent hover:underline">
+            <Link href={item.href} className="text-sm font-semibold text-ink hover:text-accent hover:underline">
               {item.title}
             </Link>
-            <p className="text-xs text-gray-500">{item.note}</p>
+            <p className="text-xs text-muted">{item.note}</p>
           </li>
         ))}
-        {items.length > 5 && <li className="text-xs text-gray-500">And {items.length - 5} more. Open a course to see them all.</li>}
+        {items.length > 5 && <li className="text-xs text-muted">And {items.length - 5} more. Open a course to see them all.</li>}
       </ul>
     </details>
   );
@@ -206,9 +206,9 @@ function Attention({ icon, tint, title, note, badge, items, empty }: { icon: Ico
 
 // The "›" at the end of a row (the down arrow turned sideways).
 function Chevron({ className = "" }: { className?: string }) {
-  return <Icon name="chevron" className={`h-4 w-4 shrink-0 -rotate-90 text-gray-400 ${className}`} />;
+  return <Icon name="chevron" className={`h-4 w-4 shrink-0 -rotate-90 text-muted ${className}`} />;
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="mt-3 rounded-lg border border-dashed border-gray-200 px-3 py-2 text-sm text-gray-500">{children}</p>;
+  return <p className="mt-3 rounded-lg border border-dashed border-line px-3 py-2 text-sm text-muted">{children}</p>;
 }

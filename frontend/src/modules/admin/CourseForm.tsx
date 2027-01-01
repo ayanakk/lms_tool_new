@@ -25,11 +25,11 @@ export default function CourseForm({
       {course && <input type="hidden" name="courseId" value={course.id} />}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="title" className="mb-1 block text-sm font-medium text-navy">Title</label>
+          <label htmlFor="title" className="mb-1 block text-sm font-medium text-ink">Title</label>
           <input id="title" name="title" required maxLength={100} defaultValue={value("title", course?.title ?? "")} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="category" className="mb-1 block text-sm font-medium text-navy">Category</label>
+          <label htmlFor="category" className="mb-1 block text-sm font-medium text-ink">Category</label>
           <input id="category" name="category" required maxLength={50} list="categories" defaultValue={value("category", course?.category ?? "")} className={inputClass} />
           <datalist id="categories">
             {categories.map((c) => (
@@ -39,12 +39,12 @@ export default function CourseForm({
         </div>
       </div>
       <div>
-        <label htmlFor="description" className="mb-1 block text-sm font-medium text-navy">Description</label>
+        <label htmlFor="description" className="mb-1 block text-sm font-medium text-ink">Description</label>
         <textarea id="description" name="description" required maxLength={1000} rows={3} defaultValue={value("description", course?.description ?? "")} className={inputClass} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="status" className="mb-1 block text-sm font-medium text-navy">Visibility</label>
+          <label htmlFor="status" className="mb-1 block text-sm font-medium text-ink">Visibility</label>
           <select id="status" name="status" key={`st-${v.status ?? ""}`} defaultValue={value("status", course?.status ?? "active")} className={inputClass}>
             <option value="active">Active (students can see it)</option>
             <option value="hidden">Hidden (students cannot see it)</option>
@@ -52,7 +52,7 @@ export default function CourseForm({
         </div>
         {teachers && (
           <div>
-            <label htmlFor="teacherId" className="mb-1 block text-sm font-medium text-navy">Teacher</label>
+            <label htmlFor="teacherId" className="mb-1 block text-sm font-medium text-ink">Teacher</label>
             <select id="teacherId" name="teacherId" required key={`t-${v.teacherId ?? ""}`} defaultValue={value("teacherId", "")} className={inputClass}>
               <option value="" disabled>Choose a teacher...</option>
               {teachers.map((t) => (

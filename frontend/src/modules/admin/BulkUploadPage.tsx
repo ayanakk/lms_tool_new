@@ -12,9 +12,9 @@ export default function BulkUploadPage({ admin }: { admin: User }) {
   ];
   return (
     <SiteAdminFrame active="bulk" crumbs={[{ label: "Bulk upload" }]}>
-      <section className="rounded-2xl bg-white p-5 shadow">
-        <h2 className="text-lg font-bold text-navy">Bulk student upload</h2>
-        <ol className="mb-4 mt-2 list-decimal space-y-1 pl-5 text-sm text-gray-600">
+      <section className="rounded-2xl bg-surface p-5 shadow">
+        <h2 className="text-lg font-bold text-ink">Bulk student upload</h2>
+        <ol className="mb-4 mt-2 list-decimal space-y-1 pl-5 text-sm text-muted">
           <li>
             Download the <a href="/admin/site-administration/bulk-upload/sample" className="font-semibold text-accent hover:underline">sample CSV file</a> and
             fill it in (up to {MAX_ROWS} students). Columns: first_name, last_name, email, password, and the optional phone and courses.

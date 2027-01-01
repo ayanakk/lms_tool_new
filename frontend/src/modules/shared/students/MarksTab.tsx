@@ -19,7 +19,7 @@ export default function MarksTab({
   rowActions?: (exam: ExamMark) => ReactNode; // teacher only: edit and delete buttons, passed in from the route file
 }) {
   const shown = courses.filter((c) => assignments.some((a) => a.courseId === c.id) || exams.some((e) => e.courseId === c.id));
-  if (shown.length === 0) return <p className="mt-4 rounded-2xl bg-white p-5 text-sm text-gray-500 shadow">No marks recorded yet.</p>;
+  if (shown.length === 0) return <p className="mt-4 rounded-2xl bg-surface p-5 text-sm text-muted shadow">No marks recorded yet.</p>;
 
   return (
     <div className="mt-4 space-y-4">
@@ -31,26 +31,26 @@ export default function MarksTab({
         const totalMarks = rows.reduce((n, r) => n + r.marks, 0);
         const totalMax = rows.reduce((n, r) => n + r.max, 0);
         return (
-          <section key={c.id} className="rounded-2xl bg-white p-5 shadow">
-            <h2 className="text-lg font-bold text-navy">{c.title}</h2>
+          <section key={c.id} className="rounded-2xl bg-surface p-5 shadow">
+            <h2 className="text-lg font-bold text-ink">{c.title}</h2>
             <div className="relative mt-2 overflow-x-auto">
               <table className="w-full min-w-[34rem] text-left text-sm">
-                <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
+                <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
                   <tr><th className="py-2 pr-3">Type</th><th className="py-2 pr-3">Name</th><th className="py-2 pr-3">Date</th><th className="py-2 pr-3">Marks</th><th className="py-2 pr-3">%</th>{rowActions && <th className="py-2"><span className="sr-only">Actions</span></th>}</tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-line">
                   {rows.map((r) => (
                     <tr key={r.key} className="align-top">
-                      <td className="py-2 pr-3 text-gray-500">{r.type}</td>
-                      <td className="py-2 pr-3 text-navy">{r.name}</td>
-                      <td className="py-2 pr-3 text-gray-700">{r.date}</td>
-                      <td className="py-2 pr-3 text-gray-700">{r.marks} / {r.max}</td>
-                      <td className="py-2 pr-3 text-gray-700">{pct(r.marks, r.max)}</td>
+                      <td className="py-2 pr-3 text-muted">{r.type}</td>
+                      <td className="py-2 pr-3 text-ink">{r.name}</td>
+                      <td className="py-2 pr-3 text-ink">{r.date}</td>
+                      <td className="py-2 pr-3 text-ink">{r.marks} / {r.max}</td>
+                      <td className="py-2 pr-3 text-ink">{pct(r.marks, r.max)}</td>
                       {rowActions && <td className="py-2">{r.exam && rowActions(r.exam)}</td>}
                     </tr>
                   ))}
                 </tbody>
-                <tfoot className="border-t-2 border-gray-200 font-semibold text-navy">
+                <tfoot className="border-t-2 border-line font-semibold text-ink">
                   <tr><td className="py-2 pr-3" colSpan={3}>Total</td><td className="py-2 pr-3">{round1(totalMarks)} / {round1(totalMax)}</td><td className="py-2 pr-3">{pct(totalMarks, totalMax)}</td>{rowActions && <td />}</tr>
                 </tfoot>
               </table>

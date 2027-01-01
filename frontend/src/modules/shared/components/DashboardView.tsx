@@ -10,14 +10,14 @@ export default function DashboardView({ user, title, children }: { user: User; t
   return (
     <>
       <Breadcrumbs items={[{ label: "Dashboard" }]} />
-      <h1 className="text-2xl font-bold text-navy">{title}</h1>
-      <p className="mt-1 text-gray-600">Welcome, {user.name}.</p>
+      <h1 className="text-2xl font-bold text-ink">{title}</h1>
+      <p className="mt-1 text-muted">Welcome, {user.name}.</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl border-t-4 border-accent bg-white p-5 shadow">
-            <p className="text-3xl font-bold text-navy">{s.value}</p>
-            <p className="mt-1 text-sm text-gray-600">{s.label}</p>
+          <div key={s.label} className="rounded-2xl border-t-4 border-accent bg-surface p-5 shadow">
+            <p className="text-3xl font-bold text-ink">{s.value}</p>
+            <p className="mt-1 text-sm text-muted">{s.label}</p>
           </div>
         ))}
       </div>
@@ -27,7 +27,7 @@ export default function DashboardView({ user, title, children }: { user: User; t
       <Link href="/courses" className="mt-6 inline-block font-semibold text-accent hover:underline">
         {user.role === "admin" ? "View all courses" : "View my courses"} →
       </Link>
-      <p className="mt-6 text-xs text-gray-400">Demo data.</p>
+      <p className="mt-6 text-xs text-muted">Demo data.</p>
     </>
   );
 }

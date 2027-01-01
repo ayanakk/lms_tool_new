@@ -10,7 +10,7 @@ export default function CompleteLessonButton({ lessonId, completed }: { lessonId
     <form action={action} className="flex items-center gap-2">
       <input type="hidden" name="lessonId" value={lessonId} />
       <input type="hidden" name="complete" value={completed ? "no" : "yes"} />
-      {state.error && <span role="alert" className="text-xs text-accent-dark">{state.error}</span>}
+      {state.error && <span role="alert" className="text-xs text-danger">{state.error}</span>}
       <button
         disabled={pending}
         aria-pressed={completed}

@@ -10,18 +10,18 @@ import type { User } from "@/data/users";
 import { analyse } from "@/modules/shared/analysis/access";
 import CourseBadge from "@/modules/shared/components/CourseBadge";
 import Icon, { type IconName } from "@/modules/shared/components/icons";
-import { formatDateIST, todayIST } from "@/modules/shared/lib/dates";
+import { formatDateIST, greetingFor, todayIST } from "@/modules/shared/lib/dates";
 import JoinButton from "@/modules/shared/live/JoinButton";
 import { classTimes, istDay, istTime } from "@/modules/shared/live/rules";
 import DueCalendar from "./DueCalendar";
 
-const card = "rounded-2xl bg-white p-5 shadow-sm";
+const card = "rounded-2xl bg-surface p-5 shadow-sm";
 // The status is also written out, so the colour is never the only clue.
 const statusTint = {
   "On Track": "bg-green-100 text-green-800",
   "Needs Attention": "bg-orange/25 text-orange-900",
-  "At Risk": "bg-accent/15 text-accent-dark",
-  "Not Enough Data": "bg-gray-200 text-gray-800",
+  "At Risk": "bg-accent/15 text-danger",
+  "Not Enough Data": "bg-subtle text-ink",
 };
 const shortDate = (utcIso: string) => new Date(utcIso).toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" });
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -78,12 +78,17 @@ export default function StudentDashboard({ user }: { user: User }) {
 
   return (
     <div className="space-y-4">
+      <div>
+        <h1 className="break-words text-2xl font-bold text-ink">{greetingFor(user.name, now)}</h1>
+        <p className="text-sm text-muted">{now.toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long" })}</p>
+      </div>
+
       {liveNow && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-orange bg-white px-4 py-2">
-          <p className="min-w-0 break-words text-sm text-navy">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-orange bg-surface px-4 py-2">
+          <p className="min-w-0 break-words text-sm text-ink">
             <span className="font-bold text-accent">Live class today</span> · <span className="font-semibold">{liveNow.title}</span> · {istTime(Date.parse(liveNow.startsAt))}
             {todayClasses.length > 1 && (
-              <span className="text-gray-500"> · {todayClasses.length - 1} more today on your course pages</span>
+              <span className="text-muted"> · {todayClasses.length - 1} more today on your course pages</span>
             )}
           </p>
           <JoinButton classId={liveNow.id} opensAt={classTimes(liveNow).opensAt} endsAt={classTimes(liveNow).endsAt} serverNow={now.getTime()} />
@@ -110,7 +115,7 @@ export default function StudentDashboard({ user }: { user: User }) {
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             {resume && (
-              <Link href={`/courses/${resume.course.id}`} className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-navy hover:bg-gray-100">
+              <Link href={`/courses/${resume.course.id}`} className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-navy hover:bg-white/90">
                 Resume lesson
               </Link>
             )}
@@ -125,7 +130,7 @@ export default function StudentDashboard({ user }: { user: User }) {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Figure icon="lessons" tint="bg-accent/10 text-accent" value={m.lessonsTotal ? `${m.lessonsDone}/${m.lessonsTotal}` : "No data"}
           label="Lessons done" note={m.completionPct === null ? "No lessons yet" : `${m.completionPct}% complete`} />
-        <Figure icon="progress" tint="bg-navy/5 text-navy" value={m.averageScorePct === null ? "No data" : `${m.averageScorePct}%`}
+        <Figure icon="progress" tint="bg-ink/5 text-ink" value={m.averageScorePct === null ? "No data" : `${m.averageScorePct}%`}
           label="Average score" note={m.averageScorePct === null ? "Nothing graded yet" : `Pass mark ${passMark}%`} />
         <Figure icon="assignments" tint="bg-orange/15 text-orange" value={String(open.length)} label="Assignments due"
           note={overdue.length ? `${overdue.length} overdue` : upcoming.length ? `Next: ${dueText(upcoming[0].dueAt).toLowerCase()}` : "Nothing to submit"} />
@@ -143,7 +148,7 @@ export default function StudentDashboard({ user }: { user: User }) {
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
               {courses.map((c, i) => (
-                <Link key={c.course.id} href={`/courses/${c.course.id}`} className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-md">
+                <Link key={c.course.id} href={`/courses/${c.course.id}`} className="overflow-hidden rounded-2xl bg-surface shadow-sm transition hover:shadow-md">
                   <div className={`break-words p-4 text-white ${i % 2 ? "bg-navy/90" : "bg-accent-dark"}`}>
                     <div className="flex items-center gap-3">
                       <CourseBadge title={c.course.title} />
@@ -154,14 +159,14 @@ export default function StudentDashboard({ user }: { user: User }) {
                     </div>
                   </div>
                   <div className="p-4">
-                    <p className="text-xs text-gray-500">Next lesson</p>
-                    <p className="break-words font-semibold text-navy">{c.next?.title ?? (c.total ? "All lessons complete" : "No lessons yet")}</p>
-                    <div role="progressbar" aria-label={`${c.course.title} progress`} aria-valuenow={c.percent} aria-valuemin={0} aria-valuemax={100} className="mt-3 h-1.5 rounded-full bg-gray-200">
-                      <div className={`h-full rounded-full ${i % 2 ? "bg-navy" : "bg-accent-dark"}`} style={{ width: `${c.percent}%` }} />
+                    <p className="text-xs text-muted">Next lesson</p>
+                    <p className="break-words font-semibold text-ink">{c.next?.title ?? (c.total ? "All lessons complete" : "No lessons yet")}</p>
+                    <div role="progressbar" aria-label={`${c.course.title} progress`} aria-valuenow={c.percent} aria-valuemin={0} aria-valuemax={100} className="mt-3 h-1.5 rounded-full bg-subtle">
+                      <div className={`h-full rounded-full ${i % 2 ? "bg-primary" : "bg-accent-dark"}`} style={{ width: `${c.percent}%` }} />
                     </div>
-                    <p className="mt-2 flex justify-between text-xs text-gray-500">
+                    <p className="mt-2 flex justify-between text-xs text-muted">
                       <span>{plural(c.left, "lesson")} left</span>
-                      <span className="font-semibold text-navy">{c.percent}%</span>
+                      <span className="font-semibold text-ink">{c.percent}%</span>
                     </p>
                   </div>
                 </Link>
@@ -177,16 +182,16 @@ export default function StudentDashboard({ user }: { user: User }) {
                 <ol className="mt-3 flex items-end justify-around gap-2">
                   {scores.map((s, i) => (
                     <li key={i} title={s.label} className="flex min-w-0 flex-1 flex-col items-center gap-1 text-xs">
-                      <span className="font-semibold text-navy">{Math.round(s.percent)}%</span>
+                      <span className="font-semibold text-ink">{Math.round(s.percent)}%</span>
                       <span aria-hidden="true" className="flex h-28 w-full max-w-8 items-end">
-                        <span className={`w-full rounded-t ${i === scores.length - 1 ? "bg-accent" : "bg-navy/20"}`} style={{ height: `${s.percent}%` }} />
+                        <span className={`w-full rounded-t ${i === scores.length - 1 ? "bg-accent" : "bg-ink/20"}`} style={{ height: `${s.percent}%` }} />
                       </span>
-                      <span className="min-h-8 text-center text-gray-500 sm:min-h-0">{shortDate(s.at)}</span>
+                      <span className="min-h-8 text-center text-muted sm:min-h-0">{shortDate(s.at)}</span>
                       <span className="sr-only">{s.label}</span>
                     </li>
                   ))}
                 </ol>
-                <p className="mt-3 text-sm font-semibold text-navy">
+                <p className="mt-3 text-sm font-semibold text-ink">
                   {scores.length === 1
                     ? "Your first score. The trend appears after the next one."
                     : change === 0
@@ -204,11 +209,11 @@ export default function StudentDashboard({ user }: { user: User }) {
               <div className="mt-3 flex gap-3">
                 <Icon name="message" className="h-5 w-5 shrink-0 text-accent" />
                 <div className="min-w-0 break-words">
-                  <Link href={`/courses/${feedback.courseId}/assignments/${feedback.assignmentId}`} className="font-semibold text-navy hover:text-accent hover:underline">
+                  <Link href={`/courses/${feedback.courseId}/assignments/${feedback.assignmentId}`} className="font-semibold text-ink hover:text-accent hover:underline">
                     {feedback.title} · {feedback.marks}/{feedback.maxMarks}
                   </Link>
-                  <p className="mt-1 line-clamp-3 text-sm text-gray-700">{feedback.feedback}</p>
-                  <p className="mt-1 text-xs text-gray-500">{feedback.teacherName} · {feedback.courseTitle}</p>
+                  <p className="mt-1 line-clamp-3 text-sm text-ink">{feedback.feedback}</p>
+                  <p className="mt-1 text-xs text-muted">{feedback.teacherName} · {feedback.courseTitle}</p>
                 </div>
               </div>
             )}
@@ -218,28 +223,28 @@ export default function StudentDashboard({ user }: { user: User }) {
         {/* Right column */}
         <div className="min-w-0 space-y-4">
           <div id="due-work" className={`${card} scroll-mt-4`}>
-            <h2 className="mb-3 font-bold text-navy">Calendar</h2>
+            <h2 className="mb-3 font-bold text-ink">Calendar</h2>
             <DueCalendar today={today} dueDates={assignments.map((a) => istDay(Date.parse(a.dueAt)))} classDates={classes.map((c) => istDay(Date.parse(c.startsAt)))} />
             {toDo.length === 0 ? (
               <Empty>Nothing to submit right now.</Empty>
             ) : (
-              <ul className="mt-3 divide-y divide-gray-100 border-t border-gray-100">
+              <ul className="mt-3 divide-y divide-line border-t border-line">
                 {toDo.slice(0, 5).map((a) => (
                   <li key={a.id} className="flex items-center justify-between gap-2 py-2">
                     <div className="min-w-0 break-words">
-                      <Link href={`/courses/${a.courseId}/assignments/${a.id}`} className="text-sm font-semibold text-navy hover:text-accent hover:underline">
+                      <Link href={`/courses/${a.courseId}/assignments/${a.id}`} className="text-sm font-semibold text-ink hover:text-accent hover:underline">
                         {a.title}
                       </Link>
-                      <p className="text-xs text-gray-500">{courseName.get(a.courseId)} · {shortDate(a.dueAt)}</p>
+                      <p className="text-xs text-muted">{courseName.get(a.courseId)} · {shortDate(a.dueAt)}</p>
                     </div>
-                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${new Date(a.dueAt) <= now ? "bg-accent/15 text-accent-dark" : "bg-orange/20 text-navy"}`}>
+                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${new Date(a.dueAt) <= now ? "bg-accent/15 text-danger" : "bg-orange/20 text-ink"}`}>
                       {dueText(a.dueAt)}
                     </span>
                   </li>
                 ))}
               </ul>
             )}
-            {toDo.length > 5 && <p className="text-xs text-gray-500">And {toDo.length - 5} more. Open a course to see them all.</p>}
+            {toDo.length > 5 && <p className="text-xs text-muted">And {toDo.length - 5} more. Open a course to see them all.</p>}
           </div>
 
           <Panel title="Announcements">
@@ -247,12 +252,12 @@ export default function StudentDashboard({ user }: { user: User }) {
               <Empty>No announcements yet.</Empty>
             ) : (
               <>
-                <ul className="mt-2 divide-y divide-gray-100">
+                <ul className="mt-2 divide-y divide-line">
                   {announcements.map((a) => (
                     <li key={a.id} className="break-words py-2">
-                      <p className="text-sm font-semibold text-navy">{a.title}</p>
-                      <p className="line-clamp-2 text-sm text-gray-700">{a.body}</p>
-                      <p className="text-xs text-gray-500">Posted by {a.authorName}, {formatDateIST(a.createdAt)}</p>
+                      <p className="text-sm font-semibold text-ink">{a.title}</p>
+                      <p className="line-clamp-2 text-sm text-ink">{a.body}</p>
+                      <p className="text-xs text-muted">Posted by {a.authorName}, {formatDateIST(a.createdAt)}</p>
                     </li>
                   ))}
                 </ul>
@@ -262,21 +267,21 @@ export default function StudentDashboard({ user }: { user: User }) {
           </Panel>
         </div>
       </div>
-      <p className="text-xs text-gray-400">Demo data.</p>
+      <p className="text-xs text-muted">Demo data.</p>
     </div>
   );
 }
 
 function Figure({ icon, tint, value, label, note }: { icon: IconName; tint: string; value: string; label: string; note: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm">
+    <div className="flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-sm">
       <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tint}`}>
         <Icon name={icon} className="h-5 w-5" />
       </span>
       <div className="min-w-0">
-        <p className="text-xl font-bold leading-tight text-navy">{value}</p>
-        <p className="text-sm text-navy">{label}</p>
-        <p className="text-xs text-gray-500">{note}</p>
+        <p className="text-xl font-bold leading-tight text-ink">{value}</p>
+        <p className="text-sm text-ink">{label}</p>
+        <p className="text-xs text-muted">{note}</p>
       </div>
     </div>
   );
@@ -285,12 +290,12 @@ function Figure({ icon, tint, value, label, note }: { icon: IconName; tint: stri
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className={card}>
-      <h2 className="font-bold text-navy">{title}</h2>
+      <h2 className="font-bold text-ink">{title}</h2>
       {children}
     </section>
   );
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="mt-3 rounded-lg border border-dashed border-gray-200 px-3 py-2 text-sm text-gray-500">{children}</p>;
+  return <p className="mt-3 rounded-lg border border-dashed border-line px-3 py-2 text-sm text-muted">{children}</p>;
 }

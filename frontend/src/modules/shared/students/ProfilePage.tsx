@@ -71,14 +71,14 @@ export default function ProfilePage({
       <div className="flex items-center gap-4">
         <StudentPhoto studentId={student.id} name={student.name} hasPhoto={!!profile.photoStoredName} />
         <div>
-          <h1 className="text-2xl font-bold text-navy">{title}</h1>
-          {!isTeacher && <p className="text-sm text-gray-500">{isStudent ? student.name : student.email}</p>}
+          <h1 className="text-2xl font-bold text-ink">{title}</h1>
+          {!isTeacher && <p className="text-sm text-muted">{isStudent ? student.name : student.email}</p>}
         </div>
       </div>
       <ProfileTabs viewer={viewer} studentId={student.id} active={tab} />
 
       {section && (
-        <section className="mt-4 rounded-2xl bg-white p-5 shadow">
+        <section className="mt-4 rounded-2xl bg-surface p-5 shadow">
           <ProfileForm
             action={saveAction}
             studentId={student.id}
@@ -90,14 +90,14 @@ export default function ProfilePage({
             }))}
           />
           {isStudent && section !== "personal" && (
-            <p className="mt-3 text-xs text-gray-500">Only the administrator can change these details. You can change your photo, phone and address on the Personal tab.</p>
+            <p className="mt-3 text-xs text-muted">Only the administrator can change these details. You can change your photo, phone and address on the Personal tab.</p>
           )}
         </section>
       )}
 
       {tab === "marks" && (
         <>
-          {isTeacher && <p className="mt-4 text-sm text-gray-600">Only marks from your own courses are shown.</p>}
+          {isTeacher && <p className="mt-4 text-sm text-muted">Only marks from your own courses are shown.</p>}
           {marksEditor}
           <MarksTab courses={courses} assignments={assignments} exams={exams} rowActions={examRowActions} />
         </>

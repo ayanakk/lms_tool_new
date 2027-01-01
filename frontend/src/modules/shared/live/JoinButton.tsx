@@ -19,5 +19,5 @@ export default function JoinButton({ classId, opensAt, endsAt, serverNow }: { cl
       </a>
     );
   }
-  return <span className="inline-block rounded-lg bg-navy/5 px-4 py-2 text-sm font-semibold text-gray-600">{now < opensAt ? "Opens 10 min before" : "Ended"}</span>;
+  return <span className="inline-block rounded-lg bg-ink/5 px-4 py-2 text-sm font-semibold text-muted">{now < opensAt ? "Opens 10 min before" : "Ended"}</span>;
 }

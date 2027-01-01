@@ -10,19 +10,19 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
   return (
     <form action={action} className="space-y-4">
       <div className="sm:w-2/3">
-        <label htmlFor="instituteName" className="mb-1 block text-sm font-medium text-navy">Institute name</label>
+        <label htmlFor="instituteName" className="mb-1 block text-sm font-medium text-ink">Institute name</label>
         <input id="instituteName" name="instituteName" required maxLength={100} defaultValue={v.instituteName ?? settings.instituteName} className={inputClass} />
-        <p className="mt-1 text-xs text-gray-500">Shown in the sidebar and the page footer.</p>
+        <p className="mt-1 text-xs text-muted">Shown in the sidebar and the page footer.</p>
       </div>
       <div className="sm:w-2/3">
-        <label htmlFor="contactEmail" className="mb-1 block text-sm font-medium text-navy">Contact email (optional)</label>
+        <label htmlFor="contactEmail" className="mb-1 block text-sm font-medium text-ink">Contact email (optional)</label>
         <input id="contactEmail" name="contactEmail" type="email" maxLength={254} defaultValue={v.contactEmail ?? settings.contactEmail} className={inputClass} />
-        <p className="mt-1 text-xs text-gray-500">Shown on the login page and in the footer as &quot;need help?&quot;.</p>
+        <p className="mt-1 text-xs text-muted">Shown on the login page and in the footer as &quot;need help?&quot;.</p>
       </div>
       <div className="sm:w-1/3">
-        <label htmlFor="passingPercentage" className="mb-1 block text-sm font-medium text-navy">Passing percentage</label>
+        <label htmlFor="passingPercentage" className="mb-1 block text-sm font-medium text-ink">Passing percentage</label>
         <input id="passingPercentage" name="passingPercentage" type="number" min={1} max={100} step={1} required defaultValue={v.passingPercentage ?? settings.passingPercentage} className={inputClass} />
-        <p className="mt-1 text-xs text-gray-500">Used for Passed / Failed in the reports and on a student&apos;s graded work.</p>
+        <p className="mt-1 text-xs text-muted">Used for Passed / Failed in the reports and on a student&apos;s graded work.</p>
       </div>
       <FormMessage state={state} />
       <button disabled={pending} className={buttonClass}>{pending ? "Saving..." : "Save settings"}</button>

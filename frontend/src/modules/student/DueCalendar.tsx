@@ -14,12 +14,12 @@ export default function DueCalendar({ today, dueDates, classDates = [] }: { toda
   const cells = Math.ceil((blanks + length) / 7) * 7;
   const days = Array.from({ length: cells }, (_, i) => new Date(first.getTime() + (i - blanks) * 86_400_000));
   const title = first.toLocaleDateString("en-GB", { timeZone: "UTC", month: "long", year: "numeric" });
-  const button = "rounded-lg border border-gray-200 px-2.5 py-0.5 text-navy hover:border-accent hover:text-accent";
+  const button = "rounded-lg border border-line px-2.5 py-0.5 text-ink hover:border-accent hover:text-accent";
 
   return (
     <div>
       <div className="flex items-center justify-between gap-2">
-        <p className="font-semibold text-navy" aria-live="polite">{title}</p>
+        <p className="font-semibold text-ink" aria-live="polite">{title}</p>
         <div className="flex gap-1">
           <button type="button" aria-label="Previous month" onClick={() => setShift(shift - 1)} className={button}>‹</button>
           <button type="button" aria-label="Next month" onClick={() => setShift(shift + 1)} className={button}>›</button>
@@ -27,16 +27,16 @@ export default function DueCalendar({ today, dueDates, classDates = [] }: { toda
       </div>
       <div className="mt-2 grid grid-cols-7 gap-y-1 text-center text-xs">
         {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => (
-          <span key={d} className="font-semibold text-gray-500">{d}</span>
+          <span key={d} className="font-semibold text-muted">{d}</span>
         ))}
         {days.map((day) => {
           const iso = day.toISOString().slice(0, 10);
           const due = dueDates.includes(iso);
           const hasClass = classDates.includes(iso);
           const colour =
-            iso === today ? "bg-navy font-bold text-white"
-            : due ? "bg-orange/30 font-bold text-navy"
-            : day.getUTCMonth() === first.getUTCMonth() ? "text-navy" : "text-gray-300";
+            iso === today ? "bg-primary font-bold text-on-primary"
+            : due ? "bg-orange/30 font-bold text-ink"
+            : day.getUTCMonth() === first.getUTCMonth() ? "text-ink" : "text-muted";
           return (
             <span
               key={iso}
@@ -57,7 +57,7 @@ export default function DueCalendar({ today, dueDates, classDates = [] }: { toda
           );
         })}
       </div>
-      <p className="mt-2 text-xs text-gray-500">Dark: today · Orange: assignment due · Red dot: live class</p>
+      <p className="mt-2 text-xs text-muted">Dark: today · Orange: assignment due · Red dot: live class</p>
     </div>
   );
 }

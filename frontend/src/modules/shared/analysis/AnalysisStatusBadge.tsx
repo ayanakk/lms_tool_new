@@ -4,8 +4,8 @@ import type { AnalysisStatus } from "./status";
 const styles: Record<AnalysisStatus, string> = {
   "On Track": "bg-green-100 text-green-800",
   "Needs Attention": "bg-orange/25 text-orange-900",
-  "At Risk": "bg-accent/15 text-accent-dark",
-  "Not Enough Data": "bg-gray-200 text-gray-800",
+  "At Risk": "bg-accent/15 text-danger",
+  "Not Enough Data": "bg-subtle text-ink",
 };
 
 export default function AnalysisStatusBadge({ status }: { status: AnalysisStatus }) {

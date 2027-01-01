@@ -30,7 +30,7 @@ export default function Picker({
   if (items.length === 0) {
     return (
       <>
-        <p className="text-sm text-gray-500">{emptyText}</p>
+        <p className="text-sm text-muted">{emptyText}</p>
         <FormMessage state={state} />
       </>
     );
@@ -50,16 +50,16 @@ export default function Picker({
       {Object.entries(hidden).map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} />
       ))}
-      <label className="flex items-center gap-2 text-sm font-semibold text-navy">
+      <label className="flex items-center gap-2 text-sm font-semibold text-ink">
         <input type="checkbox" onChange={(e) => selectAll(e.target.checked)} className={checkboxClass} /> Select all ({items.length})
       </label>
-      <ul className="max-h-72 divide-y divide-gray-100 overflow-y-auto rounded-lg border border-gray-200">
+      <ul className="max-h-72 divide-y divide-line overflow-y-auto rounded-lg border border-line">
         {items.map((item) => (
           <li key={item.id}>
-            <label className="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm hover:bg-gray-50">
+            <label className="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm hover:bg-subtle">
               <input type="checkbox" name={field} value={item.id} className={checkboxClass} />
-              <span className="font-medium text-navy">{item.label}</span>
-              {item.sub && <span className="text-gray-500">{item.sub}</span>}
+              <span className="font-medium text-ink">{item.label}</span>
+              {item.sub && <span className="text-muted">{item.sub}</span>}
             </label>
           </li>
         ))}
@@ -67,8 +67,8 @@ export default function Picker({
       <FormMessage state={state} />
       {confirmText ? (
         <details className="rounded-lg border border-accent/40 p-3">
-          <summary className="cursor-pointer text-sm font-semibold text-accent-dark">{buttonLabel}...</summary>
-          <p className="mt-3 text-sm text-navy">{confirmText}</p>
+          <summary className="cursor-pointer text-sm font-semibold text-danger">{buttonLabel}...</summary>
+          <p className="mt-3 text-sm text-ink">{confirmText}</p>
           <div className="mt-3">{button}</div>
         </details>
       ) : (

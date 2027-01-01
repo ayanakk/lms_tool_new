@@ -199,20 +199,20 @@ export default function VideoPlayer({ video, start }: { video: VideoInfo; start:
 
   const watched = stats.plays > 0 || stats.watchSeconds > 0 || stats.covered > 0;
   return (
-    <div className="rounded-xl border border-gray-200 p-3">
-      <p className="font-medium text-navy">{video.title}</p>
+    <div className="rounded-xl border border-line p-3">
+      <p className="font-medium text-ink">{video.title}</p>
       <div ref={holder} className="mt-2 aspect-video w-full max-w-2xl overflow-hidden rounded-lg bg-black [&_iframe]:h-full [&_iframe]:w-full" />
       {message && (
-        <p role="alert" className="mt-2 rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-accent-dark">
+        <p role="alert" className="mt-2 rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-danger">
           {message}
         </p>
       )}
-      <p className="mt-2 text-sm text-gray-600">
+      <p className="mt-2 text-sm text-muted">
         {watched
           ? `${stats.plays} ${stats.plays === 1 ? "play" : "plays"} · watch time ${formatSeconds(stats.watchSeconds)} · ${percentCovered(stats.covered, stats.duration)}% of the video covered${stats.lastWatchedAt ? ` · last watched ${formatIST(stats.lastWatchedAt)}` : ""}`
           : "You have not watched this video yet."}
       </p>
-      <p className="mt-1 text-xs text-gray-500">
+      <p className="mt-1 text-xs text-muted">
         Your watching is recorded (plays, watch time and how much of the video you cover), and your teacher can see it. Time counts only while the video plays in a visible tab.
       </p>
     </div>

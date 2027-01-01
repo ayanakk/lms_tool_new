@@ -15,10 +15,10 @@ const pct = (v: number | null) => (v === null ? "No data" : `${v}%`);
 
 function Tile({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="rounded-2xl border-t-4 border-accent bg-white p-4 shadow">
-      <p className="text-2xl font-bold text-navy">{value}</p>
-      <p className="mt-1 text-sm text-gray-600">{label}</p>
-      {note && <p className="text-xs text-gray-400">{note}</p>}
+    <div className="rounded-2xl border-t-4 border-accent bg-surface p-4 shadow">
+      <p className="text-2xl font-bold text-ink">{value}</p>
+      <p className="mt-1 text-sm text-muted">{label}</p>
+      {note && <p className="text-xs text-muted">{note}</p>}
     </div>
   );
 }
@@ -53,7 +53,7 @@ export default function StudentProfile({
         ]}
       />
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-navy">{title}</h1>
+        <h1 className="text-2xl font-bold text-ink">{title}</h1>
         <AnalysisStatusBadge status={result.status} />
       </div>
 
@@ -61,9 +61,9 @@ export default function StudentProfile({
 
       {isStaff && <FilterBar filters={filters} courses={getCoursesForUser(viewer)} clearHref={base} />}
 
-      <section className="mt-4 rounded-2xl bg-white p-5 shadow">
-        <h2 className="text-lg font-bold text-navy">Why this status?</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-navy">
+      <section className="mt-4 rounded-2xl bg-surface p-5 shadow">
+        <h2 className="text-lg font-bold text-ink">Why this status?</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink">
           {result.reasons.map((r) => <li key={r}>{r}</li>)}
         </ul>
       </section>
@@ -78,45 +78,45 @@ export default function StudentProfile({
       </div>
 
       {(m.missingTitles.length > 0 || m.lateTitles.length > 0) && (
-        <section className="mt-4 rounded-2xl bg-white p-5 shadow">
-          <h2 className="text-lg font-bold text-navy">Late and missing work</h2>
+        <section className="mt-4 rounded-2xl bg-surface p-5 shadow">
+          <h2 className="text-lg font-bold text-ink">Late and missing work</h2>
           {m.missingTitles.length > 0 && (
-            <p className="mt-2 text-sm text-navy"><span className="font-semibold">Missing:</span> {m.missingTitles.join(", ")}</p>
+            <p className="mt-2 text-sm text-ink"><span className="font-semibold">Missing:</span> {m.missingTitles.join(", ")}</p>
           )}
           {m.lateTitles.length > 0 && (
-            <p className="mt-1 text-sm text-navy"><span className="font-semibold">Submitted late:</span> {m.lateTitles.join(", ")}</p>
+            <p className="mt-1 text-sm text-ink"><span className="font-semibold">Submitted late:</span> {m.lateTitles.join(", ")}</p>
           )}
         </section>
       )}
 
-      <section className="mt-4 rounded-2xl bg-white p-5 shadow">
-        <h2 className="text-lg font-bold text-navy">Score trend</h2>
+      <section className="mt-4 rounded-2xl bg-surface p-5 shadow">
+        <h2 className="text-lg font-bold text-ink">Score trend</h2>
         {m.trend.length === 0 ? (
-          <p className="mt-2 text-sm text-gray-500">No graded work yet.</p>
+          <p className="mt-2 text-sm text-muted">No graded work yet.</p>
         ) : (
           <ScoreTrendChart points={m.trend} passMark={passMark} />
         )}
       </section>
 
-      <section className="mt-4 rounded-2xl bg-white p-5 shadow">
-        <h2 className="text-lg font-bold text-navy">Section-wise performance</h2>
+      <section className="mt-4 rounded-2xl bg-surface p-5 shadow">
+        <h2 className="text-lg font-bold text-ink">Section-wise performance</h2>
         {m.sections.length === 0 ? (
-          <p className="mt-2 text-sm text-gray-500">No sections to show.</p>
+          <p className="mt-2 text-sm text-muted">No sections to show.</p>
         ) : (
           <>
             <SectionChart sections={m.sections} />
             <div className="relative mt-3 overflow-x-auto">
               <table className="w-full min-w-[32rem] text-left text-sm">
-                <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
+                <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
                   <tr><th className="py-2 pr-3">Chart</th><th className="py-2 pr-3">Section</th><th className="py-2 pr-3">Lessons complete</th><th className="py-2">Average score</th></tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-line">
                   {m.sections.map((s, i) => (
                     <tr key={`${s.course}-${s.section}`}>
-                      <td className="py-2 pr-3 text-gray-500">S{i + 1}</td>
-                      <td className="py-2 pr-3 text-navy">{s.course}: {s.section}</td>
-                      <td className="py-2 pr-3 text-gray-700">{pct(s.completionPct)}</td>
-                      <td className="py-2 text-gray-700">{s.averageScorePct === null ? "No graded work" : `${s.averageScorePct}% (${s.gradedCount} graded)`}</td>
+                      <td className="py-2 pr-3 text-muted">S{i + 1}</td>
+                      <td className="py-2 pr-3 text-ink">{s.course}: {s.section}</td>
+                      <td className="py-2 pr-3 text-ink">{pct(s.completionPct)}</td>
+                      <td className="py-2 text-ink">{s.averageScorePct === null ? "No graded work" : `${s.averageScorePct}% (${s.gradedCount} graded)`}</td>
                     </tr>
                   ))}
                 </tbody>

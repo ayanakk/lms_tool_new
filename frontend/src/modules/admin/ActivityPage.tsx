@@ -25,15 +25,15 @@ export default function ActivityPage({ params }: { params: Params }) {
 
   return (
     <SiteAdminFrame active="activity" crumbs={[{ label: "Activity log" }]}>
-      <h2 className="text-lg font-bold text-navy">Activity log</h2>
-      <p className="text-sm text-gray-500">Logins and the main actions of admins, teachers and students. Newest first. Passwords are never recorded.</p>
-      <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-white p-4 shadow sm:grid-cols-[1fr_10rem_auto]">
+      <h2 className="text-lg font-bold text-ink">Activity log</h2>
+      <p className="text-sm text-muted">Logins and the main actions of admins, teachers and students. Newest first. Passwords are never recorded.</p>
+      <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-surface p-4 shadow sm:grid-cols-[1fr_10rem_auto]">
         <div>
-          <label htmlFor="q" className="mb-1 block text-xs font-semibold text-gray-600">Search who, action or details</label>
+          <label htmlFor="q" className="mb-1 block text-xs font-semibold text-muted">Search who, action or details</label>
           <input id="q" name="q" defaultValue={search} maxLength={100} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="role" className="mb-1 block text-xs font-semibold text-gray-600">Role</label>
+          <label htmlFor="role" className="mb-1 block text-xs font-semibold text-muted">Role</label>
           <select id="role" name="role" defaultValue={role} className={inputClass}>
             <option value="">All roles</option><option value="admin">Admin</option><option value="teacher">Teacher</option><option value="student">Student</option>
           </select>
@@ -44,28 +44,28 @@ export default function ActivityPage({ params }: { params: Params }) {
         </div>
       </form>
 
-      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-surface shadow">
         <table className="w-full min-w-[40rem] text-left text-sm">
-          <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
+          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
             <tr><th className="px-4 py-3">When</th><th className="px-4 py-3">Who</th><th className="px-4 py-3">Action</th><th className="px-4 py-3">Details</th></tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-line">
             {entries.map((e) => (
               <tr key={e.id}>
-                <td className="whitespace-nowrap px-4 py-2 text-gray-600">{formatIST(e.at)}</td>
-                <td className="px-4 py-2 text-navy">
+                <td className="whitespace-nowrap px-4 py-2 text-muted">{formatIST(e.at)}</td>
+                <td className="px-4 py-2 text-ink">
                   {e.userName} {e.role !== "-" && <RoleBadge role={e.role as "admin" | "teacher" | "student"} />}
                 </td>
-                <td className="px-4 py-2 font-medium text-navy">{e.action}</td>
-                <td className="px-4 py-2 text-gray-600">{e.detail}</td>
+                <td className="px-4 py-2 font-medium text-ink">{e.action}</td>
+                <td className="px-4 py-2 text-muted">{e.detail}</td>
               </tr>
             ))}
-            {entries.length === 0 && <tr><td colSpan={4} className="px-4 py-8 text-center text-gray-500">No activity found.</td></tr>}
+            {entries.length === 0 && <tr><td colSpan={4} className="px-4 py-8 text-center text-muted">No activity found.</td></tr>}
           </tbody>
         </table>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
         <p>{total === 0 ? "No entries" : `Page ${page} of ${lastPage} · ${total} entries`}</p>
         <div className="flex gap-2">
           {page > 1 && <Link href={link(page - 1)} className={buttonStyle("normal")}>Newer</Link>}

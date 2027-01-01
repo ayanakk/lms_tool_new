@@ -1,16 +1,71 @@
 @import "tailwindcss";
 
-/* Colours taken from the Éclat logo (docs/eclat-logo.png) */
+/* Dark mode and the narrow sidebar are attributes on <html>, set by modules/shared/lib/prefs.ts. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant rail (&:where([data-sidebar=collapsed] *));
+
+/* Brand colours come from the Éclat logo (docs/eclat-logo.png).
+   The others are named by their job, so one page style works in light and dark. */
 @theme inline {
   --color-navy: #0d1624;
   --color-accent: #de2c26;
   --color-accent-dark: #a81e22;
   --color-orange: #f47621;
+  --color-canvas: var(--canvas); /* page background */
+  --color-surface: var(--surface); /* cards, sidebar, top bar */
+  --color-subtle: var(--subtle); /* hover, chips, tracks */
+  --color-line: var(--line); /* borders */
+  --color-ink: var(--ink); /* main text */
+  --color-muted: var(--muted); /* secondary text */
+  --color-danger: var(--danger); /* red text */
+  --color-primary: var(--primary); /* main buttons */
+  --color-on-primary: var(--on-primary);
   --font-sans: var(--font-inter);
 }
 
+:root {
+  color-scheme: light;
+  --canvas: #f6f7f9;
+  --surface: #ffffff;
+  --subtle: #eef0f4;
+  --line: #e4e7ec;
+  --ink: #0d1624;
+  --muted: #5b6472;
+  --danger: #a81e22;
+  --primary: #0d1624;
+  --on-primary: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0b111b;
+  --surface: #121b29;
+  --subtle: #1d283a;
+  --line: #2a364a;
+  --ink: #e8edf5;
+  --muted: #9ca9bd;
+  --danger: #ff8f8a;
+  --primary: #e8edf5;
+  --on-primary: #0d1624;
+
+  /* Status colours: the light backgrounds turn dark and the dark text turns light. */
+  --color-green-50: #10291c;
+  --color-green-100: #143524;
+  --color-green-300: #2f6b48;
+  --color-green-700: #6ee7a0;
+  --color-green-800: #93f0b9;
+  --color-blue-100: #172a4d;
+  --color-blue-700: #8ab4ff;
+  --color-blue-800: #a9c7ff;
+  --color-amber-100: #3a2a0d;
+  --color-amber-700: #fbbf4d;
+  --color-purple-100: #2d1d47;
+  --color-purple-700: #c9a3ff;
+  --color-orange-900: #ffbd8a;
+}
+
 body {
-  background: #ffffff;
-  color: #0d1624;
+  background: var(--canvas);
+  color: var(--ink);
   font-family: var(--font-inter), system-ui, sans-serif;
 }

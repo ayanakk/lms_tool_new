@@ -8,7 +8,7 @@ export default function RemoveVideoButton({ videoId }: { videoId: number }) {
   return (
     <form action={action} onSubmit={(e) => { if (!confirm("Remove this video? Students will no longer see it.")) e.preventDefault(); }}>
       <input type="hidden" name="videoId" value={videoId} />
-      {state.error && <span role="alert" className="mr-2 text-xs text-accent-dark">{state.error}</span>}
+      {state.error && <span role="alert" className="mr-2 text-xs text-danger">{state.error}</span>}
       <button disabled={pending} className={buttonStyle("remove", true)}>
         {pending ? "Removing..." : "Remove video"}
       </button>

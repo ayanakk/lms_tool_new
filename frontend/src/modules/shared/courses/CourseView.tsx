@@ -62,15 +62,15 @@ export default function CourseView({
       />
 
       {/* Course header */}
-      <header className="rounded-2xl border-t-4 border-accent bg-white p-6 shadow">
-        <span className="inline-block rounded-full bg-orange/15 px-3 py-0.5 text-xs font-semibold text-navy">{course.category}</span>
+      <header className="rounded-2xl border-t-4 border-accent bg-surface p-6 shadow">
+        <span className="inline-block rounded-full bg-orange/15 px-3 py-0.5 text-xs font-semibold text-ink">{course.category}</span>
         <div className="mt-3 flex items-center gap-3">
           <CourseBadge title={course.title} size={56} />
-          <h1 className="min-w-0 break-words text-2xl font-bold text-navy">{course.title}</h1>
+          <h1 className="min-w-0 break-words text-2xl font-bold text-ink">{course.title}</h1>
         </div>
-        <p className="mt-1 text-gray-600">{course.description}</p>
-        <p className="mt-3 text-sm text-gray-500">
-          Teacher: <span className="font-medium text-navy">{course.teacherName}</span> · {count(sections.length, "section")} ·{" "}
+        <p className="mt-1 text-muted">{course.description}</p>
+        <p className="mt-3 text-sm text-muted">
+          Teacher: <span className="font-medium text-ink">{course.teacherName}</span> · {count(sections.length, "section")} ·{" "}
           {count(course.lessonCount, "lesson")}
         </p>
       </header>
@@ -78,19 +78,19 @@ export default function CourseView({
       <LiveClassBox courseId={course.id} showEnded={user.role !== "student"} addForm={classTools} editor={classEditor} />
 
       {/* Assignments */}
-      <section className="mt-6 rounded-2xl bg-white p-5 shadow">
+      <section className="mt-6 rounded-2xl bg-surface p-5 shadow">
         <GroupHeading icon="assignments" title="Assignments" total={assignments.length} tint="bg-accent/10 text-accent" large />
         {assignments.length === 0 ? (
           <Empty>No assignments yet.</Empty>
         ) : (
-          <ul className="mt-3 divide-y divide-gray-100">
+          <ul className="mt-3 divide-y divide-line">
             {assignments.map((a) => (
               <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                 <div>
-                  <Link href={`/courses/${course.id}/assignments/${a.id}`} className="font-semibold text-navy hover:text-accent hover:underline">
+                  <Link href={`/courses/${course.id}/assignments/${a.id}`} className="font-semibold text-ink hover:text-accent hover:underline">
                     {a.title}
                   </Link>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted">
                     Due {formatIST(a.dueAt)} · {a.maxMarks} marks
                   </p>
                 </div>
@@ -103,41 +103,41 @@ export default function CourseView({
       </section>
 
       {/* Course content: one collapsible card per section (the first one is open) */}
-      <h2 className="mt-8 mb-3 text-lg font-bold text-navy">Course content</h2>
+      <h2 className="mt-8 mb-3 text-lg font-bold text-ink">Course content</h2>
       {sections.length === 0 && <Empty>This course has no sections yet.{canEditContent && " Use \"Add section\" below to start."}</Empty>}
       <div className="space-y-4">
         {sections.map((s, i) => {
           const sectionNotes = materials.filter((m) => m.sectionId === s.id);
           const sectionVideos = videos.filter((v) => v.sectionId === s.id);
           return (
-            <details key={s.id} open={i === 0} className="group overflow-hidden rounded-2xl bg-white shadow">
-              <summary className="flex cursor-pointer list-none items-center gap-4 p-5 transition hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-sm font-bold text-white">{i + 1}</span>
+            <details key={s.id} open={i === 0} className="group overflow-hidden rounded-2xl bg-surface shadow">
+              <summary className="flex cursor-pointer list-none items-center gap-4 p-5 transition hover:bg-subtle [&::-webkit-details-marker]:hidden">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-bold text-on-primary">{i + 1}</span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-bold text-navy">{withoutNumber(s.title)}</h3>
-                  <p className="mt-0.5 text-xs text-gray-500">
+                  <h3 className="font-bold text-ink">{withoutNumber(s.title)}</h3>
+                  <p className="mt-0.5 text-xs text-muted">
                     {count(s.lessons.length, "lesson")} · {count(sectionNotes.length, "note")} · {count(sectionVideos.length, "video")}
                   </p>
                 </div>
-                <Icon name="chevron" className="h-5 w-5 shrink-0 text-gray-400 transition group-open:rotate-180" />
+                <Icon name="chevron" className="h-5 w-5 shrink-0 text-muted transition group-open:rotate-180" />
               </summary>
 
-              <div className="space-y-6 border-t border-gray-100 p-5">
+              <div className="space-y-6 border-t border-line p-5">
                 {/* Lessons */}
                 <div>
-                  <GroupHeading icon="lessons" title="Lessons" total={s.lessons.length} tint="bg-navy/5 text-navy" />
+                  <GroupHeading icon="lessons" title="Lessons" total={s.lessons.length} tint="bg-ink/5 text-ink" />
                   {s.lessons.length === 0 ? (
                     <Empty>No lessons in this section yet.</Empty>
                   ) : (
-                    <ol className="mt-2 divide-y divide-gray-100">
+                    <ol className="mt-2 divide-y divide-line">
                       {s.lessons.map((l, j) => (
                         <li key={l.id} className="flex flex-wrap items-start gap-x-3 py-2.5">
-                          <span className="mt-0.5 w-10 shrink-0 rounded-md bg-gray-100 py-0.5 text-center text-xs font-semibold text-gray-600">
+                          <span className="mt-0.5 w-10 shrink-0 rounded-md bg-subtle py-0.5 text-center text-xs font-semibold text-muted">
                             {i + 1}.{j + 1}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="font-medium text-navy">{l.title}</p>
-                            {l.description && <p className="line-clamp-2 text-sm text-gray-500">{l.description}</p>}
+                            <p className="font-medium text-ink">{l.title}</p>
+                            {l.description && <p className="line-clamp-2 text-sm text-muted">{l.description}</p>}
                           </div>
                           {lessonTools && <div className="shrink-0">{lessonTools(l.id)}</div>}
                           {canEditContent && (
@@ -158,12 +158,12 @@ export default function CourseView({
                   {sectionNotes.length === 0 ? (
                     <Empty>No notes uploaded yet.</Empty>
                   ) : (
-                    <ul className="mt-2 divide-y divide-gray-100">
+                    <ul className="mt-2 divide-y divide-line">
                       {sectionNotes.map((m) => (
                         <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                           <div className="min-w-0">
-                            <p className="font-medium text-navy">{m.title}</p>
-                            <p className="text-xs text-gray-500">
+                            <p className="font-medium text-ink">{m.title}</p>
+                            <p className="text-xs text-muted">
                               {m.fileName} · uploaded {formatIST(m.uploadedAt)}
                             </p>
                           </div>
@@ -198,7 +198,7 @@ export default function CourseView({
                 </div>
 
                 {canEditContent && (
-                  <div className="border-t border-gray-100 pt-4">
+                  <div className="border-t border-line pt-4">
                     <SectionEditor sectionId={s.id} title={s.title} />
                   </div>
                 )}
@@ -212,7 +212,7 @@ export default function CourseView({
   );
 }
 
-const smallButton = "rounded-lg border border-gray-300 px-3 py-1 text-xs font-semibold text-navy transition hover:border-accent hover:text-accent";
+const smallButton = "rounded-lg border border-line px-3 py-1 text-xs font-semibold text-ink transition hover:border-accent hover:text-accent";
 
 // "1 lesson", "3 lessons"
 function count(n: number, word: string) {
@@ -231,12 +231,12 @@ function GroupHeading({ icon, title, total, tint, large }: { icon: IconName; tit
       <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${tint}`}>
         <Icon name={icon} />
       </span>
-      <h3 className={large ? "text-lg font-bold text-navy" : "text-sm font-bold uppercase tracking-wide text-navy"}>{title}</h3>
-      <span className="rounded-full bg-gray-100 px-2 text-xs font-semibold text-gray-600">{total}</span>
+      <h3 className={large ? "text-lg font-bold text-ink" : "text-sm font-bold uppercase tracking-wide text-ink"}>{title}</h3>
+      <span className="rounded-full bg-subtle px-2 text-xs font-semibold text-muted">{total}</span>
     </div>
   );
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="mt-2 rounded-lg border border-dashed border-gray-200 px-3 py-2 text-sm text-gray-500">{children}</p>;
+  return <p className="mt-2 rounded-lg border border-dashed border-line px-3 py-2 text-sm text-muted">{children}</p>;
 }

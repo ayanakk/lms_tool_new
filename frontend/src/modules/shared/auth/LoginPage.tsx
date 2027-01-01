@@ -25,7 +25,7 @@ async function ContactLine() {
   if (!contactEmail) return null;
   return (
     <p className="mt-1">
-      Need help? <a href={`mailto:${contactEmail}`} className="font-semibold text-navy underline">{contactEmail}</a>
+      Need help? <a href={`mailto:${contactEmail}`} className="font-semibold text-ink underline">{contactEmail}</a>
     </p>
   );
 }
@@ -67,11 +67,11 @@ export default function LoginPage() {
           <p className="mt-4 text-balance text-base text-white/85">Your classes, notes, assignments and progress in one place.</p>
         </section>
 
-        <section className="w-full max-w-md border-t-4 border-accent bg-white px-6 py-6 shadow-2xl sm:px-10 lg:max-w-lg">
-          <h2 className="text-2xl font-bold text-navy">Student portal</h2>
-          <p className="mb-5 mt-1 text-gray-600">Sign in to continue learning.</p>
+        <section className="w-full max-w-md border-t-4 border-accent bg-surface px-6 py-6 shadow-2xl sm:px-10 lg:max-w-lg">
+          <h2 className="text-2xl font-bold text-ink">Student portal</h2>
+          <p className="mb-5 mt-1 text-muted">Sign in to continue learning.</p>
           <LoginForm />
-          <div className="mt-5 border-t border-gray-200 pt-4 text-center text-sm text-gray-500">
+          <div className="mt-5 border-t border-line pt-4 text-center text-sm text-muted">
             <p>For students, teachers and administrators.</p>
             <Suspense>
               <ContactLine />

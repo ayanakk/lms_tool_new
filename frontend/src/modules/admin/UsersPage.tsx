@@ -57,7 +57,7 @@ export default function UsersPage({ params }: { params: Params }) {
   return (
     <SiteAdminFrame crumbs={[{ label: "Users" }]}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-navy">Users</h2>
+        <h2 className="text-lg font-bold text-ink">Users</h2>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/admin/site-administration/bulk-upload"
@@ -81,15 +81,15 @@ export default function UsersPage({ params }: { params: Params }) {
       )}
 
       {/* Search and filters: a normal GET form, so it also works without JavaScript */}
-      <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-white p-4 shadow sm:grid-cols-2 lg:grid-cols-[1fr_10rem_10rem_auto]">
+      <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-surface p-4 shadow sm:grid-cols-2 lg:grid-cols-[1fr_10rem_10rem_auto]">
         <input type="hidden" name="sort" value={query.sort} />
         <input type="hidden" name="dir" value={query.dir} />
         <div>
-          <label htmlFor="q" className="mb-1 block text-xs font-semibold text-gray-600">Search name or email</label>
+          <label htmlFor="q" className="mb-1 block text-xs font-semibold text-muted">Search name or email</label>
           <input id="q" name="q" defaultValue={query.search} maxLength={100} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="role" className="mb-1 block text-xs font-semibold text-gray-600">Role</label>
+          <label htmlFor="role" className="mb-1 block text-xs font-semibold text-muted">Role</label>
           <select id="role" name="role" defaultValue={query.role} className={inputClass}>
             <option value="">All roles</option>
             <option value="admin">Admin</option>
@@ -98,7 +98,7 @@ export default function UsersPage({ params }: { params: Params }) {
           </select>
         </div>
         <div>
-          <label htmlFor="status" className="mb-1 block text-xs font-semibold text-gray-600">Status</label>
+          <label htmlFor="status" className="mb-1 block text-xs font-semibold text-muted">Status</label>
           <select id="status" name="status" defaultValue={query.status} className={inputClass}>
             <option value="">All</option>
             <option value="active">Active</option>
@@ -115,9 +115,9 @@ export default function UsersPage({ params }: { params: Params }) {
         </div>
       </form>
 
-      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-surface shadow">
         <table className="w-full min-w-[40rem] text-left text-sm">
-          <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
+          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
             <tr>
               {columns.map((c) => {
                 const active = query.sort === c.key;
@@ -134,18 +134,18 @@ export default function UsersPage({ params }: { params: Params }) {
               <th className="px-4 py-3"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-line">
             {users.map((u) => (
               <tr key={u.id}>
-                <td className="px-4 py-3 font-medium text-navy">
+                <td className="px-4 py-3 font-medium text-ink">
                   <Link href={`/admin/site-administration/users/${u.id}`} className="hover:text-accent hover:underline">
                     {u.name}
                   </Link>
                 </td>
-                <td className="px-4 py-3 text-gray-600">{u.email}</td>
+                <td className="px-4 py-3 text-muted">{u.email}</td>
                 <td className="px-4 py-3"><RoleBadge role={u.role} /></td>
                 <td className="px-4 py-3"><UserStatusBadge status={u.status} /></td>
-                <td className="whitespace-nowrap px-4 py-3 text-gray-600">{formatDateIST(u.createdAt)}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-muted">{formatDateIST(u.createdAt)}</td>
                 <td className="px-4 py-3 text-right">
                   <Link href={`/admin/site-administration/users/${u.id}`} className="font-semibold text-accent hover:underline">
                     Edit
@@ -155,7 +155,7 @@ export default function UsersPage({ params }: { params: Params }) {
             ))}
             {users.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={6} className="px-4 py-8 text-center text-muted">
                   {filtering ? "No users match your search or filters." : "There are no users yet."}
                 </td>
               </tr>
@@ -165,7 +165,7 @@ export default function UsersPage({ params }: { params: Params }) {
       </div>
 
       {/* Pagination */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
         <p>
           {total === 0 ? "No users" : `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total} users`}
         </p>
@@ -182,7 +182,7 @@ export default function UsersPage({ params }: { params: Params }) {
                 href={link(query, { page: String(n) })}
                 aria-current={n === page ? "page" : undefined}
                 className={`rounded-lg border px-3 py-1.5 font-semibold ${
-                  n === page ? "border-navy bg-navy text-white" : "border-gray-300 bg-white text-navy hover:bg-gray-50"
+                  n === page ? "border-primary bg-primary text-on-primary" : "border-line bg-surface text-ink hover:bg-subtle"
                 }`}
               >
                 {n}

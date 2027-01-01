@@ -23,7 +23,7 @@ export function PasswordField({
   const id = `field-${name}`;
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium text-navy">
+      <label htmlFor={id} className="mb-1 block text-sm font-medium text-ink">
         {label}
       </label>
       <div className="relative">
@@ -38,13 +38,13 @@ export function PasswordField({
         <button
           type="button"
           onClick={() => setShow(!show)}
-          className="absolute inset-y-0 right-3 text-sm font-medium text-gray-500 hover:text-navy"
+          className="absolute inset-y-0 right-3 text-sm font-medium text-muted hover:text-ink"
         >
           {show ? "Hide" : "Show"}
         </button>
       </div>
       {showRules && (
-        <p className="mt-1 text-xs text-gray-500">
+        <p className="mt-1 text-xs text-muted">
           At least 8 characters, with a digit, a lowercase letter, an uppercase letter and a special character.
         </p>
       )}
@@ -56,7 +56,7 @@ export function PasswordField({
 export function FormMessage({ state }: { state: ActionState }) {
   if (state.error)
     return (
-      <p role="alert" className="rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-accent-dark">
+      <p role="alert" className="rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-danger">
         {state.error}
       </p>
     );
@@ -90,8 +90,8 @@ export function PdfInput({ name = "file" }: { name?: string }) {
         }}
         className={fileInputClass}
       />
-      <p className="mt-1 text-xs text-gray-500">PDF only, up to 5 MB.</p>
-      {warning && <p className="text-xs font-semibold text-accent-dark">{warning}</p>}
+      <p className="mt-1 text-xs text-muted">PDF only, up to 5 MB.</p>
+      {warning && <p className="text-xs font-semibold text-danger">{warning}</p>}
     </div>
   );
 }
@@ -105,7 +105,7 @@ export function ActionPanel({ label, children, plus = true }: { label: string; c
         {plus && <Icon name="plus" />}
         {label}
       </summary>
-      <div className="mt-3 rounded-xl border border-gray-200 bg-gray-50 p-4">{children}</div>
+      <div className="mt-3 rounded-xl border border-line bg-subtle p-4">{children}</div>
     </details>
   );
 }

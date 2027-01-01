@@ -17,13 +17,13 @@ export default function AssignmentHeader({ user, course, assignment }: { user: U
           { label: assignment.title },
         ]}
       />
-      <h1 className="text-2xl font-bold text-navy">{assignment.title}</h1>
-      <p className="mt-1 text-sm text-gray-500">
+      <h1 className="text-2xl font-bold text-ink">{assignment.title}</h1>
+      <p className="mt-1 text-sm text-muted">
         Due {formatIST(assignment.dueAt)} · Maximum marks: {assignment.maxMarks}
       </p>
-      <div className="mt-4 rounded-2xl bg-white p-5 shadow">
-        <h2 className="text-sm font-bold uppercase tracking-wide text-gray-500">Instructions</h2>
-        <p className="mt-2 whitespace-pre-wrap text-navy">{assignment.instructions}</p>
+      <div className="mt-4 rounded-2xl bg-surface p-5 shadow">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-muted">Instructions</h2>
+        <p className="mt-2 whitespace-pre-wrap text-ink">{assignment.instructions}</p>
       </div>
     </>
   );

@@ -20,10 +20,10 @@ export default function VideoStats({
   const byStudent = new Map(progress.map((p) => [p.userId, p]));
   const watchedCount = students.filter((s) => byStudent.has(s.id)).length;
   return (
-    <div className="rounded-xl border border-gray-200 p-3">
+    <div className="rounded-xl border border-line p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="font-medium text-navy">{video.title}</p>
+          <p className="font-medium text-ink">{video.title}</p>
           <a href={`https://www.youtube.com/watch?v=${video.youtubeId}`} target="_blank" rel="noreferrer" className="text-xs font-semibold text-accent hover:underline">
             Open on YouTube
           </a>
@@ -31,15 +31,15 @@ export default function VideoStats({
         {actions}
       </div>
       <details className="mt-2">
-        <summary className="cursor-pointer text-sm font-semibold text-navy">
+        <summary className="cursor-pointer text-sm font-semibold text-ink">
           Student progress ({watchedCount} of {students.length} watched)
         </summary>
         {students.length === 0 ? (
-          <p className="mt-2 text-sm text-gray-500">No students are enrolled in this course.</p>
+          <p className="mt-2 text-sm text-muted">No students are enrolled in this course.</p>
         ) : (
           <div className="relative mt-2 overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-gray-500">
+              <thead className="text-xs uppercase tracking-wide text-muted">
                 <tr>
                   <th className="py-1 pr-3">Student</th>
                   <th className="py-1 pr-3">Plays</th>
@@ -48,12 +48,12 @@ export default function VideoStats({
                   <th className="py-1">Last watched</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-line">
                 {students.map((s) => {
                   const p = byStudent.get(s.id);
                   return (
                     <tr key={s.id}>
-                      <td className="py-1 pr-3 text-navy">{s.name}</td>
+                      <td className="py-1 pr-3 text-ink">{s.name}</td>
                       {p ? (
                         <>
                           <td className="py-1 pr-3">{p.plays}</td>
@@ -62,7 +62,7 @@ export default function VideoStats({
                           <td className="py-1">{formatIST(p.lastWatchedAt)}</td>
                         </>
                       ) : (
-                        <td colSpan={4} className="py-1 text-gray-500">
+                        <td colSpan={4} className="py-1 text-muted">
                           Not watched
                         </td>
                       )}

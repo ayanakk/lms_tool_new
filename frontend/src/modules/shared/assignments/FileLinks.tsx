@@ -4,7 +4,7 @@ import type { Submission } from "@/data/assignments";
 export default function FileLinks({ submission }: { submission: Submission }) {
   return (
     <div className="flex flex-wrap items-center gap-3 text-sm">
-      <span className="text-gray-600">{submission.fileName}</span>
+      <span className="text-muted">{submission.fileName}</span>
       <a href={`/files/submission/${submission.id}`} target="_blank" className="font-semibold text-accent hover:underline">
         View
       </a>

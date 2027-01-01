@@ -10,14 +10,14 @@ export default function CoursesAdminPage({ admin }: { admin: User }) {
   return (
     <SiteAdminFrame active="courses" crumbs={[{ label: "Courses" }]}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-navy">Courses</h2>
+        <h2 className="text-lg font-bold text-ink">Courses</h2>
         <Link href="/admin/site-administration/courses/new" className={buttonStyle("key")}>
           Add course
         </Link>
       </div>
-      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="mt-4 relative overflow-x-auto rounded-2xl bg-surface shadow">
         <table className="w-full min-w-[40rem] text-left text-sm">
-          <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
+          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3">Title</th>
               <th className="px-4 py-3">Category</th>
@@ -27,17 +27,17 @@ export default function CoursesAdminPage({ admin }: { admin: User }) {
               <th className="px-4 py-3"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-line">
             {courses.map((c) => (
               <tr key={c.id}>
-                <td className="px-4 py-3 font-medium text-navy">
+                <td className="px-4 py-3 font-medium text-ink">
                   <Link href={`/admin/site-administration/courses/${c.id}`} className="hover:text-accent hover:underline">{c.title}</Link>
                 </td>
-                <td className="px-4 py-3 text-gray-600">{c.category}</td>
-                <td className="px-4 py-3 text-gray-600">{c.teacherName}</td>
-                <td className="px-4 py-3 text-gray-600">{c.studentCount}</td>
+                <td className="px-4 py-3 text-muted">{c.category}</td>
+                <td className="px-4 py-3 text-muted">{c.teacherName}</td>
+                <td className="px-4 py-3 text-muted">{c.studentCount}</td>
                 <td className="px-4 py-3">
-                  <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${c.status === "active" ? "bg-green-100 text-green-800" : "bg-gray-200 text-gray-800"}`}>
+                  <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${c.status === "active" ? "bg-green-100 text-green-800" : "bg-subtle text-ink"}`}>
                     {c.status === "active" ? "Active" : "Hidden"}
                   </span>
                 </td>
@@ -47,7 +47,7 @@ export default function CoursesAdminPage({ admin }: { admin: User }) {
               </tr>
             ))}
             {courses.length === 0 && (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-gray-500">There are no courses yet.</td></tr>
+              <tr><td colSpan={6} className="px-4 py-8 text-center text-muted">There are no courses yet.</td></tr>
             )}
           </tbody>
         </table>

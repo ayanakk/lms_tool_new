@@ -9,15 +9,15 @@ export default function AnnouncementForm({ courses }: { courses: { id: number; t
   return (
     <form action={action} className="space-y-4">
       <div>
-        <label htmlFor="title" className="mb-1 block text-sm font-medium text-navy">Title</label>
+        <label htmlFor="title" className="mb-1 block text-sm font-medium text-ink">Title</label>
         <input id="title" name="title" required maxLength={120} defaultValue={v.title ?? ""} key={`t-${v.title ?? ""}`} className={inputClass} />
       </div>
       <div>
-        <label htmlFor="body" className="mb-1 block text-sm font-medium text-navy">Message</label>
+        <label htmlFor="body" className="mb-1 block text-sm font-medium text-ink">Message</label>
         <textarea id="body" name="body" required maxLength={2000} rows={4} defaultValue={v.body ?? ""} key={`b-${v.body ?? ""}`} className={inputClass} />
       </div>
       <div className="sm:w-1/2">
-        <label htmlFor="audience" className="mb-1 block text-sm font-medium text-navy">Who should see it</label>
+        <label htmlFor="audience" className="mb-1 block text-sm font-medium text-ink">Who should see it</label>
         <select id="audience" name="audience" defaultValue={v.audience ?? "all"} key={`a-${v.audience ?? ""}`} className={inputClass}>
           <option value="all">Everyone</option>
           <optgroup label="A role">

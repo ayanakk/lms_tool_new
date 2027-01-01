@@ -34,21 +34,21 @@ export default function ProfileForm({
             if (f.type === "photo") return null;
             return (
               <div key={f.name}>
-                <p className="mb-1 text-sm font-medium text-navy">{f.label}</p>
-                <p className="min-h-[2.5rem] rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-700">{f.value || "Not given"}</p>
+                <p className="mb-1 text-sm font-medium text-ink">{f.label}</p>
+                <p className="min-h-[2.5rem] rounded-lg bg-subtle px-3 py-2 text-sm text-ink">{f.value || "Not given"}</p>
               </div>
             );
           }
           const common = { id: `${section}-${f.name}`, name: f.name, className: inputClass, defaultValue: typed[f.name] ?? f.value };
           return (
             <div key={f.name} className={f.type === "textarea" || f.type === "photo" ? "sm:col-span-2" : ""}>
-              <label htmlFor={common.id} className="mb-1 block text-sm font-medium text-navy">{f.label} (optional)</label>
+              <label htmlFor={common.id} className="mb-1 block text-sm font-medium text-ink">{f.label} (optional)</label>
               {f.type === "textarea" ? (
                 <textarea {...common} rows={3} maxLength={f.maxLength} />
               ) : f.type === "photo" ? (
                 <>
                   <input id={common.id} name="photo" type="file" accept="image/jpeg,image/png" className={fileInputClass} />
-                  <p className="mt-1 text-xs text-gray-500">JPG or PNG, up to 2 MB. Choosing a new photo replaces the old one.</p>
+                  <p className="mt-1 text-xs text-muted">JPG or PNG, up to 2 MB. Choosing a new photo replaces the old one.</p>
                 </>
               ) : (
                 <input {...common} type={f.type} maxLength={f.maxLength} step={f.step} min={f.min} max={f.max} />

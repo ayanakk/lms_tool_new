@@ -54,33 +54,33 @@ export default function UserForm({
       <input type="hidden" name="confirmed" ref={confirmed} defaultValue="" />
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="firstName" className="mb-1 block text-sm font-medium text-navy">First name</label>
+          <label htmlFor="firstName" className="mb-1 block text-sm font-medium text-ink">First name</label>
           <input id="firstName" name="firstName" required maxLength={50} defaultValue={value("firstName", user?.firstName ?? "")} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="lastName" className="mb-1 block text-sm font-medium text-navy">Last name</label>
+          <label htmlFor="lastName" className="mb-1 block text-sm font-medium text-ink">Last name</label>
           <input id="lastName" name="lastName" required maxLength={50} defaultValue={value("lastName", user?.lastName ?? "")} className={inputClass} />
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="email" className="mb-1 block text-sm font-medium text-navy">Email</label>
+          <label htmlFor="email" className="mb-1 block text-sm font-medium text-ink">Email</label>
           <input id="email" name="email" type="email" required maxLength={254} defaultValue={value("email", user?.email ?? "")} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="phone" className="mb-1 block text-sm font-medium text-navy">Phone (optional)</label>
+          <label htmlFor="phone" className="mb-1 block text-sm font-medium text-ink">Phone (optional)</label>
           <input id="phone" name="phone" type="tel" maxLength={20} defaultValue={value("phone", user?.phone ?? "")} className={inputClass} />
         </div>
       </div>
 
       {editing ? (
-        <p className="text-sm text-gray-600">
-          Role: <span className="font-semibold capitalize text-navy">{user.role}</span> (the role cannot be changed after the user is created)
+        <p className="text-sm text-muted">
+          Role: <span className="font-semibold capitalize text-ink">{user.role}</span> (the role cannot be changed after the user is created)
         </p>
       ) : (
         <>
           <div className="sm:w-1/2 sm:pr-2">
-            <label htmlFor="role" className="mb-1 block text-sm font-medium text-navy">Role</label>
+            <label htmlFor="role" className="mb-1 block text-sm font-medium text-ink">Role</label>
             {/* The role is sent from the hidden input (state): a form action resets the visible fields, so this select is for display only. */}
             <input type="hidden" name="role" value={role} />
             <select id="role" key={resetKey} required value={role} onChange={(e) => { setRole(e.target.value); setSelected([]); setConfirming(false); }} className={inputClass}>
@@ -93,10 +93,10 @@ export default function UserForm({
             <PasswordField name="password" label="Password" />
           </div>
           <div className="space-y-2">
-            <label className="flex items-center gap-2 text-sm text-navy">
+            <label className="flex items-center gap-2 text-sm text-ink">
               <input type="checkbox" name="suspended" key={`s-${v.suspended ?? ""}`} defaultChecked={v.suspended === "on"} className={checkboxClass} /> Suspended (the user cannot log in)
             </label>
-            <label className="flex items-center gap-2 text-sm text-navy">
+            <label className="flex items-center gap-2 text-sm text-ink">
               <input type="checkbox" name="forcePasswordChange" key={`f-${v.forcePasswordChange ?? ""}`} defaultChecked={v.forcePasswordChange === "on"} className={checkboxClass} /> Force password change (the user must choose a new password at the next login)
             </label>
           </div>
@@ -118,8 +118,8 @@ export default function UserForm({
 
       {confirming && messages.length > 0 && (
         <div role="alertdialog" aria-label="Please confirm" className="rounded-lg border border-accent/40 bg-accent/5 p-4">
-          <p className="text-sm font-semibold text-navy">Please confirm:</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-navy">
+          <p className="text-sm font-semibold text-ink">Please confirm:</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink">
             {messages.map((m) => <li key={m}>{m}</li>)}
           </ul>
           <div className="mt-3 flex gap-3">

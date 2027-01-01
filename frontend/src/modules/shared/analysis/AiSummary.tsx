@@ -11,26 +11,26 @@ export default function AiSummary({ studentId, analysis, filters }: { studentId:
   const notEnough = analysis.result.status === "Not Enough Data";
 
   return (
-    <section className="mt-4 rounded-2xl bg-white p-5 shadow">
-      <h2 className="text-lg font-bold text-navy">AI summary and revision suggestions</h2>
+    <section className="mt-4 rounded-2xl bg-surface p-5 shadow">
+      <h2 className="text-lg font-bold text-ink">AI summary and revision suggestions</h2>
       {!configured ? (
-        <p className="mt-2 text-sm text-gray-600">AI summary is not available yet.</p>
+        <p className="mt-2 text-sm text-muted">AI summary is not available yet.</p>
       ) : notEnough ? (
-        <p className="mt-2 text-sm text-gray-600">There is not enough recorded work yet for a summary.</p>
+        <p className="mt-2 text-sm text-muted">There is not enough recorded work yet for a summary.</p>
       ) : (
         <>
           {stored ? (
             <>
-              <p className="mt-2 whitespace-pre-wrap text-sm text-navy">{stored.summary}</p>
-              <p className="mt-2 text-xs text-gray-500">
+              <p className="mt-2 whitespace-pre-wrap text-sm text-ink">{stored.summary}</p>
+              <p className="mt-2 text-xs text-muted">
                 Written by an AI model ({stored.model}) on {formatIST(stored.createdAt)} from the figures on this page as they were then. It can make mistakes.
               </p>
             </>
           ) : (
-            <p className="mt-2 text-sm text-gray-600">No summary has been made yet.</p>
+            <p className="mt-2 text-sm text-muted">No summary has been made yet.</p>
           )}
           <GenerateSummaryForm studentId={studentId} course={filters.courseId} from={filters.from} to={filters.to} label={stored ? "Make a new summary" : "Create AI summary"} />
-          <p className="mt-2 text-xs text-gray-400">Only the recorded figures on this page are sent to the AI service: no names, no email addresses.</p>
+          <p className="mt-2 text-xs text-muted">Only the recorded figures on this page are sent to the AI service: no names, no email addresses.</p>
         </>
       )}
     </section>

@@ -22,9 +22,9 @@ export default function EditUserPage({
   return (
     <SiteAdminFrame crumbs={[{ label: "Users", href: "/admin/site-administration/users" }, { label: target.name }]}>
       <div className="space-y-4">
-        <section className="rounded-2xl bg-white p-5 shadow">
-          <h2 className="text-lg font-bold text-navy">{target.name}</h2>
-          <p className="mb-4 text-sm text-gray-500">
+        <section className="rounded-2xl bg-surface p-5 shadow">
+          <h2 className="text-lg font-bold text-ink">{target.name}</h2>
+          <p className="mb-4 text-sm text-muted">
             Created {formatDateIST(target.createdAt)}
             {target.role === "student" && (
               <> · <Link href={`/students/${target.id}`} className="font-semibold text-accent hover:underline">Open student profile (photo, parents, education, marks)</Link></>
@@ -33,14 +33,14 @@ export default function EditUserPage({
           <UserForm user={target} courses={courses} assignedCourseIds={assignedCourseIds} />
         </section>
 
-        <section className="rounded-2xl bg-white p-5 shadow">
-          <h2 className="mb-4 text-lg font-bold text-navy">Reset password</h2>
+        <section className="rounded-2xl bg-surface p-5 shadow">
+          <h2 className="mb-4 text-lg font-bold text-ink">Reset password</h2>
           <ResetPasswordForm userId={target.id} />
         </section>
 
-        <section className="rounded-2xl bg-white p-5 shadow">
+        <section className="rounded-2xl bg-surface p-5 shadow">
           <div className="mb-4 flex items-center gap-3">
-            <h2 className="text-lg font-bold text-navy">Account status</h2>
+            <h2 className="text-lg font-bold text-ink">Account status</h2>
             <UserStatusBadge status={target.status} />
           </div>
           <StatusForm userId={target.id} userName={target.name} status={target.status} isSelf={target.id === adminId} />

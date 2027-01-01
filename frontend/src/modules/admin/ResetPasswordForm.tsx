@@ -11,7 +11,7 @@ export default function ResetPasswordForm({ userId }: { userId: string }) {
       <div className="sm:w-1/2 sm:pr-2">
         <PasswordField name="password" label="New password" />
       </div>
-      <label className="flex items-center gap-2 text-sm text-navy">
+      <label className="flex items-center gap-2 text-sm text-ink">
         <input type="checkbox" name="forcePasswordChange" defaultChecked className={checkboxClass} /> Force password change at the next login
       </label>
       <FormMessage state={state} />

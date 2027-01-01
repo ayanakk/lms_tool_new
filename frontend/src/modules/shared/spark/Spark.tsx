@@ -45,7 +45,7 @@ export default function Spark({ className = "" }: { className?: string }) {
           <div
             role="dialog"
             aria-label="Spark, your Éclat study assistant"
-            className="fixed inset-x-0 bottom-0 z-50 flex h-[80dvh] flex-col border-t-4 border-accent bg-white text-left shadow-2xl sm:absolute sm:inset-x-auto sm:bottom-full sm:right-0 sm:mb-3 sm:h-[min(32rem,calc(100dvh-6rem))] sm:w-96"
+            className="fixed inset-x-0 bottom-0 z-50 flex h-[80dvh] flex-col border-t-4 border-accent bg-surface text-left shadow-2xl sm:absolute sm:inset-x-auto sm:bottom-full sm:right-0 sm:mb-3 sm:h-[min(32rem,calc(100dvh-6rem))] sm:w-96"
           >
             <div className="flex items-center justify-between gap-3 bg-navy px-4 py-3 text-white">
               <h2 className="text-sm font-bold">Spark, your Éclat study assistant</h2>
@@ -59,7 +59,7 @@ export default function Spark({ className = "" }: { className?: string }) {
                 <p
                   key={i}
                   data-you={m.from === "you" ? true : undefined}
-                  className={`w-fit max-w-[85%] px-3 py-2 ${m.from === "you" ? "ml-auto bg-navy text-white" : "bg-gray-100 text-navy"}`}
+                  className={`w-fit max-w-[85%] px-3 py-2 ${m.from === "you" ? "ml-auto bg-primary text-on-primary" : "bg-subtle text-ink"}`}
                 >
                   {m.text}
                 </p>
@@ -70,7 +70,7 @@ export default function Spark({ className = "" }: { className?: string }) {
                     key={t.question}
                     type="button"
                     onClick={() => ask(t.question)}
-                    className="border border-gray-300 px-3 py-1.5 text-left text-xs font-semibold text-navy hover:border-accent hover:text-accent"
+                    className="border border-line px-3 py-1.5 text-left text-xs font-semibold text-ink hover:border-accent hover:text-accent"
                   >
                     {t.question}
                   </button>
@@ -83,7 +83,7 @@ export default function Spark({ className = "" }: { className?: string }) {
                 e.preventDefault();
                 ask(typed);
               }}
-              className="flex gap-2 border-t border-gray-200 p-3"
+              className="flex gap-2 border-t border-line p-3"
             >
               <input
                 ref={input}
@@ -92,9 +92,9 @@ export default function Spark({ className = "" }: { className?: string }) {
                 aria-label="Type your question"
                 placeholder="Type your question"
                 maxLength={200}
-                className="min-w-0 flex-1 border border-gray-300 px-3 py-2 text-base text-navy outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 sm:text-sm"
+                className="min-w-0 flex-1 border border-line px-3 py-2 text-base text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 sm:text-sm"
               />
-              <button className="bg-navy px-4 text-sm font-semibold text-white hover:bg-navy/90">Send</button>
+              <button className="bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary/90">Send</button>
             </form>
           </div>
         )}
@@ -105,7 +105,7 @@ export default function Spark({ className = "" }: { className?: string }) {
           onClick={() => (open ? close() : setOpen(true))}
           aria-label={open ? "Close Spark" : "Open Spark, your study assistant"}
           aria-expanded={open}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-navy text-white shadow-lg transition hover:bg-navy/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary shadow-lg transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
         >
           <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z" />

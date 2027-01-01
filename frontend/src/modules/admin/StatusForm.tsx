@@ -8,7 +8,7 @@ export default function StatusForm({ userId, userName, status, isSelf }: { userI
   const [state, action, pending] = useActionState(setStatusAction, {});
 
   if (isSelf) {
-    return <p className="text-sm text-gray-600">This is your own account, so it cannot be suspended.</p>;
+    return <p className="text-sm text-muted">This is your own account, so it cannot be suspended.</p>;
   }
 
   return (
@@ -17,7 +17,7 @@ export default function StatusForm({ userId, userName, status, isSelf }: { userI
       {status === "suspended" ? (
         <>
           <input type="hidden" name="status" value="active" />
-          <p className="text-sm text-gray-600">This user is suspended and cannot log in.</p>
+          <p className="text-sm text-muted">This user is suspended and cannot log in.</p>
           <button disabled={pending} className={buttonClass}>
             {pending ? "Saving..." : "Reactivate user"}
           </button>
@@ -25,9 +25,9 @@ export default function StatusForm({ userId, userName, status, isSelf }: { userI
       ) : (
         <>
           <input type="hidden" name="status" value="suspended" />
-          <details className="rounded-lg border border-gray-300 p-3">
-            <summary className="cursor-pointer text-sm font-semibold text-navy">Suspend user...</summary>
-            <p className="mt-3 text-sm text-navy">
+          <details className="rounded-lg border border-line p-3">
+            <summary className="cursor-pointer text-sm font-semibold text-ink">Suspend user...</summary>
+            <p className="mt-3 text-sm text-ink">
               Suspend <strong>{userName}</strong>? They will be logged out straight away and cannot log in until you reactivate them.
             </p>
             <button disabled={pending} className={`${buttonClass} mt-3`}>

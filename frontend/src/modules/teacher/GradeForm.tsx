@@ -21,11 +21,11 @@ export default function GradeForm({
       <input type="hidden" name="submissionId" value={submissionId} />
       <div className="grid gap-3 sm:grid-cols-[10rem_1fr]">
         <div>
-          <label className="mb-1 block text-sm font-medium text-navy">Marks (0 to {maxMarks})</label>
+          <label className="mb-1 block text-sm font-medium text-ink">Marks (0 to {maxMarks})</label>
           <input name="marks" type="number" min={0} max={maxMarks} step="any" required defaultValue={marks ?? ""} className={inputClass} />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-navy">Feedback (optional)</label>
+          <label className="mb-1 block text-sm font-medium text-ink">Feedback (optional)</label>
           <textarea name="feedback" rows={2} maxLength={2000} defaultValue={feedback ?? ""} className={inputClass} />
         </div>
       </div>

@@ -15,7 +15,7 @@ export default function MyMarks({ user }: { user: User }) {
   return (
     <>
       <Breadcrumbs items={[{ label: "Dashboard", href: dashboardPath(user.role) }, { label: "My progress" }]} />
-      <h1 className="text-2xl font-bold text-navy">My progress</h1>
+      <h1 className="text-2xl font-bold text-ink">My progress</h1>
       <ProfileTabs viewer={user} studentId={user.id} active="marks" />
       <MarksTab courses={courses} assignments={listAssignmentMarks(user.id, ids)} exams={listExamMarks(user.id, ids)} />
     </>

@@ -22,25 +22,25 @@ export default function CourseManagePage({ course, search, created }: { course: 
         </p>
       )}
       <div className="space-y-4">
-        <section className="rounded-2xl bg-white p-5 shadow">
+        <section className="rounded-2xl bg-surface p-5 shadow">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-navy">Course details</h2>
+            <h2 className="text-lg font-bold text-ink">Course details</h2>
             <Link href={`/courses/${course.id}`} className="text-sm font-semibold text-accent hover:underline">Open course page →</Link>
           </div>
           <CourseForm course={course} categories={listCategories()} />
         </section>
 
-        <section className="rounded-2xl bg-white p-5 shadow">
-          <h2 className="mb-4 text-lg font-bold text-navy">Teacher</h2>
+        <section className="rounded-2xl bg-surface p-5 shadow">
+          <h2 className="mb-4 text-lg font-bold text-ink">Teacher</h2>
           <TeacherForm courseId={course.id} teacherId={course.teacherId} teachers={listActiveTeachers()} />
         </section>
 
-        <section className="rounded-2xl bg-white p-5 shadow">
-          <h2 className="text-lg font-bold text-navy">Enrol students</h2>
+        <section className="rounded-2xl bg-surface p-5 shadow">
+          <h2 className="text-lg font-bold text-ink">Enrol students</h2>
           <form method="get" className="mt-3 flex flex-wrap items-end gap-3">
             <div className="min-w-[14rem] flex-1 sm:max-w-sm">
-              <label htmlFor="q" className="mb-1 block text-xs font-semibold text-gray-600">Search name or email</label>
-              <input id="q" name="q" defaultValue={search} maxLength={100} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-navy outline-none focus:border-accent focus:ring-2 focus:ring-accent/30" />
+              <label htmlFor="q" className="mb-1 block text-xs font-semibold text-muted">Search name or email</label>
+              <input id="q" name="q" defaultValue={search} maxLength={100} className="w-full rounded-lg border border-line px-3 py-2 text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30" />
             </div>
             <button className={buttonClass}>Search</button>
             {search && <Link href={base} className="py-2 text-sm font-semibold text-accent hover:underline">Clear</Link>}
@@ -57,9 +57,9 @@ export default function CourseManagePage({ course, search, created }: { course: 
           </div>
         </section>
 
-        <section className="rounded-2xl bg-white p-5 shadow">
-          <h2 className="text-lg font-bold text-navy">Enrolled students ({enrolled.length})</h2>
-          <p className="mb-3 text-sm text-gray-500">Removing a student keeps their submissions and grades.</p>
+        <section className="rounded-2xl bg-surface p-5 shadow">
+          <h2 className="text-lg font-bold text-ink">Enrolled students ({enrolled.length})</h2>
+          <p className="mb-3 text-sm text-muted">Removing a student keeps their submissions and grades.</p>
           <Picker
             action={removeStudentsAction}
             hidden={{ courseId: String(course.id) }}

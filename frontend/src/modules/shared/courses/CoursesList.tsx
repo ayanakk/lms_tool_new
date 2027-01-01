@@ -31,19 +31,19 @@ export default function CoursesList({
   return (
     <>
       <Breadcrumbs items={[{ label: "Dashboard", href: dashboardPath(user.role) }, { label: title }]} />
-      <h1 className="text-2xl font-bold text-navy">{title}</h1>
+      <h1 className="text-2xl font-bold text-ink">{title}</h1>
 
       {showFilter && (
         // A normal GET form, so it also works without JavaScript
-        <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-white p-4 shadow sm:grid-cols-[1fr_12rem_auto]">
+        <form method="get" className="mt-4 grid gap-3 rounded-2xl bg-surface p-4 shadow sm:grid-cols-[1fr_12rem_auto]">
           <div>
-            <label htmlFor="q" className="mb-1 block text-xs font-semibold text-gray-600">
+            <label htmlFor="q" className="mb-1 block text-xs font-semibold text-muted">
               {user.role === "admin" ? "Search title or teacher" : "Search course title"}
             </label>
             <input id="q" name="q" defaultValue={search} maxLength={100} className={inputClass} />
           </div>
           <div>
-            <label htmlFor="category" className="mb-1 block text-xs font-semibold text-gray-600">Category</label>
+            <label htmlFor="category" className="mb-1 block text-xs font-semibold text-muted">Category</label>
             <select id="category" name="category" defaultValue={category} className={inputClass}>
               <option value="">All categories</option>
               {listCategories().map((c) => (
@@ -61,7 +61,7 @@ export default function CoursesList({
       )}
 
       {courses.length === 0 ? (
-        <p className="mt-6 rounded-2xl bg-white p-6 text-gray-600 shadow">
+        <p className="mt-6 rounded-2xl bg-surface p-6 text-muted shadow">
           {filtering
             ? "No courses match your search or filter."
             : user.role === "student"
@@ -71,27 +71,27 @@ export default function CoursesList({
       ) : (
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {courses.map((c) => (
-            <div key={c.id} className="flex flex-col rounded-2xl border-t-4 border-accent bg-white p-5 shadow">
+            <div key={c.id} className="flex flex-col rounded-2xl border-t-4 border-accent bg-surface p-5 shadow">
               <div className="flex flex-wrap gap-2">
-                <span className="w-fit rounded-full bg-orange/15 px-3 py-0.5 text-xs font-semibold text-accent-dark">
+                <span className="w-fit rounded-full bg-orange/15 px-3 py-0.5 text-xs font-semibold text-danger">
                   {c.category}
                 </span>
                 {c.status === "hidden" && (
-                  <span className="w-fit rounded-full bg-gray-200 px-3 py-0.5 text-xs font-semibold text-gray-800">
+                  <span className="w-fit rounded-full bg-subtle px-3 py-0.5 text-xs font-semibold text-ink">
                     Hidden from students
                   </span>
                 )}
               </div>
               <div className="mt-3 flex items-center gap-3">
                 <CourseBadge title={c.title} size={56} />
-                <h2 className="min-w-0 break-words text-xl font-bold text-navy">{c.title}</h2>
+                <h2 className="min-w-0 break-words text-xl font-bold text-ink">{c.title}</h2>
               </div>
-              <p className="mt-1 flex-1 text-sm text-gray-600">{c.description}</p>
-              <p className="mt-4 text-sm text-gray-500">
+              <p className="mt-1 flex-1 text-sm text-muted">{c.description}</p>
+              <p className="mt-4 text-sm text-muted">
                 {c.sectionCount} sections · {c.lessonCount} lessons
                 {user.role !== "student" && ` · ${c.studentCount} students`}
               </p>
-              {user.role !== "teacher" && <p className="text-sm text-gray-500">Teacher: {c.teacherName}</p>}
+              {user.role !== "teacher" && <p className="text-sm text-muted">Teacher: {c.teacherName}</p>}
               <div className="mt-4 flex gap-2">
                 <Link
                   href={`/courses/${c.id}`}
@@ -112,7 +112,7 @@ export default function CoursesList({
           ))}
         </div>
       )}
-      <p className="mt-6 text-xs text-gray-400">Demo courses.</p>
+      <p className="mt-6 text-xs text-muted">Demo courses.</p>
     </>
   );
 }

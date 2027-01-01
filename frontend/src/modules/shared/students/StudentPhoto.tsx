@@ -3,7 +3,7 @@ export default function StudentPhoto({ studentId, name, hasPhoto, size = 80 }: {
   const style = { width: size, height: size };
   if (!hasPhoto) {
     return (
-      <span style={style} className="flex shrink-0 items-center justify-center rounded-full bg-navy text-xl font-bold text-white" aria-hidden="true">
+      <span style={style} className="flex shrink-0 items-center justify-center rounded-full bg-primary text-xl font-bold text-on-primary" aria-hidden="true">
         {name.replace(/^\[DEMO\]\s*/, "").trim().charAt(0).toUpperCase() || "?"}
       </span>
     );

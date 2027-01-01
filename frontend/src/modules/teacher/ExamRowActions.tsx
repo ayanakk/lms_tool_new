@@ -14,7 +14,7 @@ export default function ExamRowActions({ exam }: { exam: ExamMark }) {
       <div className="flex items-center gap-3">
         <details>
           <summary className={`${buttonStyle("normal", true)} cursor-pointer list-none`}>Edit</summary>
-          <div className="mt-1 min-w-[20rem] rounded-xl border border-gray-200 bg-gray-50 p-3">
+          <div className="mt-1 min-w-[20rem] rounded-xl border border-line bg-subtle p-3">
             <ExamMarkForm studentId={exam.studentId} courses={[]} exam={exam} />
           </div>
         </details>

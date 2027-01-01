@@ -29,7 +29,7 @@ export default function BulkUploadForm({ targets }: { targets: { value: string; 
     <form action={action} className="space-y-4">
       <input type="hidden" name="csv" value={csv} />
       <div>
-        <label htmlFor="file" className="mb-1 block text-sm font-medium text-navy">CSV file</label>
+        <label htmlFor="file" className="mb-1 block text-sm font-medium text-ink">CSV file</label>
         <input
           id="file"
           type="file"
@@ -37,11 +37,11 @@ export default function BulkUploadForm({ targets }: { targets: { value: string; 
           onChange={(e) => chooseFile(e.target.files?.[0])}
           className={fileInputClass}
         />
-        {fileName && <p className="mt-1 text-xs text-gray-500">Chosen: {fileName}</p>}
-        {tooBig && <p className="mt-1 text-xs font-semibold text-accent-dark">This file is too large (up to 100 KB).</p>}
+        {fileName && <p className="mt-1 text-xs text-muted">Chosen: {fileName}</p>}
+        {tooBig && <p className="mt-1 text-xs font-semibold text-danger">This file is too large (up to 100 KB).</p>}
       </div>
       <div className="sm:w-1/2">
-        <label htmlFor="target" className="mb-1 block text-sm font-medium text-navy">Enrol the new students in (optional)</label>
+        <label htmlFor="target" className="mb-1 block text-sm font-medium text-ink">Enrol the new students in (optional)</label>
         {/* The value is sent from the hidden input (state). A form action resets the visible fields, so they are only for display. */}
         <input type="hidden" name="target" value={target} />
         <select id="target" key={`${pending}-${state.checked ?? ""}-${state.success ?? ""}`} value={target} onChange={(e) => setTarget(e.target.value)} className={inputClass}>
@@ -54,24 +54,24 @@ export default function BulkUploadForm({ targets }: { targets: { value: string; 
 
       {rows && (
         <div>
-          <p className="mb-2 text-sm font-semibold text-navy">
+          <p className="mb-2 text-sm font-semibold text-ink">
             {rows.length} row{rows.length === 1 ? "" : "s"} checked: {rows.length - errorCount} fine, {errorCount} with errors.
           </p>
-          <div className="relative overflow-x-auto rounded-lg border border-gray-200">
+          <div className="relative overflow-x-auto rounded-lg border border-line">
             <table className="w-full min-w-[44rem] text-left text-sm">
-              <thead className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
+              <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
                 <tr><th className="px-3 py-2">Line</th><th className="px-3 py-2">Name</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Phone</th><th className="px-3 py-2">Courses</th><th className="px-3 py-2">Check</th></tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-line">
                 {rows.map((r) => (
                   <tr key={r.line} className={r.errors.length ? "bg-accent/5" : ""}>
-                    <td className="px-3 py-2 text-gray-500">{r.line}</td>
-                    <td className="px-3 py-2 text-navy">{r.firstName} {r.lastName}</td>
-                    <td className="px-3 py-2 text-gray-600">{r.email}</td>
-                    <td className="px-3 py-2 text-gray-600">{r.phone}</td>
-                    <td className="px-3 py-2 text-gray-600">{r.courses.join(", ")}</td>
+                    <td className="px-3 py-2 text-muted">{r.line}</td>
+                    <td className="px-3 py-2 text-ink">{r.firstName} {r.lastName}</td>
+                    <td className="px-3 py-2 text-muted">{r.email}</td>
+                    <td className="px-3 py-2 text-muted">{r.phone}</td>
+                    <td className="px-3 py-2 text-muted">{r.courses.join(", ")}</td>
                     <td className="px-3 py-2">
-                      {r.errors.length ? <span className="font-semibold text-accent-dark">{r.errors.join(" ")}</span> : <span className="text-green-800">OK</span>}
+                      {r.errors.length ? <span className="font-semibold text-danger">{r.errors.join(" ")}</span> : <span className="text-green-800">OK</span>}
                     </td>
                   </tr>
                 ))}

@@ -13,7 +13,7 @@ export default function SubmitForm({ assignmentId, hasSubmitted }: { assignmentI
   return (
     <form ref={form} action={action} className="mt-4 space-y-3">
       <input type="hidden" name="assignmentId" value={assignmentId} />
-      <p className="text-sm font-medium text-navy">
+      <p className="text-sm font-medium text-ink">
         {hasSubmitted ? "Replace your file (allowed until it is graded)" : "Upload your answer as a PDF"}
       </p>
       <PdfInput />
