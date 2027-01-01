@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { getTeacherSubmissions, listAssignments, type TeacherSubmission } from "@/data/assignments";
 import { getCoursesForUser, listCourseStudents } from "@/data/courses";
 import type { User } from "@/data/users";
+import CourseBadge from "@/modules/shared/components/CourseBadge";
 import Icon, { type IconName } from "@/modules/shared/components/icons";
 import Initials from "@/modules/shared/components/Initials";
 import { formatIST, greetingFor } from "@/modules/shared/lib/dates";
@@ -89,14 +90,10 @@ export default function TeacherDashboard({ user }: { user: User }) {
             <Empty>No courses are assigned to you yet. Please contact your admin.</Empty>
           ) : (
             <ul className="divide-y divide-gray-100">
-              {courses.map((c, i) => (
+              {courses.map((c) => (
                 <li key={c.id}>
                   <Link href={`/courses/${c.id}`} className="flex items-center gap-3 py-2 hover:bg-gray-50">
-                    <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 flex-col items-center justify-center overflow-hidden rounded-lg text-center text-xs font-bold leading-tight ${i % 2 ? amber : blue}`}>
-                      {c.title.split(/\s+/).slice(0, 2).map((word, j) => (
-                        <span key={j} className="max-w-full truncate px-1">{word}</span>
-                      ))}
-                    </span>
+                    <CourseBadge title={c.title} size={44} />
                     <span className="min-w-0 flex-1 break-words">
                       <span className="block text-sm font-semibold text-navy">{c.title}</span>
                       <span className="block text-xs text-gray-500">

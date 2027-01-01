@@ -8,6 +8,7 @@ import { listLiveClasses } from "@/data/liveClasses";
 import { completedLessonIds } from "@/data/progress";
 import type { User } from "@/data/users";
 import { analyse } from "@/modules/shared/analysis/access";
+import CourseBadge from "@/modules/shared/components/CourseBadge";
 import Icon, { type IconName } from "@/modules/shared/components/icons";
 import { formatDateIST, todayIST } from "@/modules/shared/lib/dates";
 import JoinButton from "@/modules/shared/live/JoinButton";
@@ -144,8 +145,13 @@ export default function StudentDashboard({ user }: { user: User }) {
               {courses.map((c, i) => (
                 <Link key={c.course.id} href={`/courses/${c.course.id}`} className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-md">
                   <div className={`break-words p-4 text-white ${i % 2 ? "bg-navy/90" : "bg-accent-dark"}`}>
-                    <h2 className="text-lg font-bold">{c.course.title}</h2>
-                    <p className="text-sm text-white/80">{c.course.teacherName}</p>
+                    <div className="flex items-center gap-3">
+                      <CourseBadge title={c.course.title} />
+                      <div className="min-w-0">
+                        <h2 className="text-lg font-bold">{c.course.title}</h2>
+                        <p className="text-sm text-white/80">{c.course.teacherName}</p>
+                      </div>
+                    </div>
                   </div>
                   <div className="p-4">
                     <p className="text-xs text-gray-500">Next lesson</p>

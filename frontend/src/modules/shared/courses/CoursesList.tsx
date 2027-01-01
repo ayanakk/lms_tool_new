@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCoursesForUser, listCategories } from "@/data/courses";
 import type { User } from "@/data/users";
 import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
+import CourseBadge from "@/modules/shared/components/CourseBadge";
 import { buttonClass, buttonStyle, inputClass } from "@/modules/shared/components/formStyles";
 import { dashboardPath } from "@/modules/shared/lib/session";
 
@@ -81,7 +82,10 @@ export default function CoursesList({
                   </span>
                 )}
               </div>
-              <h2 className="mt-3 text-xl font-bold text-navy">{c.title}</h2>
+              <div className="mt-3 flex items-center gap-3">
+                <CourseBadge title={c.title} size={56} />
+                <h2 className="min-w-0 break-words text-xl font-bold text-navy">{c.title}</h2>
+              </div>
               <p className="mt-1 flex-1 text-sm text-gray-600">{c.description}</p>
               <p className="mt-4 text-sm text-gray-500">
                 {c.sectionCount} sections · {c.lessonCount} lessons

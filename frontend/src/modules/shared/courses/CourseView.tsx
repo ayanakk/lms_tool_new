@@ -7,6 +7,7 @@ import { listMaterials } from "@/data/materials";
 import { listVideos, type Video } from "@/data/videos";
 import type { User } from "@/data/users";
 import Breadcrumbs from "@/modules/shared/components/Breadcrumbs";
+import CourseBadge from "@/modules/shared/components/CourseBadge";
 import { AddLessonForm, AddSectionForm, LessonEditor, SectionEditor } from "./ContentForms";
 import Icon, { type IconName } from "@/modules/shared/components/icons";
 import StatusBadge from "@/modules/shared/components/StatusBadge";
@@ -63,7 +64,10 @@ export default function CourseView({
       {/* Course header */}
       <header className="rounded-2xl border-t-4 border-accent bg-white p-6 shadow">
         <span className="inline-block rounded-full bg-orange/15 px-3 py-0.5 text-xs font-semibold text-navy">{course.category}</span>
-        <h1 className="mt-2 text-2xl font-bold text-navy">{course.title}</h1>
+        <div className="mt-3 flex items-center gap-3">
+          <CourseBadge title={course.title} size={56} />
+          <h1 className="min-w-0 break-words text-2xl font-bold text-navy">{course.title}</h1>
+        </div>
         <p className="mt-1 text-gray-600">{course.description}</p>
         <p className="mt-3 text-sm text-gray-500">
           Teacher: <span className="font-medium text-navy">{course.teacherName}</span> · {count(sections.length, "section")} ·{" "}
